@@ -15,26 +15,40 @@
 
 ### 21.1.1 仿真到实物的鸿沟
 
-理论仿真与实际系统之间存在多种差异，这些差异常常导致控制器性能下降甚至失效：
+理论仿真与实际系统之间存在多种差异，这些差异常常导致控制器性能下降甚至失效。成功的工程师必须理解并弥合这一鸿沟。
 
 **1. 模型简化带来的误差**
-- 忽略的非线性效应（饱和、死区、迟滞）
-- 未建模的高频动态（柔性模态、传感器动态）
-- 参数不确定性（质量、惯量、摩擦系数的变化）
 
-**2. 采样与量化效应**
+实际系统包含许多仿真中被忽略的效应：
+- **非线性效应**：饱和、死区、迟滞、库仑摩擦
+- **未建模动态**：柔性模态、传感器带宽限制、执行器响应延迟
+- **参数不确定性**：负载变化导致的质量/惯量变化、温度引起的参数漂移
+
+**2. 离散化与数值效应**
+
+从连续时间到离散实现的转换引入多种问题：
 ```
-连续控制器 G(s) → 离散化 → G(z)
+连续设计 G(s) → 离散化方法选择 → 离散控制器 G(z)
                      ↓
-                 采样周期选择
-                 量化误差影响
-                 计算延迟补偿
+              [前向欧拉/后向欧拉/双线性变换]
+                     ↓
+              采样周期选择 (Ts)
+                     ↓
+              量化效应 (ADC/DAC分辨率)
+                     ↓
+              计算延迟 (1-2个采样周期)
 ```
 
-**3. 执行器约束**
-- 饱和限制：$|u| \leq u_{max}$
-- 速率限制：$|\dot{u}| \leq \dot{u}_{max}$
-- 死区特性：$u_{actual} = \begin{cases} 0 & |u_{cmd}| < \delta \\ u_{cmd} - \text{sign}(u_{cmd})\delta & |u_{cmd}| \geq \delta \end{cases}$
+离散化导致的频率畸变：
+$$\omega_d = \frac{2}{T_s}\tan^{-1}(\omega_c \frac{T_s}{2})$$
+
+**3. 硬件约束的现实**
+
+执行器的物理限制严重影响控制性能：
+- **幅值饱和**：$u_{actual} = \text{sat}(u_{cmd}, u_{min}, u_{max})$
+- **速率限制**：$|\dot{u}| \leq \dot{u}_{max}$
+- **死区特性**：小信号无响应区域
+- **迟滞效应**：上升和下降路径不同
 
 ### 21.1.2 调试流程与方法
 
@@ -378,4 +392,238 @@ static_analysis:
   script:
     - cppcheck --enable=all src/
     - polyspace-bug-finder -sources src/
+```
+
+## 21.4 实时操作系统与控制器实现
+
+### 21.4.1 实时系统基础概念
+
+**硬实时 vs 软实时 vs 固实时**
+
+控制系统的实时性要求决定了系统设计：
+
+- **硬实时(Hard Real-Time)**：错过截止时间将导致灾难性后果
+  - 例：飞行控制、ABS制动、心脏起搏器
+  - 要求：100%满足时间约束
+  
+- **固实时(Firm Real-Time)**：偶尔错过截止时间可接受，但无用
+  - 例：机器人视觉处理、雷达跟踪
+  - 要求：统计上满足时间约束
+  
+- **软实时(Soft Real-Time)**：性能随延迟优雅降级
+  - 例：视频会议、游戏控制
+  - 要求：平均延迟满足要求
+
+**时间确定性的来源**
+
+```
+时间不确定性来源：
+├── 中断响应延迟（IRQ latency）
+├── 调度延迟（Scheduling latency）
+├── 缓存未命中（Cache miss）
+├── 内存分页（Memory paging）
+├── 优先级反转（Priority inversion）
+└── 资源竞争（Resource contention）
+```
+
+### 21.4.2 实时调度理论
+
+**经典调度算法比较**
+
+| 算法 | 类型 | 可调度性 | 优点 | 缺点 |
+|------|------|----------|------|------|
+| Rate Monotonic (RM) | 静态优先级 | $U \leq n(2^{1/n}-1)$ | 简单、可预测 | CPU利用率低(~69%) |
+| Earliest Deadline First (EDF) | 动态优先级 | $U \leq 1$ | 最优利用率 | 实现复杂 |
+| Deadline Monotonic (DM) | 静态优先级 | 介于RM和EDF之间 | 处理D≠T情况 | 分析复杂 |
+
+**可调度性分析**
+
+对于周期任务集$\{(C_i, T_i, D_i)\}$：
+- $C_i$：最坏执行时间(WCET)
+- $T_i$：周期
+- $D_i$：相对截止时间
+
+响应时间分析(RTA)：
+$$R_i^{n+1} = C_i + \sum_{j \in hp(i)} \lceil \frac{R_i^n}{T_j} \rceil C_j$$
+
+收敛条件：$R_i^{n+1} = R_i^n \leq D_i$
+
+### 21.4.3 控制任务架构设计
+
+**分层控制架构**
+
+```c
+// 1kHz 快速控制环（最高优先级）
+void fast_control_task(void* params) {
+    TickType_t xLastWakeTime = xTaskGetTickCount();
+    const TickType_t xPeriod = pdMS_TO_TICKS(1);  // 1ms
+    
+    while(1) {
+        vTaskDelayUntil(&xLastWakeTime, xPeriod);
+        
+        // 电流环/力矩控制
+        motor_current_t current = read_current_sensors();
+        voltage_cmd_t voltage = current_controller(current, current_ref);
+        apply_voltage(voltage);
+        
+        // 更新状态估计器
+        update_fast_estimator(current);
+    }
+}
+
+// 100Hz 中速控制环
+void medium_control_task(void* params) {
+    TickType_t xLastWakeTime = xTaskGetTickCount();
+    const TickType_t xPeriod = pdMS_TO_TICKS(10);  // 10ms
+    
+    while(1) {
+        vTaskDelayUntil(&xLastWakeTime, xPeriod);
+        
+        // 位置/速度控制
+        position_t pos = read_encoders();
+        velocity_t vel = calculate_velocity(pos);
+        current_ref = position_controller(pos, pos_ref) + 
+                     velocity_controller(vel, vel_ref);
+    }
+}
+
+// 10Hz 慢速规划任务
+void planning_task(void* params) {
+    TickType_t xLastWakeTime = xTaskGetTickCount();
+    const TickType_t xPeriod = pdMS_TO_TICKS(100);  // 100ms
+    
+    while(1) {
+        vTaskDelayUntil(&xLastWakeTime, xPeriod);
+        
+        // 轨迹规划
+        trajectory_t traj = plan_trajectory(current_state, goal_state);
+        update_reference_generator(traj);
+    }
+}
+```
+
+**任务间通信机制**
+
+1. **共享内存+互斥锁**：适用于简单数据交换
+2. **消息队列**：解耦生产者-消费者
+3. **信号量**：同步和资源管理
+4. **无锁环形缓冲**：高性能数据流
+
+```c
+// 无锁环形缓冲实现
+typedef struct {
+    volatile uint32_t head;
+    volatile uint32_t tail;
+    uint32_t size;
+    uint8_t buffer[BUFFER_SIZE];
+} RingBuffer;
+
+bool ringbuffer_write(RingBuffer* rb, const void* data, uint32_t len) {
+    uint32_t head = rb->head;
+    uint32_t tail = rb->tail;
+    uint32_t free_space = (tail - head - 1) & (rb->size - 1);
+    
+    if (free_space < len) return false;
+    
+    // 复制数据
+    for (uint32_t i = 0; i < len; i++) {
+        rb->buffer[head] = ((uint8_t*)data)[i];
+        head = (head + 1) & (rb->size - 1);
+    }
+    
+    // 内存屏障确保数据写入完成
+    __sync_synchronize();
+    rb->head = head;
+    return true;
+}
+```
+
+### 21.4.4 时间管理与同步
+
+**高精度时间戳**
+
+```c
+// 使用硬件定时器获取微秒级时间戳
+uint64_t get_timestamp_us(void) {
+    static uint64_t overflow_count = 0;
+    static uint32_t last_timer_val = 0;
+    
+    uint32_t timer_val = TIMER->CNT;
+    
+    // 检测溢出
+    if (timer_val < last_timer_val) {
+        overflow_count++;
+    }
+    last_timer_val = timer_val;
+    
+    return (overflow_count << 32) | timer_val;
+}
+
+// 时间同步（用于分布式系统）
+typedef struct {
+    uint64_t local_time;
+    uint64_t master_time;
+    int32_t offset;
+    uint32_t drift_ppb;  // parts per billion
+} TimeSyncState;
+
+void sync_with_master(TimeSyncState* sync) {
+    // IEEE 1588 PTP 或 自定义同步协议
+    uint64_t t1 = get_timestamp_us();
+    uint64_t master_time = request_master_time();
+    uint64_t t2 = get_timestamp_us();
+    
+    // 假设对称延迟
+    uint64_t rtt = t2 - t1;
+    uint64_t estimated_master = master_time + rtt/2;
+    
+    // 更新偏移和漂移估计
+    sync->offset = estimated_master - t2;
+    // 使用卡尔曼滤波估计时钟漂移...
+}
+```
+
+### 21.4.5 内存管理策略
+
+**静态内存分配**
+
+控制系统避免动态内存分配以确保确定性：
+
+```c
+// 内存池设计
+typedef struct {
+    uint8_t memory[POOL_SIZE];
+    uint32_t free_list[MAX_BLOCKS];
+    uint32_t free_count;
+    uint32_t block_size;
+} MemoryPool;
+
+void* pool_alloc(MemoryPool* pool) {
+    if (pool->free_count == 0) return NULL;
+    
+    uint32_t block_idx = pool->free_list[--pool->free_count];
+    return &pool->memory[block_idx * pool->block_size];
+}
+
+void pool_free(MemoryPool* pool, void* ptr) {
+    uint32_t offset = (uint8_t*)ptr - pool->memory;
+    uint32_t block_idx = offset / pool->block_size;
+    
+    pool->free_list[pool->free_count++] = block_idx;
+}
+
+// 栈使用监控
+#define STACK_CANARY 0xDEADBEEF
+
+void check_stack_usage(TaskHandle_t task) {
+    uint32_t* stack_top = (uint32_t*)task->stack_base;
+    uint32_t unused = 0;
+    
+    while (*stack_top++ == STACK_CANARY) {
+        unused += 4;
+    }
+    
+    log_debug("Task %s: %d bytes unused stack", 
+             task->name, unused);
+}
 ```
