@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第1章：控制系统概述与数学基础</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">现代控制理论与应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：控制系统概述与数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：系统分析基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：经典控制器设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：状态空间方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：最优控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：卡尔曼滤波与随机控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：鲁棒控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：非线性控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：滑模控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：模型预测控制（MPC）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="1">第1章：控制系统概述与数学基础</h1>
+<h2 id="_1">本章概述</h2>
+<p>控制理论是工程科学的基石之一，它研究如何使动态系统按照期望的方式运行。本章将建立控制系统的基本概念框架，介绍系统建模的核心数学工具，为后续章节打下坚实基础。我们将从最基本的反馈概念出发，逐步深入到传递函数和状态空间等现代分析方法。通过倒立摆这个经典案例，读者将直观理解控制系统设计的挑战与魅力。</p>
+<h2 id="11">1.1 控制系统的基本概念</h2>
+<h3 id="111">1.1.1 什么是控制系统</h3>
+<p>控制系统无处不在。从保持室温恒定的空调，到维持血糖平衡的胰岛素分泌，从SpaceX火箭的精确着陆，到自动驾驶汽车的路径跟踪，控制系统是现代文明的隐形支柱。</p>
+<p>从数学角度看，控制系统是一个动态系统，它接收参考信号（期望行为），通过执行器对被控对象施加作用，使系统输出跟踪参考信号。这个过程涉及三个核心要素：</p>
+<ol>
+<li><strong>感知</strong>（Sensing）：测量系统当前状态</li>
+<li><strong>决策</strong>（Computing）：计算控制动作</li>
+<li><strong>执行</strong>（Actuation）：施加控制作用</li>
+</ol>
+<p>一个典型的控制系统可以表示为：</p>
+<div class="codehilite"><pre><span></span><code>参考信号 r(t) → [控制器] → 控制输入 u(t) → [被控对象] → 输出 y(t)
+                     ↑                                           ↓
+                     ←────────────── 反馈 ←─────────────────────
+</code></pre></div>
+
+<h3 id="112">1.1.2 开环控制与闭环控制</h3>
+<p><strong>开环控制</strong>是最简单的控制形式，控制器根据预设的规则产生控制信号，不考虑系统的实际输出。</p>
+<p>优点：</p>
+<ul>
+<li>结构简单，成本低</li>
+<li>无稳定性问题</li>
+<li>响应速度快</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>无法应对扰动</li>
+<li>对模型误差敏感</li>
+<li>无法保证精度</li>
+</ul>
+<p>例子：洗衣机的定时程序、微波炉的加热时间设定。</p>
+<p><strong>闭环控制</strong>（反馈控制）将系统输出反馈到输入端，形成闭合回路。控制器根据误差 $e(t) = r(t) - y(t)$ 计算控制动作。</p>
+<p>优点：</p>
+<ul>
+<li>能够抑制扰动</li>
+<li>对参数变化具有鲁棒性</li>
+<li>可以改善系统性能</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>可能引入不稳定</li>
+<li>设计复杂度高</li>
+<li>需要传感器测量</li>
+</ul>
+<p>例子：巡航控制、恒温器、自动驾驶。</p>
+<h3 id="113">1.1.3 反馈的本质</h3>
+<p>反馈是控制理论的核心概念。负反馈能够：</p>
+<ol>
+<li>
+<p><strong>降低灵敏度</strong>：设开环传递函数为 $G(s)$，反馈增益为 $H(s)$，则闭环传递函数为：
+   $$T(s) = \frac{G(s)}{1 + G(s)H(s)}$$
+当 $|G(s)H(s)| \gg 1$ 时，$T(s) \approx \frac{1}{H(s)}$，系统特性主要由反馈决定。</p>
+</li>
+<li>
+<p><strong>扩展带宽</strong>：反馈可以增加系统的工作频率范围。</p>
+</li>
+<li>
+<p><strong>线性化非线性系统</strong>：在高增益反馈下，非线性可以被"包裹"在反馈回路中。</p>
+</li>
+<li>
+<p><strong>创造新的动态特性</strong>：通过反馈可以改变系统的极点位置，实现期望的动态响应。</p>
+</li>
+</ol>
+<p>然而，反馈也带来挑战：</p>
+<ul>
+<li><strong>稳定性问题</strong>：不当的反馈可能导致系统振荡或发散</li>
+<li><strong>噪声放大</strong>：测量噪声会通过反馈回路传播</li>
+<li><strong>执行器饱和</strong>：过大的控制信号可能超出执行器能力</li>
+</ul>
+<h3 id="114">1.1.4 控制系统的性能指标</h3>
+<p>评价控制系统性能的关键指标包括：</p>
+<p><strong>时域指标</strong>：</p>
+<ul>
+<li><strong>上升时间</strong>（$t_r$）：输出从10%上升到90%所需时间</li>
+<li><strong>峰值时间</strong>（$t_p$）：达到第一个峰值的时间</li>
+<li><strong>超调量</strong>（$M_p$）：$M_p = \frac{y_{max} - y_{ss}}{y_{ss}} \times 100\%$</li>
+<li><strong>调节时间</strong>（$t_s$）：进入并保持在稳态值±2%或±5%范围内的时间</li>
+<li><strong>稳态误差</strong>（$e_{ss}$）：$e_{ss} = \lim_{t \to \infty} e(t)$</li>
+</ul>
+<p><strong>频域指标</strong>：</p>
+<ul>
+<li><strong>带宽</strong>（BW）：幅值下降3dB对应的频率</li>
+<li><strong>相位裕度</strong>（PM）：系统距离不稳定的相位余量</li>
+<li><strong>增益裕度</strong>（GM）：系统距离不稳定的增益余量</li>
+<li><strong>谐振峰值</strong>（$M_r$）：频率响应的最大幅值</li>
+</ul>
+<p><strong>综合指标</strong>：</p>
+<ul>
+<li><strong>ISE</strong>（积分平方误差）：$\text{ISE} = \int_0^\infty e^2(t) dt$</li>
+<li><strong>IAE</strong>（积分绝对误差）：$\text{IAE} = \int_0^\infty |e(t)| dt$</li>
+<li><strong>ITAE</strong>（时间加权绝对误差）：$\text{ITAE} = \int_0^\infty t|e(t)| dt$</li>
+</ul>
+<p>这些指标之间存在固有的权衡关系。例如，减小上升时间通常会增加超调量；提高鲁棒性往往以牺牲性能为代价。优秀的控制系统设计就是在这些相互冲突的目标之间找到最佳平衡点。</p>
+<h2 id="12">1.2 动态系统建模</h2>
+<h3 id="121">1.2.1 物理系统的数学描述</h3>
+<p>控制系统设计的第一步是建立被控对象的数学模型。模型是现实的抽象，它捕捉系统的本质特征，同时忽略次要细节。George Box的名言"所有模型都是错的，但有些是有用的"深刻揭示了建模的本质。</p>
+<p>物理系统的数学描述通常基于基本物理定律：</p>
+<p><strong>机械系统</strong>：牛顿第二定律
+$$F = ma = m\frac{d^2x}{dt^2}$$
+<strong>电气系统</strong>：基尔霍夫定律</p>
+<ul>
+<li>KVL：$\sum V = 0$（回路电压和为零）</li>
+<li>KCL：$\sum I = 0$（节点电流和为零）</li>
+</ul>
+<p><strong>流体系统</strong>：质量守恒与动量守恒
+$$\frac{\partial \rho}{\partial t} + \nabla \cdot (\rho \mathbf{v}) = 0$$
+<strong>热力系统</strong>：能量守恒
+$$mc_p\frac{dT}{dt} = Q_{in} - Q_{out}$$
+这些基本定律为不同领域的系统建模提供了统一的框架。有趣的是，不同物理域的系统常常具有相似的数学形式，这种"同构性"使得控制理论具有广泛的适用性。</p>
+<h3 id="122">1.2.2 微分方程建模</h3>
+<p>大多数物理系统可以用常微分方程（ODE）描述。考虑一个质量-弹簧-阻尼系统：</p>
+<div class="codehilite"><pre><span></span><code>     k (弹簧)
+     ╱╲╱╲╱╲
+    ┌───┐
+    │ m │  → F(t) 外力
+    └───┘
+     |||  b (阻尼器)
+    ═════
+</code></pre></div>
+
+<p>根据牛顿第二定律：
+$$m\ddot{x} + b\dot{x} + kx = F(t)$$
+其中：</p>
+<ul>
+<li>$m$：质量</li>
+<li>$b$：阻尼系数</li>
+<li>$k$：弹簧刚度</li>
+<li>$F(t)$：外部作用力</li>
+</ul>
+<p>这是一个二阶线性常系数微分方程，它描述了系统位移 $x(t)$ 对外力 $F(t)$ 的响应。</p>
+<p><strong>电路系统示例</strong>：RLC电路</p>
+<div class="codehilite"><pre><span></span><code>    R        L
+ ───╱╲╱╲───────🌀────
+│                    │
+○ V(t)              ═ C
+│                    │
+ ────────────────────
+</code></pre></div>
+
+<p>应用KVL：
+$$L\frac{di}{dt} + Ri + \frac{1}{C}\int i \, dt = V(t)$$
+或用电荷 $q$ 表示（$i = \dot{q}$）：
+$$L\ddot{q} + R\dot{q} + \frac{q}{C} = V(t)$$
+注意机械系统和电路系统的数学形式完全相同！这种类比关系：</p>
+<ul>
+<li>位移 $x$ ↔ 电荷 $q$</li>
+<li>速度 $\dot{x}$ ↔ 电流 $i$</li>
+<li>质量 $m$ ↔ 电感 $L$</li>
+<li>阻尼 $b$ ↔ 电阻 $R$</li>
+<li>刚度 $1/k$ ↔ 电容 $C$</li>
+</ul>
+<h3 id="123">1.2.3 能量方法与拉格朗日方程</h3>
+<p>对于复杂的多自由度系统，直接应用牛顿定律可能非常繁琐。拉格朗日方法提供了一种系统化的建模途径。</p>
+<p>拉格朗日函数定义为：
+$$L = T - V$$
+其中 $T$ 是动能，$V$ 是势能。</p>
+<p>拉格朗日方程：
+$$\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_i}\right) - \frac{\partial L}{\partial q_i} = Q_i$$
+其中 $q_i$ 是广义坐标，$Q_i$ 是广义力。</p>
+<p><strong>示例：双摆系统</strong></p>
+<p>考虑平面内的双摆：</p>
+<div class="codehilite"><pre><span></span><code>        O (固定点)
+        |
+        | l₁
+        |
+        ● m₁
+       /
+      / l₂
+     /
+    ● m₂
+</code></pre></div>
+
+<p>选择角度 $\theta_1, \theta_2$ 作为广义坐标。</p>
+<p>动能：
+$$T = \frac{1}{2}m_1l_1^2\dot{\theta}_1^2 + \frac{1}{2}m_2[l_1^2\dot{\theta}_1^2 + l_2^2\dot{\theta}_2^2 + 2l_1l_2\dot{\theta}_1\dot{\theta}_2\cos(\theta_1-\theta_2)]$$
+势能：
+$$V = -m_1gl_1\cos\theta_1 - m_2g(l_1\cos\theta_1 + l_2\cos\theta_2)$$
+应用拉格朗日方程可得到两个耦合的非线性微分方程。这种方法的优势在于：</p>
+<ol>
+<li>自动消除约束力</li>
+<li>利用系统的对称性</li>
+<li>便于处理复杂的多体系统</li>
+</ol>
+<h3 id="124">1.2.4 建模假设与简化</h3>
+<p>实际建模中，合理的简化至关重要。常见的建模假设包括：</p>
+<p><strong>线性化假设</strong>：</p>
+<ul>
+<li>小信号假设：$\sin\theta \approx \theta$, $\cos\theta \approx 1$</li>
+<li>忽略高阶项：$(x + \Delta x)^2 \approx x^2 + 2x\Delta x$</li>
+</ul>
+<p><strong>集总参数假设</strong>：</p>
+<ul>
+<li>将分布参数系统近似为集总参数</li>
+<li>例如：将长传输线近似为若干LC单元的级联</li>
+</ul>
+<p><strong>时间尺度分离</strong>：</p>
+<ul>
+<li>快变量和慢变量的分离</li>
+<li>奇异摄动理论的基础</li>
+</ul>
+<p><strong>忽略次要效应</strong>：</p>
+<ul>
+<li>摩擦、风阻等在某些情况下可忽略</li>
+<li>但在精密控制中可能成为关键因素</li>
+</ul>
+<p><strong>建模的迭代过程</strong>：</p>
+<ol>
+<li><strong>初始模型</strong>：基于第一性原理建立</li>
+<li><strong>参数辨识</strong>：通过实验确定模型参数</li>
+<li><strong>模型验证</strong>：将模型预测与实际数据对比</li>
+<li><strong>模型修正</strong>：根据验证结果调整模型复杂度</li>
+</ol>
+<p>记住：模型的复杂度应该与控制目标相匹配。过于简单的模型可能无法捕捉关键动态，而过于复杂的模型则增加设计难度且可能引入不必要的不确定性。</p>
+<h2 id="13">1.3 拉普拉斯变换与传递函数</h2>
+<h3 id="131">1.3.1 拉普拉斯变换基础</h3>
+<p>拉普拉斯变换是控制理论的核心数学工具，它将微分方程转化为代数方程，极大简化了系统分析。</p>
+<p><strong>定义</strong>：
+$$\mathcal{L}\{f(t)\} = F(s) = \int_0^\infty f(t)e^{-st}dt$$
+其中 $s = \sigma + j\omega$ 是复变量。</p>
+<p><strong>关键性质</strong>：</p>
+<ol>
+<li>
+<p><strong>线性性</strong>：$\mathcal{L}\{af(t) + bg(t)\} = aF(s) + bG(s)$</p>
+</li>
+<li>
+<p><strong>微分性质</strong>：
+$$\mathcal{L}\{\dot{f}(t)\} = sF(s) - f(0^-)$$
+   $$\mathcal{L}\{\ddot{f}(t)\} = s^2F(s) - sf(0^-) - \dot{f}(0^-)$$</p>
+</li>
+<li>
+<p><strong>积分性质</strong>：
+$$\mathcal{L}\left\{\int_0^t f(\tau)d\tau\right\} = \frac{F(s)}{s}$$</p>
+</li>
+<li>
+<p><strong>时移性质</strong>：$\mathcal{L}\{f(t-T)u(t-T)\} = e^{-sT}F(s)$</p>
+</li>
+<li>
+<p><strong>终值定理</strong>：
+$$\lim_{t \to \infty} f(t) = \lim_{s \to 0} sF(s)$$
+（前提：$sF(s)$ 的极点都在左半平面）</p>
+</li>
+</ol>
+<p><strong>常用拉普拉斯变换对</strong>：</p>
+<p>| 时域 $f(t)$ | 频域 $F(s)$ |</p>
+<table>
+<thead>
+<tr>
+<th>时域 $f(t)$</th>
+<th>频域 $F(s)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\delta(t)$</td>
+<td>$1$</td>
+</tr>
+<tr>
+<td>$u(t)$</td>
+<td>$\frac{1}{s}$</td>
+</tr>
+<tr>
+<td>$t$</td>
+<td>$\frac{1}{s^2}$</td>
+</tr>
+<tr>
+<td>$e^{-at}$</td>
+<td>$\frac{1}{s+a}$</td>
+</tr>
+<tr>
+<td>$\sin(\omega t)$</td>
+<td>$\frac{\omega}{s^2+\omega^2}$</td>
+</tr>
+<tr>
+<td>$\cos(\omega t)$</td>
+<td>$\frac{s}{s^2+\omega^2}$</td>
+</tr>
+<tr>
+<td>$e^{-at}\sin(\omega t)$</td>
+<td>$\frac{\omega}{(s+a)^2+\omega^2}$</td>
+</tr>
+</tbody>
+</table>
+<h3 id="132">1.3.2 传递函数的定义与意义</h3>
+<p>传递函数是线性时不变（LTI）系统的频域表示，定义为零初始条件下，输出的拉普拉斯变换与输入的拉普拉斯变换之比：
+$$G(s) = \frac{Y(s)}{U(s)}$$
+<strong>从微分方程到传递函数</strong>：</p>
+<p>考虑 n 阶微分方程：
+$$a_n\frac{d^ny}{dt^n} + a_{n-1}\frac{d^{n-1}y}{dt^{n-1}} + \cdots + a_0y = b_m\frac{d^mu}{dt^m} + \cdots + b_0u$$
+取拉普拉斯变换（零初始条件）：
+$$G(s) = \frac{Y(s)}{U(s)} = \frac{b_ms^m + b_{m-1}s^{m-1} + \cdots + b_0}{a_ns^n + a_{n-1}s^{n-1} + \cdots + a_0}$$
+<strong>传递函数的物理意义</strong>：</p>
+<ul>
+<li>描述系统的输入-输出关系</li>
+<li>包含系统的所有动态信息（在线性假设下）</li>
+<li>不依赖于具体的输入信号</li>
+<li>完全由系统参数决定</li>
+</ul>
+<p><strong>标准形式</strong>：</p>
+<p>零极点形式：
+$$G(s) = K\frac{(s-z_1)(s-z_2)\cdots(s-z_m)}{(s-p_1)(s-p_2)\cdots(s-p_n)}$$
+时间常数形式：
+$$G(s) = K'\frac{(\tau_1s+1)(\tau_2s+1)\cdots}{(T_1s+1)(T_2s+1)\cdots}$$</p>
+<h3 id="133">1.3.3 系统的极点与零点</h3>
+<p>极点和零点决定了系统的动态特性。</p>
+<p><strong>极点</strong>（使分母为零的 s 值）：</p>
+<ul>
+<li>决定系统的稳定性</li>
+<li>决定瞬态响应的模式</li>
+<li>实极点：指数响应</li>
+<li>复共轭极点：振荡响应</li>
+</ul>
+<p><strong>零点</strong>（使分子为零的 s 值）：</p>
+<ul>
+<li>影响响应的幅值和相位</li>
+<li>可能导致响应中某些模式的消失</li>
+<li>右半平面零点（非最小相位）会限制系统性能</li>
+</ul>
+<p><strong>极点位置与时域响应</strong>：</p>
+<div class="codehilite"><pre><span></span><code>     Im
+      ↑
+   ×  |  ×     振荡发散
+      |
+ ─────┼───── Re
+      |
+   ×  |  ×     振荡衰减
+      ↓
+</code></pre></div>
+
+<ul>
+<li>左半平面极点 → 稳定响应</li>
+<li>虚轴上极点 → 临界稳定</li>
+<li>右半平面极点 → 不稳定响应</li>
+</ul>
+<p><strong>主导极点</strong>：
+离虚轴最近的极点对响应影响最大，称为主导极点。其他极点的影响可近似忽略，这是降阶的理论基础。</p>
+<h3 id="134">1.3.4 方框图与信号流图</h3>
+<p>方框图是系统互联的图形表示，便于理解和分析复杂系统。</p>
+<p><strong>基本元素</strong>：</p>
+<ol>
+<li><strong>方框</strong>：表示传递函数</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>U(s) →[G(s)]→ Y(s)
+</code></pre></div>
+
+<ol start="2">
+<li><strong>求和点</strong>：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>R(s) →⊕← E(s) = R(s) - Y(s)
+     ↑
+    Y(s)
+</code></pre></div>
+
+<ol start="3">
+<li><strong>分支点</strong>：信号分流</li>
+</ol>
+<p><strong>基本连接</strong>：</p>
+<p>串联：$G_{总}(s) = G_1(s) \cdot G_2(s)$</p>
+<p>并联：$G_{总}(s) = G_1(s) + G_2(s)$</p>
+<p>反馈：
+$$G_{闭环}(s) = \frac{G(s)}{1 \pm G(s)H(s)}$$
+（"+"表示负反馈，"-"表示正反馈）</p>
+<p><strong>Mason增益公式</strong>：</p>
+<p>对于复杂的信号流图，Mason公式提供了系统化的求解方法：
+$$G(s) = \frac{\sum_k P_k \Delta_k}{\Delta}$$</p>
+<p>其中：</p>
+<ul>
+<li>$P_k$：第 k 条前向通路的增益</li>
+<li>$\Delta$：特征式 = $1 - \sum L_i + \sum L_iL_j - \cdots$</li>
+<li>$L_i$：回路增益</li>
+<li>$\Delta_k$：去掉与第 k 条前向通路相接触的回路后的余子式</li>
+</ul>
+<h2 id="14">1.4 状态空间表示</h2>
+<h3 id="141">1.4.1 状态的概念</h3>
+<h3 id="142">1.4.2 状态方程的标准形式</h3>
+<h3 id="143">1.4.3 从传递函数到状态空间</h3>
+<h3 id="144">1.4.4 状态空间的规范形式</h3>
+<h2 id="15">1.5 线性化技术</h2>
+<h3 id="151">1.5.1 非线性系统的挑战</h3>
+<h3 id="152">1.5.2 泰勒级数展开与小信号分析</h3>
+<h3 id="153">1.5.3 工作点的选择</h3>
+<h3 id="154">1.5.4 线性化的有效范围</h3>
+<h2 id="_2">案例研究：倒立摆系统建模</h2>
+<h2 id="james-watt">历史人物：James Watt与自动控制的开端</h2>
+<h2 id="_3">前沿专题：分数阶微积分在控制中的应用</h2>
+<h2 id="_4">本章小结</h2>
+<h2 id="_5">练习题</h2>
+<h2 id="_6">常见陷阱与错误</h2>
+<h2 id="_7">最佳实践检查清单</h2>
+            </article>
+            
+            <nav class="page-nav"><a href="index.html" class="nav-link prev">← 现代控制理论与应用教程</a><a href="chapter2.html" class="nav-link next">第2章：系统分析基础 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

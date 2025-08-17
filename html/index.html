@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>现代控制理论与应用教程</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item active" >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">现代控制理论与应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：控制系统概述与数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：系统分析基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：经典控制器设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：状态空间方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：最优控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：卡尔曼滤波与随机控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：鲁棒控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：非线性控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：滑模控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：模型预测控制（MPC）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="_1">现代控制理论与应用教程</h1>
+<h2 id="_2">前言</h2>
+<p>本教程面向具有编程和人工智能背景的工程师与科学家，系统介绍控制理论的核心概念、数学工具和实际应用。我们将从经典控制的实用技巧出发，逐步深入到现代控制理论的前沿话题，特别关注航空航天、工业自动化、自动驾驶和具身智能等领域的实际应用。</p>
+<h3 id="_3">本教程特色</h3>
+<ul>
+<li><strong>实践导向</strong>：每个理论都配有实际工程案例</li>
+<li><strong>数学严谨</strong>：提供完整的数学推导和证明</li>
+<li><strong>跨学科视角</strong>：结合优化理论、机器学习等现代方法</li>
+<li><strong>丰富习题</strong>：每章包含基础题和挑战题，帮助深入理解</li>
+</ul>
+<h3 id="_4">如何使用本教程</h3>
+<ul>
+<li>具有线性代数和微分方程基础的读者可以从第1章开始</li>
+<li>熟悉经典控制的读者可以从第4章开始</li>
+<li>对特定应用感兴趣的读者可以直接阅读相关案例章节</li>
+</ul>
+<hr />
+<h2 id="_5">目录</h2>
+<h3 id="_6">第一部分：基础理论</h3>
+<h4 id="1"><a href="chapter1.html">第1章：控制系统概述与数学基础</a></h4>
+<ul>
+<li>控制系统的基本概念</li>
+<li>动态系统建模</li>
+<li>拉普拉斯变换与传递函数</li>
+<li>状态空间表示</li>
+<li>线性化技术</li>
+<li><strong>案例</strong>：倒立摆系统建模</li>
+<li><strong>历史人物</strong>：James Watt (1769) - 蒸汽机调速器，自动控制的开端</li>
+<li><strong>前沿专题</strong>：分数阶微积分在控制中的应用</li>
+</ul>
+<h4 id="2"><a href="chapter2.html">第2章：系统分析基础</a></h4>
+<ul>
+<li>时域响应分析</li>
+<li>稳定性判据（Routh-Hurwitz、Nyquist）</li>
+<li>频域分析方法</li>
+<li>根轨迹技术</li>
+<li><strong>案例</strong>：飞机姿态控制系统分析</li>
+<li><strong>历史人物</strong>：Harry Nyquist (1932) - Nyquist稳定判据，奠定频域分析基础</li>
+<li><strong>前沿专题</strong>：分布参数系统的分析</li>
+</ul>
+<h4 id="3"><a href="chapter3.html">第3章：经典控制器设计</a></h4>
+<ul>
+<li>PID控制器设计与调参技巧</li>
+<li>超前-滞后补偿器</li>
+<li>频域设计方法</li>
+<li>工程实践中的规则与技巧</li>
+<li><strong>案例</strong>：工业电机伺服系统</li>
+<li><strong>历史人物</strong>：Nicolas Minorsky (1922) - PID控制理论先驱，船舶自动驾驶仪</li>
+<li><strong>前沿专题</strong>：自抗扰控制（ADRC）理论</li>
+</ul>
+<h3 id="_7">第二部分：现代控制理论</h3>
+<h4 id="4"><a href="chapter4.html">第4章：状态空间方法</a></h4>
+<ul>
+<li>可控性与可观性</li>
+<li>状态反馈与极点配置</li>
+<li>全维与降维观测器设计</li>
+<li>分离原理</li>
+<li><strong>案例</strong>：磁悬浮系统控制</li>
+<li><strong>历史人物</strong>：Rudolf Kalman (1960) - 状态空间理论，可控性与可观性概念</li>
+<li><strong>前沿专题</strong>：描述符系统与奇异摄动理论</li>
+</ul>
+<h4 id="5"><a href="chapter5.html">第5章：最优控制理论</a></h4>
+<ul>
+<li>变分法与Pontryagin最大值原理</li>
+<li>线性二次调节器（LQR）</li>
+<li>代数Riccati方程</li>
+<li>动态规划与HJB方程</li>
+<li><strong>案例1</strong>：Apollo登月舱轨迹优化</li>
+<li><strong>案例2</strong>：Spot四足机器人步态优化</li>
+<li><strong>历史人物</strong>：Lev Pontryagin (1956) - 最大值原理，现代最优控制奠基人</li>
+<li><strong>前沿专题</strong>：随机最优控制与路径积分方法</li>
+</ul>
+<h4 id="6"><a href="chapter6.html">第6章：卡尔曼滤波与随机控制</a></h4>
+<ul>
+<li>随机过程基础</li>
+<li>卡尔曼滤波器设计</li>
+<li>扩展卡尔曼滤波（EKF）</li>
+<li>线性二次高斯（LQG）控制</li>
+<li>后向随机微分方程（BSDE）在控制中的应用</li>
+<li><strong>案例</strong>：GPS/INS组合导航系统</li>
+<li><strong>历史人物</strong>：Rudolf Kalman (1960) - 卡尔曼滤波，Apollo计划的关键技术</li>
+<li><strong>前沿专题</strong>：粒子滤波与高斯过程在控制中的应用</li>
+</ul>
+<h3 id="_8">第三部分：鲁棒与非线性控制</h3>
+<h4 id="7"><a href="chapter7.html">第7章：鲁棒控制理论</a></h4>
+<ul>
+<li>不确定性建模</li>
+<li>H∞控制理论</li>
+<li>μ综合方法</li>
+<li>线性矩阵不等式（LMI）方法</li>
+<li><strong>案例</strong>：风力发电机组鲁棒控制</li>
+<li><strong>历史人物</strong>：George Zames (1981) - H∞控制理论创始人</li>
+<li><strong>前沿专题</strong>：积分二次约束（IQC）理论</li>
+</ul>
+<h4 id="8"><a href="chapter8.html">第8章：非线性控制系统</a></h4>
+<ul>
+<li>相平面分析</li>
+<li>Lyapunov稳定性理论</li>
+<li>Lyapunov再设计方法</li>
+<li>反步法（Backstepping）</li>
+<li><strong>案例1</strong>：机器人柔性关节控制</li>
+<li><strong>案例2</strong>：7自由度机械臂力矩控制（Franka Emika Panda）</li>
+<li><strong>历史人物</strong>：Aleksandr Lyapunov (1892) - 稳定性理论奠基人</li>
+<li><strong>前沿专题</strong>：控制Lyapunov函数与控制障碍函数</li>
+</ul>
+<h4 id="9"><a href="chapter9.html">第9章：滑模控制</a></h4>
+<ul>
+<li>滑模控制基本原理</li>
+<li>滑模面设计</li>
+<li>抖振问题与解决方案</li>
+<li>高阶滑模控制</li>
+<li><strong>案例1</strong>：电动汽车牵引力控制</li>
+<li><strong>案例2</strong>：MIT Cheetah四足机器人地形适应控制</li>
+<li><strong>历史人物</strong>：Vadim Utkin (1977) - 滑模控制理论系统化</li>
+<li><strong>前沿专题</strong>：超螺旋算法与有限时间收敛控制</li>
+</ul>
+<h3 id="_9">第四部分：先进控制方法</h3>
+<h4 id="10mpc"><a href="chapter10.html">第10章：模型预测控制（MPC）</a></h4>
+<ul>
+<li>MPC基本原理与公式化</li>
+<li>约束处理与优化求解</li>
+<li>稳定性保证（终端约束、终端代价）</li>
+<li>鲁棒MPC</li>
+<li>显式MPC</li>
+<li><strong>案例</strong>：炼油厂多变量优化控制</li>
+<li><strong>历史人物</strong>：Jacques Richalet (1978) - 工业MPC先驱（IDCOM算法）</li>
+<li><strong>前沿专题</strong>：随机MPC与分布式MPC</li>
+</ul>
+<h4 id="11"><a href="chapter11.html">第11章：自适应控制</a></h4>
+<ul>
+<li>模型参考自适应控制（MRAC）</li>
+<li>自校正调节器</li>
+<li>参数估计与持续激励</li>
+<li>鲁棒自适应控制</li>
+<li><strong>案例1</strong>：X-15高超音速飞机自适应控制</li>
+<li><strong>案例2</strong>：UR5协作机械臂负载自适应控制</li>
+<li><strong>历史人物</strong>：Karl Åström (1973) - 自适应控制理论先驱</li>
+<li><strong>前沿专题</strong>：并发学习与复合自适应控制</li>
+</ul>
+<h4 id="12"><a href="chapter12.html">第12章：系统辨识</a></h4>
+<ul>
+<li>参数估计方法（最小二乘、极大似然）</li>
+<li>频域辨识</li>
+<li>子空间辨识方法</li>
+<li>非线性系统辨识</li>
+<li>闭环辨识问题</li>
+<li><strong>案例</strong>：锂电池等效电路模型辨识</li>
+<li><strong>历史人物</strong>：Lennart Ljung (1987) - 系统辨识理论体系化</li>
+<li><strong>前沿专题</strong>：稀疏辨识与符号回归在控制中的应用</li>
+</ul>
+<h3 id="_10">第五部分：重要应用案例</h3>
+<h4 id="13"><a href="chapter13.html">第13章：航空航天控制系统</a></h4>
+<ul>
+<li>飞行器动力学与控制</li>
+<li>导弹制导律设计</li>
+<li>卫星姿态控制</li>
+<li>编队飞行控制</li>
+<li><strong>深度案例1</strong>：SpaceX猎鹰火箭垂直着陆控制</li>
+<li><strong>深度案例2</strong>：Canadarm2空间站机械臂遥操作控制</li>
+<li><strong>历史人物</strong>：Sergei Korolev (1957) - 苏联航天之父，Sputnik轨道控制</li>
+<li><strong>前沿专题</strong>：太空碎片清理与在轨服务控制</li>
+</ul>
+<h4 id="14"><a href="chapter14.html">第14章：工业自动化与过程控制</a></h4>
+<ul>
+<li>多变量过程控制</li>
+<li>批次过程控制</li>
+<li>供应链与生产调度优化</li>
+<li>分布式控制系统（DCS）</li>
+<li><strong>深度案例1</strong>：DeepMind核聚变等离子体控制</li>
+<li><strong>深度案例2</strong>：ABB YuMi双臂协作机器人装配线控制</li>
+<li><strong>历史人物</strong>：Dick Morley (1968) - PLC发明者，工业自动化革命</li>
+<li><strong>前沿专题</strong>：数字孪生与边缘计算在工业控制中的应用</li>
+</ul>
+<h4 id="15"><a href="chapter15.html">第15章：自动驾驶控制系统</a></h4>
+<ul>
+<li>车辆动力学建模</li>
+<li>路径规划与轨迹生成</li>
+<li>横向与纵向控制</li>
+<li>多车协同控制</li>
+<li><strong>深度案例</strong>：Waymo自动驾驶运动规划与控制</li>
+<li><strong>历史人物</strong>：Ernst Dickmanns (1987) - 自动驾驶先驱，VaMoRs项目</li>
+<li><strong>前沿专题</strong>：安全关键控制与形式化验证</li>
+</ul>
+<h4 id="16"><a href="chapter16.html">第16章：机械臂与操作控制</a></h4>
+<ul>
+<li>机械臂运动学（正运动学与逆运动学）</li>
+<li>机械臂动力学与力矩控制</li>
+<li>轨迹规划与路径生成</li>
+<li>阻抗控制与力控制</li>
+<li>零空间控制与冗余度解析</li>
+<li>双臂协调控制</li>
+<li><strong>深度案例1</strong>：KUKA iiwa协作机械臂阻抗控制</li>
+<li><strong>深度案例2</strong>：Franka Emika Panda精密装配控制</li>
+<li><strong>深度案例3</strong>：达芬奇手术机器人主从控制</li>
+<li><strong>历史人物</strong>：John J. Craig (1986) - 机器人学教科书奠基人</li>
+<li><strong>前沿专题</strong>：接触丰富操作与触觉伺服控制</li>
+</ul>
+<h4 id="17"><a href="chapter17.html">第17章：移动机器人与足式机器人控制</a></h4>
+<ul>
+<li>轮式机器人运动学与控制</li>
+<li>差分驱动与阿克曼转向</li>
+<li>麦克纳姆轮与全向移动控制</li>
+<li>足式机器人步态生成</li>
+<li>轮足式机器人混合控制</li>
+<li>全身控制（Whole-body Control）</li>
+<li>地形适应与平衡控制</li>
+<li><strong>深度案例1</strong>：Boston Dynamics Atlas人形机器人平衡控制</li>
+<li><strong>深度案例2</strong>：ANYmal四足机器人崎岖地形行走</li>
+<li><strong>深度案例3</strong>：Swiss-Mile轮足式机器人模式切换控制</li>
+<li><strong>深度案例4</strong>：Amazon Kiva仓储机器人麦克纳姆轮控制</li>
+<li><strong>深度案例5</strong>：Agility Robotics Digit双足机器人物流应用</li>
+<li><strong>历史人物</strong>：Marc Raibert (1986) - 动态腿式机器人控制先驱</li>
+<li><strong>前沿专题</strong>：强化学习在足式机器人控制中的应用</li>
+</ul>
+<h3 id="_11">第六部分：前沿话题</h3>
+<h4 id="18"><a href="chapter18.html">第18章：学习与控制的结合</a></h4>
+<ul>
+<li>迭代学习控制（ILC）</li>
+<li>强化学习与最优控制的联系</li>
+<li>基于学习的MPC</li>
+<li>神经网络控制器验证</li>
+<li><strong>案例</strong>：AlphaGo的蒙特卡洛树搜索与价值网络</li>
+<li><strong>历史人物</strong>：Andrew Barto &amp; Richard Sutton (1983) - 强化学习控制先驱</li>
+<li><strong>前沿专题</strong>：可微分物理仿真与控制协同设计</li>
+</ul>
+<h4 id="19"><a href="chapter19.html">第19章：分布式与网络化控制</a></h4>
+<ul>
+<li>多智能体系统控制</li>
+<li>一致性协议</li>
+<li>网络化控制系统</li>
+<li>事件触发控制</li>
+<li><strong>案例</strong>：Starlink卫星群轨道协调控制</li>
+<li><strong>历史人物</strong>：Vicsek Tamás (1995) - 群体行为模型，分布式控制基础</li>
+<li><strong>前沿专题</strong>：Byzantine容错与区块链在分布式控制中的应用</li>
+</ul>
+<h4 id="20"><a href="chapter20.html">第20章：量子控制理论</a></h4>
+<ul>
+<li>量子系统建模</li>
+<li>量子态操控</li>
+<li>开放量子系统控制</li>
+<li><strong>案例</strong>：IBM量子计算机门操作优化</li>
+<li><strong>历史人物</strong>：Herschel Rabitz (1990s) - 量子控制理论先驱</li>
+<li><strong>前沿专题</strong>：机器学习辅助的量子控制优化</li>
+</ul>
+<h4 id="21"><a href="chapter21.html">第21章：工程实践与系统集成</a></h4>
+<ul>
+<li>控制器调试技巧与常见陷阱</li>
+<li>硬件在环（HIL）测试</li>
+<li>软件在环（SIL）与模型在环（MIL）</li>
+<li>实时操作系统与控制器实现</li>
+<li>功能安全（ISO 26262, IEC 61508）</li>
+<li>控制系统的网络安全</li>
+<li><strong>案例</strong>：特斯拉Autopilot OTA更新策略</li>
+<li><strong>历史人物</strong>：Nancy Leveson (1995) - 系统安全工程先驱</li>
+<li><strong>前沿专题</strong>：形式化方法在安全关键控制系统中的应用</li>
+</ul>
+<h4 id="22"><a href="chapter22.html">第22章：控制理论与强化学习的对比与融合</a></h4>
+<ul>
+<li>控制理论方法 vs. 强化学习方法</li>
+<li>模型已知 vs. 无模型学习</li>
+<li>稳定性保证 vs. 经验性能</li>
+<li>样本效率与收敛速度对比</li>
+<li>可解释性与安全性权衡</li>
+<li>混合方法：模型预测控制与RL结合</li>
+<li>基于控制的RL探索策略</li>
+<li><strong>案例1</strong>：OpenAI Dactyl手指操控（PPO vs. 传统控制）</li>
+<li><strong>案例2</strong>：Google Loon气球站位控制（RL优于经典控制）</li>
+<li><strong>案例3</strong>：Tesla FSD的端到端学习 vs. 模块化控制</li>
+<li><strong>历史人物</strong>：Dimitri Bertsekas (1996) - 神经动态规划，连接RL与最优控制</li>
+<li><strong>前沿专题</strong>：可微分MPC与策略梯度方法的统一框架</li>
+</ul>
+<h3 id="_12">附录</h3>
+<h4 id="a"><a href="appendix_a.html">附录A：数学工具</a></h4>
+<ul>
+<li>矩阵理论复习</li>
+<li>优化理论基础</li>
+<li>微分几何初步</li>
+<li>随机过程要点</li>
+</ul>
+<h4 id="b"><a href="appendix_b.html">附录B：计算工具</a></h4>
+<ul>
+<li>MATLAB控制系统工具箱</li>
+<li>Python控制库</li>
+<li>实时控制系统实现</li>
+<li>仿真与验证方法</li>
+</ul>
+<hr />
+<h2 id="_13">学习路线建议</h2>
+<h3 id="1_1">路线1：经典路线（适合系统学习）</h3>
+<p>第1章 → 第2章 → 第3章 → 第4章 → 第5章 → 第6章 → 选择应用章节</p>
+<h3 id="2_1">路线2：快速实践路线（适合工程师）</h3>
+<p>第1章 → 第3章 → 第10章 → 第12章 → 第21章 → 相关应用章节</p>
+<h3 id="3_1">路线3：理论深入路线（适合研究者）</h3>
+<p>第4章 → 第5章 → 第7章 → 第8章 → 第9章 → 第18-20章 → 第22章</p>
+<h3 id="4_1">路线4：应用导向路线（适合特定领域）</h3>
+<ul>
+<li><strong>自动驾驶方向</strong>：第1章 → 第6章 → 第10章 → 第15章 → 第21章</li>
+<li><strong>航空航天方向</strong>：第1章 → 第5章 → 第11章 → 第13章 → 第21章</li>
+<li><strong>机器人方向</strong>：第1章 → 第8章 → 第9章 → 第16-17章 → 第21章</li>
+<li><strong>工业自动化方向</strong>：第3章 → 第10章 → 第12章 → 第14章 → 第21章</li>
+</ul>
+<hr />
+<h2 id="_14">参考文献与延伸阅读</h2>
+<p>本教程各章节都包含详细的参考文献。以下是一些核心参考书：</p>
+<ol>
+<li>
+<p><strong>经典控制</strong>
+   - Ogata, K. "Modern Control Engineering"
+   - Franklin, G.F. et al. "Feedback Control of Dynamic Systems"</p>
+</li>
+<li>
+<p><strong>现代控制</strong>
+   - Zhou, K. &amp; Doyle, J.C. "Essentials of Robust Control"
+   - Khalil, H.K. "Nonlinear Systems"</p>
+</li>
+<li>
+<p><strong>优化与MPC</strong>
+   - Boyd, S. &amp; Vandenberghe, L. "Convex Optimization"
+   - Rawlings, J.B. et al. "Model Predictive Control: Theory, Computation, and Design"</p>
+</li>
+<li>
+<p><strong>应用案例</strong>
+   - Stevens, B.L. &amp; Lewis, F.L. "Aircraft Control and Simulation"
+   - Rajamani, R. "Vehicle Dynamics and Control"</p>
+</li>
+</ol>
+<hr />
+<h2 id="_15">致谢</h2>
+<p>感谢所有为控制理论发展做出贡献的先驱们，特别是Kalman、Pontryagin、Lyapunov等奠基人。同时感谢SpaceX、DeepMind、Boston Dynamics等公司在控制应用方面的开创性工作，为本教程提供了丰富的案例素材。</p>
+<hr />
+<p><strong>开始学习</strong>: <a href="chapter1.html">第1章：控制系统概述与数学基础</a> →</p>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter1.html" class="nav-link next">第1章：控制系统概述与数学基础 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

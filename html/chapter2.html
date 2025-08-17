@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第2章：系统分析基础</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">现代控制理论与应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：控制系统概述与数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：系统分析基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：经典控制器设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：状态空间方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：最优控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：卡尔曼滤波与随机控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：鲁棒控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：非线性控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：滑模控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：模型预测控制（MPC）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="2">第2章：系统分析基础</h1>
+<h2 id="_1">章节大纲</h2>
+<h3 id="21">2.1 时域响应分析</h3>
+<ul>
+<li>一阶系统响应</li>
+<li>二阶系统响应</li>
+<li>高阶系统响应</li>
+<li>性能指标</li>
+</ul>
+<h3 id="22">2.2 稳定性判据</h3>
+<ul>
+<li>Routh-Hurwitz判据</li>
+<li>Nyquist判据</li>
+<li>相对稳定性</li>
+</ul>
+<h3 id="23">2.3 频域分析方法</h3>
+<ul>
+<li>Bode图</li>
+<li>Nyquist图</li>
+<li>Nichols图</li>
+<li>频域性能指标</li>
+</ul>
+<h3 id="24">2.4 根轨迹技术</h3>
+<ul>
+<li>根轨迹绘制规则</li>
+<li>根轨迹设计</li>
+<li>参数变化分析</li>
+</ul>
+<h3 id="25">2.5 案例：飞机姿态控制系统分析</h3>
+<h3 id="26-harry-nyquist">2.6 历史人物：Harry Nyquist</h3>
+<h3 id="27">2.7 前沿专题：分布参数系统的分析</h3>
+<h3 id="28">2.8 本章小结</h3>
+<h3 id="29">2.9 练习题</h3>
+<h3 id="210">2.10 常见陷阱与错误</h3>
+<h3 id="211">2.11 最佳实践检查清单</h3>
+<hr />
+<h2 id="_2">开篇段落</h2>
+<p>本章将系统介绍控制系统分析的核心方法。我们将从时域响应分析开始，深入理解系统的动态行为；通过稳定性判据确保系统的基本可用性；利用频域分析方法获得系统的频率特性洞察；最后通过根轨迹技术预测参数变化对系统性能的影响。这些分析工具构成了控制工程师的基本武器库，是设计高性能控制系统的基础。</p>
+<h2 id="21_1">2.1 时域响应分析</h2>
+<p>时域响应分析是理解控制系统动态行为的最直接方法。通过观察系统对典型输入信号（阶跃、斜坡、脉冲）的响应，我们可以直观地评估系统性能。</p>
+<h3 id="211_1">2.1.1 一阶系统响应</h3>
+<p>一阶系统是最简单但最常见的动态系统模型，其传递函数为：</p>
+<p>$$G(s) = \frac{K}{\tau s + 1}$$
+其中 $K$ 为直流增益，$\tau$ 为时间常数。</p>
+<p>对于单位阶跃输入，一阶系统的时域响应为：
+$$y(t) = K(1 - e^{-t/\tau})$$
+关键特性：</p>
+<ul>
+<li><strong>时间常数</strong> $\tau$：系统达到最终值63.2%所需的时间</li>
+<li><strong>稳定时间</strong>：约为 $4\tau$（误差带为2%）</li>
+<li><strong>无超调</strong>：一阶系统的阶跃响应单调上升</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="err">响应曲线示意图：</span>
+<span class="w">  </span><span class="n">y</span>
+<span class="w">  </span><span class="n">K</span><span class="w"> </span><span class="o">|</span><span class="n">________________</span>
+<span class="w">    </span><span class="o">|</span><span class="w">            </span><span class="n">___</span><span class="o">/</span>
+<span class="w">    </span><span class="o">|</span><span class="w">         </span><span class="n">__</span><span class="o">/</span>
+<span class="mf">0.63</span><span class="n">K</span><span class="o">|-------/--------</span>
+<span class="w">    </span><span class="o">|</span><span class="w">     </span><span class="n">_</span><span class="o">/|</span>
+<span class="w">    </span><span class="o">|</span><span class="w">   </span><span class="n">_</span><span class="o">/</span><span class="w">  </span><span class="o">|</span>
+<span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="n">_</span><span class="o">/</span><span class="w">    </span><span class="o">|</span>
+<span class="w">    </span><span class="o">|/</span><span class="w">      </span><span class="err">τ</span>
+<span class="w">    </span><span class="o">+-----------------&gt;</span><span class="w"> </span><span class="n">t</span>
+<span class="w">    </span><span class="mi">0</span><span class="w">       </span><span class="err">τ</span><span class="w">      </span><span class="mi">4</span><span class="err">τ</span>
+</code></pre></div>
+
+<h3 id="212">2.1.2 二阶系统响应</h3>
+<p>二阶系统是分析复杂系统的基础，标准形式为：
+$$G(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$$
+其中：</p>
+<ul>
+<li>$\omega_n$：无阻尼自然频率</li>
+<li>$\zeta$：阻尼比</li>
+</ul>
+<p>根据阻尼比 $\zeta$ 的不同，系统响应特性截然不同：</p>
+<ol>
+<li><strong>过阻尼</strong> ($\zeta &gt; 1$)：无超调，响应缓慢</li>
+<li><strong>临界阻尼</strong> ($\zeta = 1$)：最快的无超调响应</li>
+<li><strong>欠阻尼</strong> ($0 &lt; \zeta &lt; 1$)：有振荡和超调</li>
+<li><strong>无阻尼</strong> ($\zeta = 0$)：持续等幅振荡</li>
+</ol>
+<p>对于欠阻尼情况，关键性能指标包括：</p>
+<ul>
+<li><strong>最大超调量</strong>：$M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}} \times 100\%$</li>
+<li><strong>峰值时间</strong>：$t_p = \frac{\pi}{\omega_n\sqrt{1-\zeta^2}}$</li>
+<li><strong>调节时间</strong>（2%误差带）：$t_s \approx \frac{4}{\zeta\omega_n}$</li>
+<li><strong>上升时间</strong>：$t_r \approx \frac{1.8}{\omega_n}$（当 $\zeta \approx 0.5-0.8$）</li>
+</ul>
+<h3 id="213">2.1.3 高阶系统响应</h3>
+<p>高阶系统的响应可以通过主导极点近似分析。如果系统有一对主导极点（距离虚轴最近的极点），且其他极点距离虚轴的距离是主导极点的5倍以上，则系统响应主要由主导极点决定。</p>
+<p>考虑传递函数：
+$$G(s) = \frac{K\prod_{i=1}^{m}(s+z_i)}{\prod_{j=1}^{n}(s+p_j)}$$
+通过部分分式展开：
+$$G(s) = \sum_{j=1}^{n} \frac{A_j}{s+p_j}$$
+时域响应为：
+$$y(t) = \sum_{j=1}^{n} A_j e^{-p_j t}$$
+远离虚轴的极点对应的项衰减很快，对长期响应贡献很小。</p>
+<h3 id="214">2.1.4 性能指标与设计权衡</h3>
+<p>系统设计中常见的权衡关系：</p>
+<ol>
+<li><strong>快速性 vs 稳定性</strong>：提高响应速度通常会增加超调</li>
+<li><strong>鲁棒性 vs 性能</strong>：增加稳定裕度会降低响应速度</li>
+<li><strong>噪声抑制 vs 跟踪性能</strong>：滤除高频噪声会降低系统带宽</li>
+</ol>
+<p>实际工程中的经验法则：</p>
+<ul>
+<li>阻尼比通常选择 $\zeta = 0.4-0.8$</li>
+<li>相位裕度通常要求 $PM &gt; 45°$</li>
+<li>增益裕度通常要求 $GM &gt; 6dB$</li>
+</ul>
+<h2 id="22_1">2.2 稳定性判据</h2>
+<p>稳定性是控制系统的首要要求。一个不稳定的系统无论其他性能指标多么优秀都是无用的。本节介绍三种主要的稳定性判据方法。</p>
+<h3 id="221-routh-hurwitz">2.2.1 Routh-Hurwitz判据</h3>
+<p>Routh-Hurwitz判据是一种代数方法，无需求解特征方程就能判断系统稳定性。对于特征方程：
+$$a_n s^n + a_{n-1}s^{n-1} + ... + a_1 s + a_0 = 0$$
+构造Routh表：</p>
+<div class="codehilite"><pre><span></span><code>s^n  |  a_n      a_{n-2}    a_{n-4}  ...
+s^{n-1}| a_{n-1}  a_{n-3}    a_{n-5}  ...
+s^{n-2}| b_1      b_2        b_3      ...
+s^{n-3}| c_1      c_2        c_3      ...
+...
+s^0  |  *
+</code></pre></div>
+
+<p>其中：</p>
+<ul>
+<li>$b_1 = \frac{a_{n-1} \cdot a_{n-2} - a_n \cdot a_{n-3}}{a_{n-1}}$</li>
+<li>$b_2 = \frac{a_{n-1} \cdot a_{n-4} - a_n \cdot a_{n-5}}{a_{n-1}}$</li>
+</ul>
+<p><strong>稳定性判据</strong>：系统稳定的充要条件是Routh表第一列所有元素同号（通常为正）。</p>
+<p><strong>特殊情况处理</strong>：</p>
+<ol>
+<li><strong>第一列出现零</strong>：用小正数 $\epsilon$ 替代，继续计算</li>
+<li><strong>整行为零</strong>：构造辅助多项式，对其求导获得新行</li>
+</ol>
+<p><strong>实例分析</strong>：考虑特征方程 $s^3 + 4s^2 + 5s + K = 0$</p>
+<p>构造Routh表：</p>
+<div class="codehilite"><pre><span></span><code>s^3  |  1    5
+s^2  |  4    K
+s^1  |  (20-K)/4
+s^0  |  K
+</code></pre></div>
+
+<p>稳定条件：$(20-K)/4 &gt; 0$ 且 $K &gt; 0$，即 $0 &lt; K &lt; 20$</p>
+<h3 id="222-nyquist">2.2.2 Nyquist判据</h3>
+<p>Nyquist判据是频域稳定性分析的核心工具，特别适用于：</p>
+<ul>
+<li>包含时滞的系统</li>
+<li>实验数据获得的频率响应</li>
+<li>闭环稳定性分析</li>
+</ul>
+<p><strong>Nyquist稳定性定理</strong>：</p>
+<p>设开环传递函数 $G(s)H(s)$ 在右半平面有 $P$ 个极点，当 $\omega$ 从 $-\infty$ 变到 $+\infty$ 时，Nyquist曲线围绕点 $(-1, j0)$ 的圈数为 $N$（顺时针为正），则闭环系统在右半平面的极点数为：
+$$Z = N + P$$
+系统稳定的充要条件是 $Z = 0$，即 $N = -P$。</p>
+<p><strong>绘制Nyquist图的关键步骤</strong>：</p>
+<ol>
+<li>绘制 $\omega: 0 \to +\infty$ 的曲线</li>
+<li>利用对称性得到 $\omega: -\infty \to 0$ 的曲线</li>
+<li>如有虚轴上的极点，用无穷小半圆绕过</li>
+</ol>
+<p><strong>稳定裕度</strong>：</p>
+<ul>
+<li><strong>增益裕度</strong>：$GM = \frac{1}{|G(j\omega_{pc})|}$，其中 $\angle G(j\omega_{pc}) = -180°$</li>
+<li><strong>相位裕度</strong>：$PM = 180° + \angle G(j\omega_{gc})$，其中 $|G(j\omega_{gc})| = 1$</li>
+</ul>
+<p>典型要求：$GM &gt; 6dB$，$PM &gt; 45°$</p>
+<h3 id="223">2.2.3 相对稳定性与鲁棒性</h3>
+<p>实际系统不仅要求绝对稳定，还需要足够的稳定裕度来应对：</p>
+<ul>
+<li>模型不确定性</li>
+<li>参数变化</li>
+<li>非线性效应</li>
+<li>外部扰动</li>
+</ul>
+<p><strong>灵敏度函数</strong>：
+$$S(s) = \frac{1}{1 + G(s)H(s)}$$
+<strong>补灵敏度函数</strong>：
+$$T(s) = \frac{G(s)H(s)}{1 + G(s)H(s)}$$
+满足：$S(s) + T(s) = 1$</p>
+<p><strong>性能指标</strong>：</p>
+<ul>
+<li>$||S||_\infty$：扰动抑制能力</li>
+<li>$||T||_\infty$：噪声抑制能力</li>
+<li>带宽：$\omega_b$ 使得 $|S(j\omega_b)| = 1/\sqrt{2}$</li>
+</ul>
+<h3 id="224">2.2.4 时滞系统的稳定性</h3>
+<p>时滞在实际系统中普遍存在（网络控制、化工过程、生物系统）。考虑时滞系统：
+$$G(s) = \frac{K e^{-\tau s}}{s+a}$$
+其中 $\tau$ 为时滞。</p>
+<p><strong>Padé近似</strong>：</p>
+<p>一阶Padé近似：$e^{-\tau s} \approx \frac{1 - \tau s/2}{1 + \tau s/2}$</p>
+<p>二阶Padé近似：$e^{-\tau s} \approx \frac{1 - \tau s/2 + \tau^2 s^2/12}{1 + \tau s/2 + \tau^2 s^2/12}$</p>
+<p><strong>时滞裕度</strong>：系统保持稳定的最大时滞
+$$\tau_{max} = \frac{PM \cdot \pi}{180 \cdot \omega_{gc}}$$</p>
+<h2 id="23_1">2.3 频域分析方法</h2>
+<p>频域分析提供了系统动态特性的另一种视角，特别适合分析系统的频率选择性、带宽和稳定裕度。</p>
+<h3 id="231-bode">2.3.1 Bode图</h3>
+<p>Bode图由幅值图和相位图组成，横轴为对数频率，是工程实践中最常用的频域分析工具。</p>
+<p><strong>关键特性</strong>：</p>
+<ul>
+<li>系统级联时，Bode图相加</li>
+<li>易于识别系统类型和阶数</li>
+<li>直观显示增益裕度和相位裕度</li>
+</ul>
+<p><strong>典型环节的Bode图特征</strong>：</p>
+<ol>
+<li>
+<p><strong>比例环节</strong> $K$：
+   - 幅值：$20\log K$ dB（水平线）
+   - 相位：$0°$（水平线）</p>
+</li>
+<li>
+<p><strong>积分环节</strong> $1/s$：
+   - 幅值：$-20$ dB/decade斜率
+   - 相位：$-90°$（水平线）</p>
+</li>
+<li>
+<p><strong>一阶环节</strong> $1/(1+s/\omega_c)$：
+   - 幅值：转折频率 $\omega_c$ 后 $-20$ dB/decade
+   - 相位：从 $0°$ 到 $-90°$，在 $\omega_c$ 处为 $-45°$</p>
+</li>
+<li>
+<p><strong>二阶环节</strong> $\omega_n^2/(s^2+2\zeta\omega_n s+\omega_n^2)$：
+   - 幅值：转折频率 $\omega_n$ 后 $-40$ dB/decade
+   - 相位：从 $0°$ 到 $-180°$
+   - 谐振峰：当 $\zeta &lt; 0.707$ 时出现</p>
+</li>
+</ol>
+<p><strong>从Bode图读取系统信息</strong>：</p>
+<ul>
+<li><strong>直流增益</strong>：低频段幅值</li>
+<li><strong>带宽</strong>：$-3$ dB点对应频率</li>
+<li><strong>型别</strong>：低频段斜率（$-20n$ dB/decade表示n型系统）</li>
+<li><strong>稳定裕度</strong>：增益交越频率处的相位裕度</li>
+</ul>
+<h3 id="232-nyquist">2.3.2 Nyquist图</h3>
+<p>Nyquist图在复平面上绘制开环频率响应 $G(j\omega)$，提供稳定性的几何判据。</p>
+<p><strong>关键用途</strong>：</p>
+<ul>
+<li>判断闭环稳定性</li>
+<li>分析参数变化的影响</li>
+<li>设计控制器参数</li>
+</ul>
+<p><strong>典型系统的Nyquist轨迹</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="w">      </span><span class="n">Im</span>
+<span class="w">       </span><span class="o">^</span>
+<span class="w">       </span><span class="o">|</span>
+<span class="w">   </span><span class="n">Q2</span><span class="w">  </span><span class="o">|</span><span class="w">  </span><span class="n">Q1</span>
+<span class="w">       </span><span class="o">|</span>
+<span class="o">-------+-------&gt;</span><span class="w"> </span><span class="n">Re</span>
+<span class="w">       </span><span class="o">|</span>
+<span class="w">   </span><span class="n">Q3</span><span class="w">  </span><span class="o">|</span><span class="w">  </span><span class="n">Q4</span>
+<span class="w">       </span><span class="o">|</span>
+</code></pre></div>
+
+<ul>
+<li>0型系统：从实轴正半轴开始</li>
+<li>1型系统：从负虚轴无穷远处开始</li>
+<li>2型系统：从正实轴无穷远处开始</li>
+</ul>
+<h3 id="233-nichols">2.3.3 Nichols图</h3>
+<p>Nichols图在对数幅值-相位平面上绘制开环频率响应，结合了Bode图和Nyquist图的优点。</p>
+<p><strong>坐标系</strong>：</p>
+<ul>
+<li>横轴：相位（度）</li>
+<li>纵轴：幅值（dB）</li>
+</ul>
+<p><strong>等值线</strong>：</p>
+<ul>
+<li>等闭环幅值线（M圆）</li>
+<li>等闭环相位线（N圆）</li>
+</ul>
+<p><strong>优势</strong>：</p>
+<ul>
+<li>直接读取闭环频率响应</li>
+<li>便于控制器设计</li>
+<li>稳定裕度清晰可见</li>
+</ul>
+<h3 id="234">2.3.4 频域性能指标</h3>
+<p><strong>带宽相关指标</strong>：</p>
+<ul>
+<li><strong>带宽</strong> $\omega_B$：闭环幅值降至 $-3$ dB的频率</li>
+<li><strong>谐振频率</strong> $\omega_r$：闭环幅值最大处的频率</li>
+<li><strong>谐振峰值</strong> $M_r$：最大闭环增益</li>
+</ul>
+<p><strong>关系式</strong>：</p>
+<ul>
+<li>带宽与上升时间：$t_r \cdot \omega_B \approx 2.2$（对于二阶系统）</li>
+<li>谐振峰值与超调：$M_r \approx 1 + 0.4M_p$（$M_p$为百分比超调）</li>
+<li>相位裕度与阻尼比：$PM \approx 100\zeta$（当 $\zeta &lt; 0.7$）</li>
+</ul>
+<h2 id="24_1">2.4 根轨迹技术</h2>
+<p>根轨迹描述了当系统参数（通常是增益）变化时，闭环极点在复平面上的轨迹。这是Walter R. Evans在1948年发明的图解法，至今仍是控制系统设计的重要工具。</p>
+<h3 id="241">2.4.1 根轨迹基本概念</h3>
+<p>考虑负反馈系统，开环传递函数为 $KG(s)H(s)$，闭环特征方程：
+$$1 + KG(s)H(s) = 0$$
+根轨迹方程：
+$$KG(s)H(s) = -1$$
+幅值条件：$|KG(s)H(s)| = 1$
+相角条件：$\angle G(s)H(s) = (2k+1)\pi$，$k = 0, \pm1, \pm2, ...$</p>
+<h3 id="242">2.4.2 根轨迹绘制规则</h3>
+<ol>
+<li>
+<p><strong>起点和终点</strong>：
+   - 根轨迹始于开环极点（$K=0$）
+   - 终于开环零点或无穷远（$K=\infty$）</p>
+</li>
+<li>
+<p><strong>分支数</strong>：等于开环极点数</p>
+</li>
+<li>
+<p><strong>实轴上的根轨迹</strong>：实轴上某点右侧的实极点和实零点总数为奇数</p>
+</li>
+<li>
+<p><strong>渐近线</strong>：
+   - 渐近线数：$n-m$（极点数-零点数）
+   - 渐近线夹角：$\theta_a = \frac{(2k+1)\pi}{n-m}$
+   - 渐近线交点：$\sigma_a = \frac{\sum p_i - \sum z_j}{n-m}$</p>
+</li>
+<li>
+<p><strong>分离点和会合点</strong>：满足 $\frac{dK}{ds} = 0$</p>
+</li>
+<li>
+<p><strong>与虚轴交点</strong>：使用Routh判据或代入 $s = j\omega$</p>
+</li>
+<li>
+<p><strong>出射角和入射角</strong>：
+   - 出射角（从极点）：$\theta_d = (2k+1)\pi - \sum\angle(p_i-p_j) + \sum\angle(p_i-z_k)$
+   - 入射角（到零点）：$\phi_a = (2k+1)\pi + \sum\angle(z_i-p_j) - \sum\angle(z_i-z_k)$</p>
+</li>
+</ol>
+<h3 id="243">2.4.3 根轨迹设计应用</h3>
+<p><strong>增加零点的影响</strong>：</p>
+<ul>
+<li>将根轨迹向左"拉"，提高稳定性</li>
+<li>减小超调，加快响应</li>
+</ul>
+<p><strong>增加极点的影响</strong>：</p>
+<ul>
+<li>将根轨迹向右"推"，降低稳定性</li>
+<li>可能增加超调</li>
+</ul>
+<p><strong>设计示例</strong>：PD控制器 $K(s+z)$</p>
+<ul>
+<li>零点位置选择影响主导极点位置</li>
+<li>通过几何关系确定期望闭环极点对应的增益</li>
+</ul>
+<h2 id="25_1">2.5 案例研究：飞机姿态控制系统分析</h2>
+<h3 id="251">2.5.1 系统建模</h3>
+<p>考虑飞机俯仰角控制系统。飞机的短周期俯仰动力学可以简化为：
+$$\ddot{\theta} = M_\alpha \alpha + M_q \dot{\theta} + M_{\delta_e} \delta_e$$
+其中：</p>
+<ul>
+<li>$\theta$：俯仰角</li>
+<li>$\alpha$：攻角</li>
+<li>$\delta_e$：升降舵偏角</li>
+<li>$M_\alpha, M_q, M_{\delta_e}$：气动导数</li>
+</ul>
+<p>对于某型战斗机在巡航条件下：</p>
+<ul>
+<li>$M_\alpha = -1.5$ rad$^{-1}$s$^{-2}$</li>
+<li>$M_q = -0.5$ s$^{-1}$</li>
+<li>$M_{\delta_e} = -10$ rad$^{-1}$s$^{-2}$</li>
+</ul>
+<p>考虑小扰动线性化，攻角与俯仰角关系：$\alpha \approx \theta - \gamma$（$\gamma$为航迹角）</p>
+<p>简化后的传递函数：
+$$G(s) = \frac{\Theta(s)}{\Delta_e(s)} = \frac{10}{s^2 + 0.5s + 1.5}$$</p>
+<h3 id="252">2.5.2 时域分析</h3>
+<p>系统特征参数：</p>
+<ul>
+<li>自然频率：$\omega_n = \sqrt{1.5} = 1.22$ rad/s</li>
+<li>阻尼比：$\zeta = \frac{0.5}{2\sqrt{1.5}} = 0.204$</li>
+<li>系统为欠阻尼系统</li>
+</ul>
+<p>性能预测：</p>
+<ul>
+<li>超调量：$M_p = e^{-\pi \times 0.204/\sqrt{1-0.204^2}} = 51.6\%$</li>
+<li>峰值时间：$t_p = \frac{\pi}{1.22\sqrt{1-0.204^2}} = 2.63$ s</li>
+<li>调节时间（2%）：$t_s = \frac{4}{0.204 \times 1.22} = 16.1$ s</li>
+</ul>
+<p>这个响应显示系统虽然稳定，但超调过大，需要控制器改善性能。</p>
+<h3 id="253">2.5.3 频域分析</h3>
+<p>绘制Bode图关键点：</p>
+<ul>
+<li>直流增益：$20\log(10/1.5) = 16.5$ dB</li>
+<li>转折频率：$\omega_n = 1.22$ rad/s</li>
+<li>谐振峰：$M_r = \frac{1}{2\zeta\sqrt{1-\zeta^2}} = 2.52$（8 dB）</li>
+</ul>
+<p>开环传递函数（加入单位负反馈）：
+$$L(s) = \frac{10}{s^2 + 0.5s + 1.5}$$
+稳定裕度计算：</p>
+<ul>
+<li>增益交越频率：$\omega_{gc} \approx 2.1$ rad/s</li>
+<li>相位裕度：$PM = 180° - 135° = 45°$</li>
+<li>增益裕度：$GM = \infty$（无180°相位交越）</li>
+</ul>
+<h3 id="254">2.5.4 控制器设计考虑</h3>
+<p>基于分析结果，设计要求：</p>
+<ol>
+<li>减小超调至 $M_p &lt; 20\%$（需要 $\zeta &gt; 0.45$）</li>
+<li>加快响应速度（$t_s &lt; 5$ s）</li>
+<li>保持足够稳定裕度（$PM &gt; 45°$）</li>
+</ol>
+<p>可选方案：</p>
+<ul>
+<li><strong>PD控制器</strong>：增加阻尼，减小超调</li>
+<li><strong>超前补偿器</strong>：提高相位裕度和响应速度</li>
+<li><strong>PID控制器</strong>：消除稳态误差，改善动态性能</li>
+</ul>
+<h3 id="255">2.5.5 参数灵敏度分析</h3>
+<p>实际飞行中，气动参数随飞行条件变化：</p>
+<ul>
+<li>高度变化：空气密度影响 $M_{\delta_e}$</li>
+<li>速度变化：动压影响所有气动导数</li>
+<li>重心位置：影响 $M_\alpha$</li>
+</ul>
+<p>使用根轨迹分析参数变化影响：
+当 $M_{\delta_e}$ 在 $[8, 12]$ 范围变化时，闭环极点轨迹显示系统保持稳定，但性能有所变化。这要求控制器具有鲁棒性。</p>
+<h3 id="256">2.5.6 实际工程考虑</h3>
+<ol>
+<li>
+<p><strong>执行器限制</strong>：
+   - 升降舵偏角限制：$|\delta_e| &lt; 25°$
+   - 偏转速率限制：$|\dot{\delta_e}| &lt; 60°/s$</p>
+</li>
+<li>
+<p><strong>传感器噪声</strong>：
+   - 陀螺仪噪声：典型RMS = 0.01°/s
+   - 需要适当滤波但不能过度延迟</p>
+</li>
+<li>
+<p><strong>结构振动</strong>：
+   - 机身弹性模态（典型 10-50 Hz）
+   - 控制器带宽需避开这些频率</p>
+</li>
+<li>
+<p><strong>飞行包线保护</strong>：
+   - 攻角限制防止失速
+   - 过载限制保护结构</p>
+</li>
+</ol>
+<h2 id="26-harry-nyquist-1889-1976">2.6 历史人物：Harry Nyquist (1889-1976)</h2>
+<p>Harry Nyquist是信息论和控制理论的先驱之一。1932年，他在贝尔实验室工作期间发表了具有里程碑意义的论文《Regeneration Theory》，提出了判断反馈放大器稳定性的图形化方法，即后来的Nyquist稳定判据。</p>
+<p><strong>主要贡献</strong>：</p>
+<ol>
+<li>
+<p><strong>Nyquist稳定判据</strong>（1932）：首次将频域方法应用于稳定性分析，开创了频域控制理论</p>
+</li>
+<li>
+<p><strong>Nyquist采样定理</strong>（1928）：证明了采样频率必须至少是信号最高频率的两倍，奠定了数字信号处理基础</p>
+</li>
+<li>
+<p><strong>热噪声理论</strong>（1928）：与Johnson共同发现了热噪声的物理机制</p>
+</li>
+</ol>
+<p><strong>历史影响</strong>：</p>
+<p>Nyquist的工作直接促进了：</p>
+<ul>
+<li>二战期间火控系统的发展</li>
+<li>早期计算机控制系统设计</li>
+<li>现代通信系统理论</li>
+<li>数字控制理论基础</li>
+</ul>
+<p>他的方法之所以革命性，是因为：</p>
+<ul>
+<li>无需求解高阶特征方程</li>
+<li>可以处理时滞系统</li>
+<li>提供了稳定裕度的直观概念</li>
+<li>适用于实验数据</li>
+</ul>
+<p><strong>趣事</strong>：Nyquist最初的动机是解决贝尔电话系统中的啸叫问题。他的解决方案不仅解决了实际问题，还开创了整个控制理论分支。</p>
+<h2 id="27_1">2.7 前沿专题：分布参数系统的分析</h2>
+<p>传统控制理论假设系统参数集中，用常微分方程（ODE）描述。但许多实际系统的参数在空间上分布，需要偏微分方程（PDE）描述，称为分布参数系统（DPS）。</p>
+<h3 id="271">2.7.1 典型分布参数系统</h3>
+<ol>
+<li>
+<p><strong>柔性结构</strong>：
+   - 太空机械臂
+   - 大型天线
+   - 风力发电机叶片</p>
+</li>
+<li>
+<p><strong>热过程</strong>：
+   - 半导体晶圆加热
+   - 化学反应器温度控制
+   - 建筑物温度调节</p>
+</li>
+<li>
+<p><strong>流体系统</strong>：
+   - 管道流量控制
+   - 等离子体约束
+   - 交通流控制</p>
+</li>
+</ol>
+<h3 id="272">2.7.2 数学描述</h3>
+<p>考虑一维热传导方程：
+$$\frac{\partial T}{\partial t} = \alpha \frac{\partial^2 T}{\partial x^2} + b(x)u(t)$$
+边界条件：</p>
+<ul>
+<li>Dirichlet：$T(0,t) = T_0$</li>
+<li>Neumann：$\frac{\partial T}{\partial x}|_{x=L} = 0$</li>
+</ul>
+<h3 id="273">2.7.3 分析方法</h3>
+<ol>
+<li><strong>模态分析法</strong></li>
+</ol>
+<p>将PDE解展开为特征函数级数：
+$$T(x,t) = \sum_{n=1}^{\infty} q_n(t)\phi_n(x)$$
+得到无穷维状态空间模型，然后截断为有限维。</p>
+<ol start="2">
+<li><strong>传递函数法</strong></li>
+</ol>
+<p>对于线性DPS，可以导出传递函数：
+$$G(x,\xi,s) = \sum_{n=1}^{\infty} \frac{\phi_n(x)\phi_n(\xi)}{s - \lambda_n}$$
+其中$\lambda_n$为特征值，$\phi_n$为特征函数。</p>
+<ol start="3">
+<li><strong>有限元/有限差分法</strong></li>
+</ol>
+<p>将空间离散化，得到高维ODE系统：
+$$\dot{x} = Ax + Bu$$
+其中$A$是大型稀疏矩阵。</p>
+<h3 id="274">2.7.4 控制设计挑战</h3>
+<ol>
+<li><strong>溢出问题</strong>：未建模的高频模态可能导致不稳定</li>
+<li><strong>执行器/传感器配置</strong>：位置选择影响可控性和可观性</li>
+<li><strong>计算复杂度</strong>：高维系统的实时控制</li>
+<li><strong>鲁棒性</strong>：对未建模动态的敏感性</li>
+</ol>
+<h3 id="275">2.7.5 现代方法</h3>
+<ol>
+<li>
+<p><strong>边界控制</strong>
+仅在边界施加控制，内部动态通过扩散传播：
+$$u(t) = -k\frac{\partial T}{\partial x}|_{x=0}$$</p>
+</li>
+<li>
+<p><strong>后步法（Backstepping）</strong>
+通过坐标变换将PDE系统转化为稳定的目标系统。</p>
+</li>
+<li>
+<p><strong>基于学习的方法</strong>
+- 物理信息神经网络（PINN）
+- 强化学习用于PDE控制
+- 数据驱动的降阶模型</p>
+</li>
+</ol>
+<h3 id="276-iter">2.7.6 应用案例：ITER托卡马克等离子体控制</h3>
+<p>ITER（国际热核聚变实验堆）的等离子体形状控制是典型的DPS控制问题：</p>
+<ul>
+<li><strong>控制目标</strong>：维持等离子体的形状和位置</li>
+<li><strong>挑战</strong>：</li>
+<li>等离子体是连续介质（MHD方程）</li>
+<li>强非线性和不稳定性</li>
+<li>
+<p>毫秒级响应要求</p>
+</li>
+<li>
+<p><strong>解决方案</strong>：</p>
+</li>
+<li>基于Grad-Shafranov平衡方程的实时求解</li>
+<li>模型预测控制处理约束</li>
+<li>机器学习预测disruptions</li>
+</ul>
+<h2 id="28_1">2.8 本章小结</h2>
+<p>本章系统介绍了控制系统分析的核心方法：</p>
+<p><strong>时域分析</strong>：</p>
+<ul>
+<li>一阶、二阶系统的标准响应特征</li>
+<li>性能指标（超调、上升时间、调节时间）的计算</li>
+<li>主导极点概念简化高阶系统分析</li>
+</ul>
+<p><strong>稳定性判据</strong>：</p>
+<ul>
+<li>Routh-Hurwitz判据：代数方法判断稳定性</li>
+<li>Nyquist判据：频域图形化稳定性分析</li>
+<li>稳定裕度：量化系统的鲁棒性</li>
+</ul>
+<p><strong>频域分析</strong>：</p>
+<ul>
+<li>Bode图：对数坐标下的频率响应</li>
+<li>Nyquist图：复平面上的开环轨迹</li>
+<li>性能指标：带宽、谐振峰、稳定裕度</li>
+</ul>
+<p><strong>根轨迹技术</strong>：</p>
+<ul>
+<li>参数变化对闭环极点的影响</li>
+<li>七条绘制规则</li>
+<li>控制器设计的几何方法</li>
+</ul>
+<p><strong>关键公式汇总</strong>：</p>
+<ol>
+<li>二阶系统超调：$M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$</li>
+<li>调节时间：$t_s \approx 4/(\zeta\omega_n)$</li>
+<li>相位裕度：$PM = 180° + \angle G(j\omega_{gc})$</li>
+<li>Nyquist稳定条件：$Z = N + P = 0$</li>
+<li>根轨迹相角条件：$\angle G(s)H(s) = (2k+1)\pi$</li>
+</ol>
+<h2 id="29_1">2.9 练习题</h2>
+<h3 id="_3">基础题</h3>
+<p><strong>题2.1</strong> 一阶系统 $G(s) = \frac{10}{2s+1}$，求其对单位阶跃输入的响应，并计算达到稳态值95%所需的时间。</p>
+<details>
+<summary>提示</summary>
+<p>一阶系统的时间常数 $\tau = 2$，稳态值为直流增益。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>时间常数 $\tau = 2$ s，直流增益 $K = 10$。
+响应：$y(t) = 10(1 - e^{-t/2})$
+达到95%稳态值的时间：$t = 3\tau = 6$ s</p>
+</details>
+<p><strong>题2.2</strong> 二阶系统具有5%的超调量和2秒的峰值时间，求系统的自然频率和阻尼比。</p>
+<details>
+<summary>提示</summary>
+<p>使用超调公式和峰值时间公式建立方程组。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>从 $M_p = 0.05 = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$ 得 $\zeta = 0.69$
+从 $t_p = 2 = \frac{\pi}{\omega_n\sqrt{1-\zeta^2}}$ 得 $\omega_n = 2.18$ rad/s</p>
+</details>
+<p><strong>题2.3</strong> 使用Routh判据判断系统 $s^4 + 2s^3 + 3s^2 + 4s + 5 = 0$ 的稳定性。</p>
+<details>
+<summary>提示</summary>
+<p>构造Routh表，检查第一列符号变化。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>Routh表：</p>
+<div class="codehilite"><pre><span></span><code>s^4  | 1   3   5
+s^3  | 2   4   0
+s^2  | 1   5   0
+s^1  | -6  0
+s^0  | 5
+</code></pre></div>
+
+<p>第一列有符号变化（1到-6），系统不稳定。有2个右半平面极点。</p>
+</details>
+<p><strong>题2.4</strong> 开环传递函数 $G(s) = \frac{K}{s(s+2)(s+5)}$，绘制根轨迹的渐近线。</p>
+<details>
+<summary>提示</summary>
+<p>计算渐近线角度和交点。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>极点：0, -2, -5；零点：无
+渐近线数：3
+角度：60°, 180°, 300°
+交点：$\sigma_a = \frac{0+(-2)+(-5)}{3} = -2.33$</p>
+</details>
+<h3 id="_4">挑战题</h3>
+<p><strong>题2.5</strong> 某控制系统的开环传递函数为 $G(s)H(s) = \frac{K(s+1)}{s^2(s+10)}$。要求闭环系统具有阻尼比 $\zeta = 0.5$ 的主导极点对，使用根轨迹方法确定增益K的值。</p>
+<details>
+<summary>提示</summary>
+<p>$\zeta = 0.5$ 对应的极点位于与负实轴成60°的直线上。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>主导极点位于 $s = -\sigma \pm j\sigma\sqrt{3}$（60°线）
+应用相角条件找到根轨迹与60°线的交点
+通过幅值条件计算对应的K值
+结果：$K \approx 45$，主导极点约为 $s = -1.5 \pm j2.6$</p>
+</details>
+<p><strong>题2.6</strong> 含时滞的系统 $G(s) = \frac{e^{-0.5s}}{s+1}$ 采用比例控制 $K$。求保证闭环稳定的最大增益 $K_{max}$。</p>
+<details>
+<summary>提示</summary>
+<p>使用Nyquist判据或相位裕度方法。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>开环传递函数：$L(s) = \frac{Ke^{-0.5s}}{s+1}$
+相位：$\phi(\omega) = -\tan^{-1}(\omega) - 0.5\omega$
+当 $\phi = -180°$ 时，求得 $\omega_c = 2.39$ rad/s
+此时 $|G(j\omega_c)| = 0.387$
+因此 $K_{max} = 1/0.387 = 2.58$</p>
+</details>
+<p><strong>题2.7</strong> 设计一个控制器使得单位负反馈系统 $G(s) = \frac{1}{s(s+1)}$ 具有相位裕度 $PM \geq 50°$ 和静态速度误差系数 $K_v \geq 10$。</p>
+<details>
+<summary>提示</summary>
+<p>考虑超前补偿器或PD控制器。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>原系统 $K_v = 1$，需要增益 $K = 10$
+$G_1(s) = \frac{10}{s(s+1)}$ 的相位裕度约为18°
+需要超前补偿器提供32°相位超前
+设计超前补偿器：$G_c(s) = \frac{s+2}{s+10}$
+验证：新系统满足 $PM = 51°$，$K_v = 10$</p>
+</details>
+<p><strong>题2.8</strong>（开放题）讨论为什么实际工程中很少使用纯微分控制，以及如何在保留微分作用的同时避免其缺点。</p>
+<details>
+<summary>提示</summary>
+<p>考虑噪声放大、物理不可实现性、高频增益等问题。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>纯微分的问题：</p>
+<ol>
+<li>放大高频噪声</li>
+<li>物理不可实现（需要预测未来）</li>
+<li>对阶跃输入产生冲激响应</li>
+</ol>
+<p>解决方案：</p>
+<ol>
+<li>带低通滤波的微分：$\frac{s}{1+\tau_f s}$</li>
+<li>PID控制器中的微分项滤波</li>
+<li>使用状态观测器估计导数</li>
+<li>采用超前补偿器代替纯微分</li>
+</ol>
+</details>
+<h2 id="210_1">2.10 常见陷阱与错误</h2>
+<h3 id="1-routh">1. <strong>Routh判据的特殊情况处理不当</strong></h3>
+<p><strong>错误</strong>：遇到第一列出现零时直接判断系统不稳定</p>
+<p><strong>正确做法</strong>：</p>
+<ul>
+<li>第一列零元素：用 $\epsilon \to 0^+$ 替代</li>
+<li>整行为零：构造辅助多项式</li>
+</ul>
+<h3 id="2-nyquist">2. <strong>忽视Nyquist图的完整性</strong></h3>
+<p><strong>错误</strong>：只绘制 $\omega: 0 \to \infty$ 部分</p>
+<p><strong>正确做法</strong>：</p>
+<ul>
+<li>必须包括 $\omega: -\infty \to +\infty$ 的完整轨迹</li>
+<li>虚轴极点需要用无穷小半圆绕过</li>
+</ul>
+<h3 id="3">3. <strong>根轨迹分离点计算错误</strong></h3>
+<p><strong>错误</strong>：使用 $\frac{dG(s)}{ds} = 0$ 而不是 $\frac{dK}{ds} = 0$</p>
+<p><strong>正确做法</strong>：
+从 $K = -\frac{1}{G(s)}$ 出发，求 $\frac{dK}{ds} = 0$</p>
+<h3 id="4">4. <strong>混淆开环和闭环概念</strong></h3>
+<p><strong>错误</strong>：将开环极点当作系统响应的极点</p>
+<p><strong>正确做法</strong>：</p>
+<ul>
+<li>开环极点：用于根轨迹起点和Nyquist判据</li>
+<li>闭环极点：决定系统时域响应</li>
+</ul>
+<h3 id="5">5. <strong>相位裕度的符号混淆</strong></h3>
+<p><strong>错误</strong>：计算相位裕度时使用 $PM = \angle G(j\omega_{gc}) - 180°$</p>
+<p><strong>正确做法</strong>：
+$PM = 180° + \angle G(j\omega_{gc})$（注意是加号）</p>
+<h3 id="6">6. <strong>忽略模型适用范围</strong></h3>
+<p><strong>错误</strong>：对所有系统都应用线性分析方法</p>
+<p><strong>正确做法</strong>：</p>
+<ul>
+<li>检查线性化条件是否满足</li>
+<li>考虑饱和、死区等非线性因素</li>
+<li>验证小信号假设</li>
+</ul>
+<h3 id="7">7. <strong>数值计算精度问题</strong></h3>
+<p><strong>错误</strong>：高阶系统直接计算特征值</p>
+<p><strong>正确做法</strong>：</p>
+<ul>
+<li>使用数值稳定的算法</li>
+<li>注意条件数问题</li>
+<li>考虑使用符号计算验证</li>
+</ul>
+<h3 id="8">8. <strong>频率单位混淆</strong></h3>
+<p><strong>错误</strong>：混用rad/s和Hz</p>
+<p><strong>正确做法</strong>：</p>
+<ul>
+<li>Bode图通常用rad/s</li>
+<li>明确标注单位</li>
+<li>转换关系：$f(Hz) = \omega(rad/s)/(2\pi)$</li>
+</ul>
+<h2 id="211_2">2.11 最佳实践检查清单</h2>
+<h3 id="_5">系统分析前的准备</h3>
+<ul>
+<li>[ ] <strong>明确系统边界和接口</strong></li>
+<li>输入输出定义清楚</li>
+<li>扰动和噪声源识别</li>
+<li>
+<p>测量点和控制点确定</p>
+</li>
+<li>
+<p>[ ] <strong>验证模型假设</strong></p>
+</li>
+<li>线性化范围合理性</li>
+<li>时不变假设的有效性</li>
+<li>
+<p>忽略动态的合理性</p>
+</li>
+<li>
+<p>[ ] <strong>参数不确定性量化</strong></p>
+</li>
+<li>标称值和变化范围</li>
+<li>最坏情况分析</li>
+<li>蒙特卡洛仿真考虑</li>
+</ul>
+<h3 id="_6">时域分析检查</h3>
+<ul>
+<li>[ ] <strong>性能指标完整性</strong></li>
+<li>瞬态指标（超调、上升时间）</li>
+<li>稳态指标（误差、精度）</li>
+<li>
+<p>鲁棒性指标（灵敏度）</p>
+</li>
+<li>
+<p>[ ] <strong>测试信号选择</strong></p>
+</li>
+<li>阶跃响应（基本）</li>
+<li>斜坡响应（跟踪性能）</li>
+<li>脉冲响应（动态特性）</li>
+</ul>
+<h3 id="_7">频域分析检查</h3>
+<ul>
+<li>[ ] <strong>频率范围合理性</strong></li>
+<li>覆盖系统带宽</li>
+<li>包含潜在谐振频率</li>
+<li>
+<p>考虑执行器带宽限制</p>
+</li>
+<li>
+<p>[ ] <strong>稳定裕度评估</strong></p>
+</li>
+<li>增益裕度 &gt; 6 dB</li>
+<li>相位裕度 &gt; 45°</li>
+<li>灵敏度峰值 &lt; 2 (6 dB)</li>
+</ul>
+<h3 id="_8">稳定性分析检查</h3>
+<ul>
+<li>[ ] <strong>多种方法验证</strong></li>
+<li>特征值计算</li>
+<li>Routh-Hurwitz判据</li>
+<li>Nyquist判据</li>
+<li>
+<p>仿真验证</p>
+</li>
+<li>
+<p>[ ] <strong>参数敏感性分析</strong></p>
+</li>
+<li>关键参数识别</li>
+<li>稳定边界确定</li>
+<li>分岔分析（如需要）</li>
+</ul>
+<h3 id="_9">根轨迹设计检查</h3>
+<ul>
+<li>[ ] <strong>设计约束满足</strong></li>
+<li>稳定性要求</li>
+<li>性能规格</li>
+<li>
+<p>鲁棒性要求</p>
+</li>
+<li>
+<p>[ ] <strong>实现可行性</strong></p>
+</li>
+<li>控制器阶数合理</li>
+<li>参数物理可实现</li>
+<li>计算复杂度可接受</li>
+</ul>
+<h3 id="_10">文档和验证</h3>
+<ul>
+<li>[ ] <strong>分析文档完整</strong></li>
+<li>假设条件明确</li>
+<li>分析方法说明</li>
+<li>
+<p>结果解释清晰</p>
+</li>
+<li>
+<p>[ ] <strong>验证计划制定</strong></p>
+</li>
+<li>仿真验证方案</li>
+<li>硬件在环测试</li>
+<li>实际系统验证</li>
+</ul>
+<h3 id="_11">工程实践考虑</h3>
+<ul>
+<li>[ ] <strong>实际约束纳入</strong></li>
+<li>执行器饱和</li>
+<li>传感器噪声</li>
+<li>
+<p>采样和量化效应</p>
+</li>
+<li>
+<p>[ ] <strong>故障模式分析</strong></p>
+</li>
+<li>传感器失效</li>
+<li>执行器故障</li>
+<li>
+<p>通信中断</p>
+</li>
+<li>
+<p>[ ] <strong>安全性评估</strong></p>
+</li>
+<li>失效安全设计</li>
+<li>紧急停止机制</li>
+<li>降级运行模式</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter1.html" class="nav-link prev">← 第1章：控制系统概述与数学基础</a><a href="chapter3.html" class="nav-link next">第3章：经典控制器设计 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

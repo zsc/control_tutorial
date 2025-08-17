@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第5章：最优控制理论</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">现代控制理论与应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：控制系统概述与数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：系统分析基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：经典控制器设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：状态空间方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：最优控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：卡尔曼滤波与随机控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：鲁棒控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：非线性控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：滑模控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：模型预测控制（MPC）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="5">第5章：最优控制理论</h1>
+<h2 id="_1">本章概要</h2>
+<p>最优控制理论是现代控制理论的核心分支，它研究如何在满足系统动力学约束的条件下，寻找使某个性能指标达到最优的控制策略。本章将从变分法的基本原理出发，深入探讨Pontryagin最大值原理、线性二次调节器（LQR）、代数Riccati方程以及动态规划方法。我们将通过Apollo登月舱轨迹优化和Boston Dynamics Spot四足机器人步态优化两个经典案例，展示最优控制理论在实际工程中的应用。</p>
+<h2 id="51-pontryagin">5.1 变分法与Pontryagin最大值原理</h2>
+<h3 id="511">5.1.1 变分法基础</h3>
+<p>变分法是研究泛函极值问题的数学工具。在最优控制中，我们需要找到使性能指标泛函达到极值的控制函数。</p>
+<p>考虑一般形式的最优控制问题：</p>
+<p>$$
+\min_{u(\cdot)} J = \phi(x(t_f), t_f) + \int_{t_0}^{t_f} L(x(t), u(t), t) dt
+$$</p>
+<p>其中：</p>
+<ul>
+<li>$x(t) \in \mathbb{R}^n$ 是状态向量</li>
+<li>$u(t) \in \mathbb{R}^m$ 是控制输入</li>
+<li>$\phi$ 是终端代价</li>
+<li>$L$ 是运行代价</li>
+</ul>
+<p>系统动力学约束为：
+$$
+\dot{x}(t) = f(x(t), u(t), t), \quad x(t_0) = x_0
+$$</p>
+<h3 id="512-euler-lagrange">5.1.2 Euler-Lagrange方程</h3>
+<p>对于无约束的变分问题，最优解必须满足Euler-Lagrange方程。考虑简单的泛函：</p>
+<p>$$
+J[y] = \int_{a}^{b} F(x, y, y') dx
+$$</p>
+<p>其必要条件为：
+$$
+\frac{\partial F}{\partial y} - \frac{d}{dx}\left(\frac{\partial F}{\partial y'}\right) = 0
+$$</p>
+<h3 id="513-pontryagin">5.1.3 Pontryagin最大值原理</h3>
+<p>Pontryagin最大值原理提供了求解有约束最优控制问题的必要条件。定义哈密顿函数：</p>
+<p>$$
+H(x, u, \lambda, t) = L(x, u, t) + \lambda^T f(x, u, t)
+$$</p>
+<p>其中 $\lambda(t) \in \mathbb{R}^n$ 是协态向量（拉格朗日乘子）。</p>
+<p><strong>最大值原理的必要条件：</strong></p>
+<ol>
+<li>
+<p><strong>状态方程</strong>：
+   $$
+\dot{x} = \frac{\partial H}{\partial \lambda} = f(x, u, t)
+$$</p>
+</li>
+<li>
+<p><strong>协态方程</strong>：
+   $$
+\dot{\lambda} = -\frac{\partial H}{\partial x}
+$$</p>
+</li>
+<li>
+<p><strong>最优性条件</strong>：
+   $$
+H(x^*, u^*, \lambda^*, t) = \min_{u \in U} H(x^*, u, \lambda^*, t)
+$$</p>
+</li>
+<li>
+<p><strong>横截条件</strong>（边界条件）：
+   - 固定终端时间：$\lambda(t_f) = \frac{\partial \phi}{\partial x}|_{t=t_f}$
+   - 自由终端时间：$H(t_f) + \frac{\partial \phi}{\partial t}|_{t=t_f} = 0$</p>
+</li>
+</ol>
+<h3 id="514">5.1.4 最小时间控制示例</h3>
+<p>考虑双积分器系统的最小时间控制问题：</p>
+<div class="codehilite"><pre><span></span><code>系统：
+ẋ₁ = x₂
+ẋ₂ = u
+|u| ≤ 1
+
+目标：从初始状态到原点的最小时间控制
+</code></pre></div>
+
+<p>应用最大值原理：</p>
+<p>哈密顿函数：
+$$
+H = 1 + \lambda_1 x_2 + \lambda_2 u
+$$</p>
+<p>协态方程：
+$$
+\dot{\lambda}_1 = 0 \Rightarrow \lambda_1 = c_1 \text{（常数）}
+$$
+$$
+\dot{\lambda}_2 = -\lambda_1 = -c_1 \Rightarrow \lambda_2 = -c_1 t + c_2
+$$</p>
+<p>最优控制（Bang-Bang控制）：
+$$
+u^* = -\text{sign}(\lambda_2) = -\text{sign}(-c_1 t + c_2)
+$$</p>
+<p>这表明最优控制在 $u = \pm 1$ 之间切换，形成典型的Bang-Bang控制策略。</p>
+<h2 id="52-lqr">5.2 线性二次调节器（LQR）</h2>
+<h3 id="521-lqr">5.2.1 LQR问题描述</h3>
+<p>线性二次调节器是最优控制理论中最重要和最实用的结果之一。考虑线性时不变系统：</p>
+<p>$$
+\dot{x}(t) = Ax(t) + Bu(t)
+$$</p>
+<p>目标是最小化二次性能指标：</p>
+<p>$$
+J = \int_0^\infty (x^T Q x + u^T R u) dt
+$$</p>
+<p>其中：</p>
+<ul>
+<li>$Q \succeq 0$ 是状态权重矩阵（半正定）</li>
+<li>$R \succ 0$ 是控制权重矩阵（正定）</li>
+</ul>
+<h3 id="522-lqr">5.2.2 LQR解的推导</h3>
+<p>应用最大值原理，哈密顿函数为：</p>
+<p>$$
+H = x^T Q x + u^T R u + \lambda^T (Ax + Bu)
+$$</p>
+<p>最优性条件 $\frac{\partial H}{\partial u} = 0$ 给出：</p>
+<p>$$
+2Ru + B^T \lambda = 0 \Rightarrow u^* = -\frac{1}{2}R^{-1}B^T \lambda
+$$</p>
+<p>假设协态与状态成线性关系：$\lambda = 2Px$，其中 $P$ 是待定的对称矩阵。</p>
+<p>代入协态方程并整理，可得代数Riccati方程（将在5.3节详细讨论）。</p>
+<h3 id="523-lqr">5.2.3 LQR控制律</h3>
+<p>LQR的最优控制律为状态反馈形式：</p>
+<p>$$
+u^*(t) = -Kx(t)
+$$</p>
+<p>其中反馈增益矩阵：
+$$
+K = R^{-1}B^T P
+$$</p>
+<p>$P$ 是代数Riccati方程的解：
+$$
+A^T P + PA - PBR^{-1}B^T P + Q = 0
+$$</p>
+<h3 id="524-lqr">5.2.4 LQR的重要性质</h3>
+<ol>
+<li>
+<p><strong>稳定性保证</strong>：若 $(A, B)$ 可控，$(A, \sqrt{Q})$ 可观，则闭环系统 $\dot{x} = (A - BK)x$ 渐近稳定。</p>
+</li>
+<li>
+<p><strong>相位裕度</strong>：LQR控制器在每个输入通道上至少有60度的相位裕度。</p>
+</li>
+<li>
+<p><strong>增益裕度</strong>：增益裕度为 $[0.5, \infty)$，即系统对增益变化具有很强的鲁棒性。</p>
+</li>
+<li>
+<p><strong>最优性</strong>：LQR给出的是全局最优解，不存在局部最优。</p>
+</li>
+</ol>
+<h3 id="525">5.2.5 权重矩阵选择技巧</h3>
+<p>选择合适的 $Q$ 和 $R$ 矩阵是LQR设计的关键：</p>
+<ol>
+<li>
+<p><strong>Bryson规则</strong>：
+   $$
+Q_{ii} = \frac{1}{x_{i,\max}^2}, \quad R_{jj} = \frac{1}{u_{j,\max}^2}
+$$</p>
+</li>
+<li>
+<p><strong>输出加权</strong>：若只关心输出 $y = Cx$，可设：
+   $$
+Q = C^T W_y C
+$$</p>
+</li>
+<li>
+<p><strong>迭代调整</strong>：
+   - 增大 $Q$ 的元素：加快状态收敛
+   - 增大 $R$ 的元素：减小控制能量</p>
+</li>
+</ol>
+<h2 id="53-riccati">5.3 代数Riccati方程</h2>
+<h3 id="531-riccaticare">5.3.1 连续时间代数Riccati方程（CARE）</h3>
+<p>代数Riccati方程是LQR和许多其他最优控制问题的核心。标准形式为：</p>
+<p>$$
+A^T P + PA - PBR^{-1}B^T P + Q = 0
+$$</p>
+<p>这是一个关于对称矩阵 $P$ 的非线性矩阵方程。</p>
+<h3 id="532-riccati">5.3.2 Riccati方程的性质</h3>
+<ol>
+<li>
+<p><strong>解的存在性</strong>：若 $(A, B)$ 可镇定，$(A, \sqrt{Q})$ 无不可观的不稳定模态，则存在唯一的正定解 $P \succ 0$。</p>
+</li>
+<li>
+<p><strong>解的唯一性</strong>：在上述条件下，存在唯一的镇定解，即使闭环系统 $A - BR^{-1}B^T P$ 稳定的解。</p>
+</li>
+<li>
+<p><strong>对称性</strong>：Riccati方程的解必定是对称矩阵。</p>
+</li>
+</ol>
+<h3 id="533">5.3.3 数值求解方法</h3>
+<ol>
+<li><strong>Schur方法</strong>（最常用）：
+   构造哈密顿矩阵：
+   $$
+\mathcal{H} = \begin{bmatrix}
+   A &amp; -BR^{-1}B^T \\
+   -Q &amp; -A^T
+   \end{bmatrix}
+$$</li>
+</ol>
+<p>通过Schur分解找到稳定子空间，从而求得 $P$。</p>
+<ol start="2">
+<li>
+<p><strong>迭代方法</strong>：
+   - Newton-Raphson迭代
+   - Kleinman迭代（保证单调收敛）</p>
+</li>
+<li>
+<p><strong>矩阵符号函数法</strong>：
+   利用矩阵符号函数的性质求解。</p>
+</li>
+</ol>
+<h3 id="534-riccatidare">5.3.4 离散时间代数Riccati方程（DARE）</h3>
+<p>对于离散系统 $x_{k+1} = Ax_k + Bu_k$，对应的DARE为：</p>
+<p>$$
+P = A^T PA - A^T PB(R + B^T PB)^{-1}B^T PA + Q
+$$</p>
+<h3 id="535-riccati">5.3.5 Riccati方程的物理意义</h3>
+<p>Riccati方程的解 $P$ 可以理解为"代价-to-go"矩阵：</p>
+<p>$$
+V(x) = x^T P x
+$$</p>
+<p>表示从状态 $x$ 出发，采用最优控制策略到达原点的最小代价。</p>
+<h2 id="54-hjb">5.4 动态规划与HJB方程</h2>
+<h3 id="541-bellman">5.4.1 Bellman最优性原理</h3>
+<p>动态规划基于Bellman的最优性原理：</p>
+<blockquote>
+<p>"最优策略具有这样的性质：无论初始状态和初始决策如何，对于由初始决策所产生的状态，其余的决策必须构成相对于该状态的最优策略。"</p>
+</blockquote>
+<h3 id="542-hjb">5.4.2 值函数与HJB方程</h3>
+<p>定义值函数（最优代价-to-go）：</p>
+<p>$$
+V(x, t) = \min_{u(\cdot)} \left\{ \int_t^{t_f} L(x(\tau), u(\tau), \tau) d\tau + \phi(x(t_f), t_f) \right\}
+$$</p>
+<p>Hamilton-Jacobi-Bellman（HJB）偏微分方程：</p>
+<p>$$
+-\frac{\partial V}{\partial t} = \min_u \left\{ L(x, u, t) + \left(\frac{\partial V}{\partial x}\right)^T f(x, u, t) \right\}
+$$</p>
+<p>边界条件：$V(x, t_f) = \phi(x, t_f)$</p>
+<h3 id="543-hjb">5.4.3 HJB方程与最大值原理的关系</h3>
+<p>两种方法本质上是等价的：</p>
+<ul>
+<li>协态向量：$\lambda = \frac{\partial V}{\partial x}$</li>
+<li>哈密顿函数的最小值：$H^* = -\frac{\partial V}{\partial t}$</li>
+</ul>
+<h3 id="544-hjb">5.4.4 线性二次问题的HJB解</h3>
+<p>对于LQR问题，假设值函数为二次形式：</p>
+<p>$$
+V(x, t) = x^T P(t) x
+$$</p>
+<p>代入HJB方程，可得Riccati微分方程：</p>
+<p>$$
+-\dot{P} = A^T P + PA - PBR^{-1}B^T P + Q
+$$</p>
+<p>稳态时 $\dot{P} = 0$，即得到代数Riccati方程。</p>
+<h3 id="545">5.4.5 数值动态规划</h3>
+<p>对于非线性系统，HJB方程通常没有解析解，需要数值方法：</p>
+<ol>
+<li><strong>网格法</strong>：在状态空间离散化，用有限差分逼近</li>
+<li><strong>近似动态规划</strong>：使用函数逼近（如神经网络）表示值函数</li>
+<li><strong>微分动态规划（DDP）</strong>：局部二次逼近，迭代改进轨迹</li>
+</ol>
+<h2 id="55">5.5 案例研究</h2>
+<h3 id="551-1apollo">5.5.1 案例1：Apollo登月舱轨迹优化</h3>
+<p>Apollo登月舱的下降轨迹优化是最优控制理论的经典应用。1969年的登月任务中，需要在有限燃料约束下实现安全着陆。</p>
+<p><strong>问题描述：</strong></p>
+<p>登月舱从高度 $h_0 = 15000$ m、速度 $v_0 = 450$ m/s开始下降，需要优化推力控制使其软着陆（$h_f = 0$, $v_f = 0$）。</p>
+<p><strong>动力学模型：</strong>
+$$
+\begin{aligned}
+\dot{h} &amp;= v \\
+\dot{v} &amp;= -g + \frac{T}{m} \\
+\dot{m} &amp;= -\alpha T
+\end{aligned}
+$$</p>
+<p>其中：</p>
+<ul>
+<li>$h$ 是高度，$v$ 是垂直速度</li>
+<li>$g = 1.62$ m/s² 是月球重力加速度</li>
+<li>$T$ 是推力（控制变量），$0 \leq T \leq T_{\max}$</li>
+<li>$m$ 是质量，$\alpha$ 是燃料消耗率</li>
+</ul>
+<p><strong>优化目标：</strong></p>
+<p>最小化燃料消耗（等价于最大化终端质量）：
+$$
+J = -m(t_f)
+$$</p>
+<p><strong>应用Pontryagin最大值原理：</strong></p>
+<p>哈密顿函数：
+$$
+H = \lambda_h v + \lambda_v \left(-g + \frac{T}{m}\right) + \lambda_m (-\alpha T)
+$$</p>
+<p>协态方程：
+$$
+\begin{aligned}
+\dot{\lambda}_h &amp;= 0 \Rightarrow \lambda_h = c_1 \\
+\dot{\lambda}_v &amp;= -\lambda_h = -c_1 \\
+\dot{\lambda}_m &amp;= \lambda_v \frac{T}{m^2}
+\end{aligned}
+$$</p>
+<p>开关函数：
+$$
+S = \frac{\lambda_v}{m} - \alpha \lambda_m
+$$</p>
+<p>最优控制策略（Bang-Bang）：
+$$
+T^* = \begin{cases}
+T_{\max} &amp; \text{if } S &gt; 0 \\
+0 &amp; \text{if } S &lt; 0
+\end{cases}
+$$</p>
+<p><strong>工程实现：</strong></p>
+<p>实际Apollo制导计算机使用了简化的多项式制导律，基于最优轨迹的近似：</p>
+<p>$$
+T(t) = a_0 + a_1 t + a_2 t^2
+$$</p>
+<p>系数通过边界条件和燃料约束确定。这种方法计算简单，适合1969年的计算能力限制。</p>
+<p><strong>现代改进：</strong></p>
+<p>现代方法使用凸优化技术，将问题转化为二阶锥规划（SOCP）：</p>
+<p>$$
+\begin{aligned}
+\min_{u, \sigma} \quad &amp; -\ln(m(t_f)) \\
+\text{s.t.} \quad &amp; \dot{r} = v \\
+&amp; \dot{v} = g + \frac{u}{m} \\
+&amp; \dot{m} = -\alpha |u| \\
+&amp; |u| \leq T_{\max} \\
+&amp; \cos\theta_{\max} |u| \leq u_z
+\end{aligned}
+$$</p>
+<p>这种方法可以处理更复杂的约束，如姿态限制、落点精度等。</p>
+<h3 id="552-2boston-dynamics-spot">5.5.2 案例2：Boston Dynamics Spot四足机器人步态优化</h3>
+<p>Spot机器人的动态步态需要实时优化控制，以实现稳定、高效的运动。</p>
+<p><strong>简化模型：</strong></p>
+<p>采用单刚体动力学模型（SRBD）：</p>
+<p>$$
+\begin{aligned}
+m\ddot{r} &amp;= mg + \sum_{i=1}^{4} f_i \\
+I\dot{\omega} &amp;= \sum_{i=1}^{4} (p_i - r) \times f_i
+\end{aligned}
+$$</p>
+<p>其中：</p>
+<ul>
+<li>$r$ 是质心位置，$m = 30$ kg是总质量</li>
+<li>$I$ 是惯性张量，$\omega$ 是角速度</li>
+<li>$f_i$ 是第$i$条腿的接触力</li>
+<li>$p_i$ 是足端位置</li>
+</ul>
+<p><strong>优化问题：</strong></p>
+<p>在每个控制周期（10ms）内求解：</p>
+<p>$$
+\min_{f_i, \tau_j} J = \sum_{k=0}^{N} \left( |x_k - x_k^{ref}|_Q^2 + \sum_{i=1}^{4} |f_{i,k}|_R^2 \right)
+$$</p>
+<p>约束条件：</p>
+<ol>
+<li><strong>动力学约束</strong>：满足SRBD方程</li>
+<li><strong>摩擦锥约束</strong>：$|f_{i,xy}| \leq \mu f_{i,z}$，$\mu = 0.6$</li>
+<li><strong>接触约束</strong>：支撑相 $f_{i,z} &gt; 0$，摆动相 $f_i = 0$</li>
+<li><strong>关节力矩限制</strong>：$|\tau_j| \leq \tau_{\max}$</li>
+</ol>
+<p><strong>分层控制架构：</strong></p>
+<div class="codehilite"><pre><span></span><code>高层：步态规划器
+  ↓ (步态参数、落脚点)
+中层：MPC控制器
+  ↓ (期望接触力)
+底层：全身控制器（WBC）
+  ↓ (关节力矩)
+硬件：电机驱动器
+</code></pre></div>
+
+<p><strong>MPC实现：</strong></p>
+<p>使用凸化的MPC，线性化动力学：</p>
+<p>$$
+x_{k+1} = A_k x_k + B_k u_k + g_k
+$$</p>
+<p>其中状态 $x = [r, \dot{r}, \theta, \omega]$，控制 $u = [f_1, ..., f_4]$。</p>
+<p>通过QP求解器（如OSQP）实时求解，计算时间 &lt; 3ms。</p>
+<p><strong>步态优化：</strong></p>
+<p>不同步态的优化目标：</p>
+<ol>
+<li>
+<p><strong>Trot（对角步态）</strong>：
+   - 最小化垂直方向加速度变化
+   - 相位差：对角腿同步，$\phi = 0.5$</p>
+</li>
+<li>
+<p><strong>Bound（跳跃步态）</strong>：
+   - 最大化前进速度
+   - 前后腿交替，$\phi = 0.5$</p>
+</li>
+<li>
+<p><strong>Pace（同侧步态）</strong>：
+   - 最小化侧向晃动
+   - 同侧腿同步</p>
+</li>
+</ol>
+<p><strong>地形适应：</strong></p>
+<p>使用价值迭代进行地形代价地图学习：</p>
+<p>$$
+V(s) = \min_a \left[ c(s, a) + \gamma V(s') \right]
+$$</p>
+<p>其中 $c(s, a)$ 包含：</p>
+<ul>
+<li>稳定性代价：$c_{stable} = |CoM - \text{support polygon}|$</li>
+<li>能量代价：$c_{energy} = \sum \tau_i^2$</li>
+<li>进度奖励：$c_{progress} = -v \cdot \hat{d}$</li>
+</ul>
+<p><strong>实验结果：</strong></p>
+<ul>
+<li>最高速度：1.6 m/s</li>
+<li>爬坡能力：35°</li>
+<li>负载能力：14 kg（约50%体重）</li>
+<li>续航时间：90分钟</li>
+</ul>
+<h2 id="56-lev-pontryagin-1908-1988">5.6 历史人物：Lev Pontryagin (1908-1988)</h2>
+<p>Lev Semyonovich Pontryagin是20世纪最伟大的数学家之一，他在拓扑学、代数和控制理论等多个领域做出了开创性贡献。</p>
+<p><strong>生平与成就：</strong></p>
+<p>Pontryagin在14岁时因煤气爆炸事故失明，但这并未阻止他成为杰出的数学家。在母亲的帮助下，他完成了莫斯科大学的学业，并在23岁时成为教授。</p>
+<p>1956年，Pontryagin开始研究最优控制问题。当时苏联正在开发洲际弹道导弹，需要解决最优轨迹问题。传统的变分法无法处理控制约束，Pontryagin和他的学生（Boltyanskii、Gamkrelidze、Mishchenko）发展了最大值原理。</p>
+<p><strong>最大值原理的意义：</strong></p>
+<ol>
+<li><strong>理论突破</strong>：首次给出了有控制约束的最优控制必要条件</li>
+<li><strong>实际应用</strong>：直接应用于航天器轨迹优化、经济规划等</li>
+<li><strong>Bang-Bang控制</strong>：揭示了时间最优控制的开关特性</li>
+</ol>
+<p><strong>轶事：</strong></p>
+<ul>
+<li>Pontryagin的讲座以清晰著称，他能完全凭记忆在黑板上画出复杂的图形</li>
+<li>他的著作《常微分方程》被翻译成多种语言，影响了几代数学家</li>
+<li>尽管失明，他在拓扑学中的"Pontryagin类"等概念都涉及复杂的几何直觉</li>
+</ul>
+<h2 id="57">5.7 前沿专题：随机最优控制与路径积分方法</h2>
+<h3 id="571">5.7.1 随机最优控制</h3>
+<p>考虑随机动力系统：</p>
+<p>$$
+dx = f(x, u)dt + G(x)dW
+$$</p>
+<p>其中 $W$ 是维纳过程。对应的HJB方程变为：</p>
+<p>$$
+-\frac{\partial V}{\partial t} = \min_u \left\{ L(x, u) + \mathcal{L}V \right\}
+$$</p>
+<p>其中 $\mathcal{L}$ 是Kolmogorov算子：
+$$
+\mathcal{L} = f^T \nabla + \frac{1}{2}\text{tr}(GG^T \nabla^2)
+$$</p>
+<h3 id="572">5.7.2 路径积分控制</h3>
+<p>路径积分方法将最优控制问题转化为统计力学问题：</p>
+<p>$$
+u^*(x) = -R^{-1}g^T(x) \nabla V(x)
+$$</p>
+<p>值函数通过路径积分计算：</p>
+<p>$$
+V(x) = -\lambda \log \mathbb{E}\left[ e^{-\frac{1}{\lambda}S(\tau)} | x_0 = x \right]
+$$</p>
+<p>其中 $S(\tau)$ 是路径代价。</p>
+<p><strong>优势：</strong></p>
+<ul>
+<li>可以利用采样方法避免维数灾难</li>
+<li>自然处理非线性和非高斯噪声</li>
+<li>与强化学习方法有紧密联系</li>
+</ul>
+<h3 id="573">5.7.3 信息理论视角</h3>
+<p>最优控制可以表述为KL散度最小化：</p>
+<p>$$
+\min_{\pi} \mathbb{E}_\pi[c(x, u)] + \lambda D_{KL}(\pi | \pi_0)
+$$</p>
+<p>这建立了最优控制与最大熵原理的联系，在机器人学习中有重要应用。</p>
+<h2 id="58">5.8 本章小结</h2>
+<p>最优控制理论为设计高性能控制系统提供了系统的数学框架。本章的核心概念包括：</p>
+<ol>
+<li>
+<p><strong>Pontryagin最大值原理</strong>：处理有约束最优控制问题的基本工具，通过协态方程和哈密顿函数刻画最优性条件。</p>
+</li>
+<li>
+<p><strong>线性二次调节器（LQR）</strong>：最实用的最优控制方法之一，提供状态反馈形式的全局最优解，具有优良的稳定性和鲁棒性。</p>
+</li>
+<li>
+<p><strong>代数Riccati方程</strong>：LQR和其他最优控制问题的核心，其解代表了系统的"代价-to-go"。</p>
+</li>
+<li>
+<p><strong>动态规划与HJB方程</strong>：从值函数角度研究最优控制，与最大值原理形成对偶关系。</p>
+</li>
+<li>
+<p><strong>工程应用</strong>：从Apollo登月到现代机器人，最优控制理论在复杂工程系统中发挥关键作用。</p>
+</li>
+</ol>
+<p><strong>关键公式汇总：</strong></p>
+<ul>
+<li>哈密顿函数：$H = L + \lambda^T f$</li>
+<li>协态方程：$\dot{\lambda} = -\frac{\partial H}{\partial x}$</li>
+<li>LQR反馈律：$u = -Kx = -R^{-1}B^T Px$</li>
+<li>代数Riccati方程：$A^T P + PA - PBR^{-1}B^T P + Q = 0$</li>
+<li>HJB方程：$-\frac{\partial V}{\partial t} = \min_u \{L + (\nabla V)^T f\}$</li>
+</ul>
+<h2 id="59">5.9 练习题</h2>
+<h3 id="_2">基础题</h3>
+<p><strong>习题5.1</strong> 双积分器最小时间控制</p>
+<p>考虑系统：$\ddot{x} = u$，$|u| \leq 1$。求从初始状态 $(x_0, \dot{x}_0) = (2, 1)$ 到原点的最小时间控制。</p>
+<details>
+<summary>提示</summary>
+<p>使用Pontryagin最大值原理，注意Bang-Bang控制的切换条件。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>应用最大值原理，协态满足：$\lambda_1 = c_1$（常数），$\lambda_2 = -c_1 t + c_2$。</p>
+<p>最优控制：$u^* = -\text{sign}(\lambda_2)$</p>
+<p>相平面分析显示，最优轨迹由两段组成：</p>
+<ol>
+<li>第一段：$u = -1$，持续时间 $t_1 = 1 + \sqrt{3}$</li>
+<li>第二段：$u = +1$，持续时间 $t_2 = \sqrt{3}$</li>
+</ol>
+<p>总时间：$t^* = 1 + 2\sqrt{3} \approx 4.46$ 秒</p>
+</details>
+<p><strong>习题5.2</strong> LQR增益计算</p>
+<p>给定系统：
+$$
+A = \begin{bmatrix} 0 &amp; 1 \\ -2 &amp; -3 \end{bmatrix}, \quad
+B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}
+$$</p>
+<p>使用 $Q = I$，$R = 1$，求LQR反馈增益 $K$。</p>
+<details>
+<summary>提示</summary>
+<p>先求解代数Riccati方程得到 $P$，然后计算 $K = R^{-1}B^T P$。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>求解Riccati方程得：
+$$
+P = \begin{bmatrix} 
+3.162 &amp; 1.000 \\
+1.000 &amp; 1.162
+\end{bmatrix}
+$$</p>
+<p>反馈增益：$K = [1.000, 1.162]$</p>
+<p>闭环极点：$s = -2.081 \pm 0.895j$</p>
+</details>
+<p><strong>习题5.3</strong> 燃料最优控制</p>
+<p>卫星姿态控制系统：$\ddot{\theta} = u/I$，其中 $I = 100$ kg·m²。求使燃料消耗 $J = \int_0^T |u| dt$ 最小的控制，使卫星从 $\theta(0) = 30°$，$\dot{\theta}(0) = 0$ 转到 $\theta(T) = 0$，$\dot{\theta}(T) = 0$。</p>
+<details>
+<summary>提示</summary>
+<p>燃料最优通常导致Bang-Off-Bang控制结构。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>最优控制具有Bang-Off-Bang结构：</p>
+<ul>
+<li>$t \in [0, t_1]$：$u = -u_{max}$</li>
+<li>$t \in [t_1, T-t_1]$：$u = 0$</li>
+<li>$t \in [T-t_1, T]$：$u = u_{max}$</li>
+</ul>
+<p>其中 $t_1 = \sqrt{\theta_0 I / u_{max}}$</p>
+</details>
+<p><strong>习题5.4</strong> 离散LQR</p>
+<p>离散系统：$x_{k+1} = Ax_k + Bu_k$，其中：
+$$
+A = \begin{bmatrix} 1.1 &amp; 0.1 \\ 0 &amp; 0.9 \end{bmatrix}, \quad
+B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}
+$$</p>
+<p>设计使 $J = \sum_{k=0}^{\infty} (x_k^T Q x_k + u_k^2)$ 最小的控制器，$Q = I$。</p>
+<details>
+<summary>提示</summary>
+<p>使用离散代数Riccati方程（DARE）。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>求解DARE得：
+$$
+P = \begin{bmatrix}
+2.618 &amp; 0.809 \\
+0.809 &amp; 2.118
+\end{bmatrix}
+$$</p>
+<p>反馈增益：$K = [0.809, 2.118]$</p>
+<p>闭环系统稳定，所有特征值在单位圆内。</p>
+</details>
+<h3 id="_3">挑战题</h3>
+<p><strong>习题5.5</strong> 奇异最优控制</p>
+<p>考虑系统：$\dot{x}_1 = x_2$，$\dot{x}_2 = u$，最小化：
+$$
+J = \frac{1}{2}\int_0^1 (x_1^2 + \epsilon u^2) dt
+$$
+当 $\epsilon \to 0$ 时，分析最优控制的性质。</p>
+<details>
+<summary>提示</summary>
+<p>这是奇异摄动问题，需要考虑边界层效应。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>当 $\epsilon \to 0$，问题变为奇异。最优控制在边界附近出现快速变化（边界层）。</p>
+<p>外部解：$u \approx -6x_1 - 4x_2$
+边界层修正：在 $t = 0$ 和 $t = 1$ 附近有 $O(1/\sqrt{\epsilon})$ 的控制脉冲。</p>
+<p>这种现象在柔性结构控制中很常见。</p>
+</details>
+<p><strong>习题5.6</strong> 约束LQR</p>
+<p>设计倒立摆的LQR控制器，考虑输入约束 $|u| \leq 5$ N。系统在平衡点线性化后：
+$$
+A = \begin{bmatrix}
+0 &amp; 1 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; -9.8 &amp; 0 \\
+0 &amp; 0 &amp; 0 &amp; 1 \\
+0 &amp; 0 &amp; 29.4 &amp; 0
+\end{bmatrix}, \quad
+B = \begin{bmatrix}
+0 \\ 1 \\ 0 \\ -2
+\end{bmatrix}
+$$</p>
+<details>
+<summary>提示</summary>
+<p>先设计无约束LQR，然后分析饱和影响，考虑抗饱和补偿。</p>
+</details>
+<details>
+<summary>答案</summary>
+<ol>
+<li>
+<p>无约束LQR：选择 $Q = \text{diag}(10, 1, 100, 1)$，$R = 1$
+   得到 $K = [-3.16, -5.55, -71.8, -13.5]$</p>
+</li>
+<li>
+<p>饱和分析：当 $|Kx| &gt; 5$ 时，系统可能失稳</p>
+</li>
+<li>
+<p>抗饱和策略：
+   - 使用条件积分
+   - 增益调度：根据状态大小调整 $K$
+   - MPC方法显式处理约束</p>
+</li>
+<li>
+<p>吸引域估计：使用Lyapunov函数 $V = x^T Px$ 估计稳定区域</p>
+</li>
+</ol>
+</details>
+<p><strong>习题5.7</strong> 路径积分控制实现</p>
+<p>用路径积分方法求解非线性系统 $\dot{x} = -x + x^3 + u$ 的最优控制，使 $J = \int_0^T (x^2 + u^2)dt$ 最小。</p>
+<details>
+<summary>提示</summary>
+<p>使用蒙特卡洛采样估计值函数。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>路径积分算法：</p>
+<ol>
+<li>采样 $N$ 条轨迹：$x^{(i)}_{k+1} = x^{(i)}_k + dt(-x^{(i)}_k + (x^{(i)}_k)^3 + u_k + \xi^{(i)}_k)$</li>
+<li>计算路径代价：$S^{(i)} = \sum_k ((x^{(i)}_k)^2 + u_k^2)dt$</li>
+<li>权重：$w^{(i)} = \exp(-S^{(i)}/\lambda)$</li>
+<li>控制更新：$u_{new} = \sum_i w^{(i)} (u_{old} + \delta u^{(i)}) / \sum_i w^{(i)}$</li>
+</ol>
+<p>收敛后得到非线性反馈控制律，在原点附近近似线性。</p>
+</details>
+<p><strong>习题5.8</strong> MPC与LQR对比</p>
+<p>比较MPC和LQR在处理倒立摆控制问题时的性能差异，特别是存在状态和输入约束时。</p>
+<details>
+<summary>提示</summary>
+<p>实现两种控制器，比较吸引域、计算复杂度和约束处理能力。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>对比结果：</p>
+<ol>
+<li>
+<p><strong>吸引域</strong>：
+   - LQR：约束下吸引域受限
+   - MPC：通过预测可扩大吸引域</p>
+</li>
+<li>
+<p><strong>计算复杂度</strong>：
+   - LQR：$O(n^3)$ 离线计算，$O(n^2)$ 在线
+   - MPC：$O(N n^3)$ 在线优化</p>
+</li>
+<li>
+<p><strong>约束处理</strong>：
+   - LQR：需要后处理（饱和、抗饱和）
+   - MPC：系统化处理硬约束</p>
+</li>
+<li>
+<p><strong>性能</strong>：
+   - 无约束：LQR最优
+   - 有约束：MPC通常更优</p>
+</li>
+<li>
+<p><strong>实时性</strong>：
+   - LQR：适合高频控制（&gt;1kHz）
+   - MPC：受限于优化求解（典型10-100Hz）</p>
+</li>
+</ol>
+</details>
+<h2 id="510">5.10 常见陷阱与错误</h2>
+<h3 id="1">陷阱1：忽视可控性条件</h3>
+<p><strong>错误</strong>：直接应用LQR而不检查可控性。</p>
+<p><strong>后果</strong>：Riccati方程可能无解或解不稳定。</p>
+<p><strong>正确做法</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="mf">1.</span><span class="w"> </span><span class="n">检查可控性矩阵</span><span class="w"> </span><span class="n">rank</span><span class="p">(</span><span class="err">[</span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="n">AB</span><span class="p">,</span><span class="w"> </span><span class="mf">...</span><span class="p">,</span><span class="w"> </span><span class="n">A</span><span class="o">^</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mf">1</span><span class="p">)</span><span class="n">B</span><span class="err">]</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span>
+<span class="mf">2.</span><span class="w"> </span><span class="n">对不可控模态</span><span class="err">，</span><span class="n">确保其稳定</span>
+<span class="mf">3.</span><span class="w"> </span><span class="n">使用可控性分解识别可控子空间</span>
+</code></pre></div>
+
+<h3 id="2">陷阱2：权重矩阵选择不当</h3>
+<p><strong>错误</strong>：随意选择 $Q$ 和 $R$ 矩阵。</p>
+<p><strong>问题表现</strong>：</p>
+<ul>
+<li>$Q$ 过大：控制过于激进，易饱和</li>
+<li>$R$ 过大：响应缓慢，性能差</li>
+<li>尺度不匹配：某些状态被忽略</li>
+</ul>
+<p><strong>解决方案</strong>：</p>
+<ul>
+<li>使用Bryson规则初始化</li>
+<li>基于闭环带宽要求调整</li>
+<li>进行参数扫描和灵敏度分析</li>
+</ul>
+<h3 id="3">陷阱3：数值精度问题</h3>
+<p><strong>错误</strong>：Riccati方程求解不稳定。</p>
+<p><strong>原因</strong>：</p>
+<ul>
+<li>矩阵条件数过大</li>
+<li>使用不适合的数值方法</li>
+</ul>
+<p><strong>改进</strong>：</p>
+<ul>
+<li>使用平衡变换改善条件数</li>
+<li>采用数值稳定的Schur方法</li>
+<li>检查解的对称性和正定性</li>
+</ul>
+<h3 id="4">陷阱4：忽略模型不确定性</h3>
+<p><strong>错误</strong>：假设模型完全准确。</p>
+<p><strong>风险</strong>：实际系统性能退化甚至失稳。</p>
+<p><strong>鲁棒化方法</strong>：</p>
+<ul>
+<li>增加稳定裕度（调整Q/R比例）</li>
+<li>使用鲁棒LQR设计</li>
+<li>考虑最坏情况设计</li>
+</ul>
+<h3 id="5_1">陷阱5：离散化错误</h3>
+<p><strong>错误</strong>：不当的连续到离散转换。</p>
+<p><strong>常见问题</strong>：</p>
+<ul>
+<li>使用前向Euler离散化（可能失稳）</li>
+<li>采样时间选择不当</li>
+</ul>
+<p><strong>正确方法</strong>：</p>
+<div class="codehilite"><pre><span></span><code>离散化矩阵：
+A_d = e^(AT_s)
+B_d = ∫[0,T_s] e^(Aτ) B dτ
+</code></pre></div>
+
+<h3 id="6">陷阱6：终端条件处理</h3>
+<p><strong>错误</strong>：有限时域问题的终端处理不当。</p>
+<p><strong>表现</strong>：接近终端时控制异常。</p>
+<p><strong>解决</strong>：</p>
+<ul>
+<li>使用终端权重矩阵</li>
+<li>延长预测时域</li>
+<li>采用无限时域近似</li>
+</ul>
+<h2 id="511_1">5.11 最佳实践检查清单</h2>
+<h3 id="_4">设计阶段</h3>
+<ul>
+<li>[ ] <strong>系统分析</strong></li>
+<li>[ ] 验证系统可控性和可观性</li>
+<li>[ ] 检查开环稳定性</li>
+<li>
+<p>[ ] 识别主导模态</p>
+</li>
+<li>
+<p>[ ] <strong>性能指标定义</strong></p>
+</li>
+<li>[ ] 明确控制目标（调节/跟踪）</li>
+<li>[ ] 量化性能要求（上升时间、超调等）</li>
+<li>
+<p>[ ] 确定约束条件</p>
+</li>
+<li>
+<p>[ ] <strong>方法选择</strong></p>
+</li>
+<li>[ ] LQR：线性系统，无硬约束</li>
+<li>[ ] MPC：需要处理约束</li>
+<li>[ ] 非线性方法：系统强非线性</li>
+</ul>
+<h3 id="_5">实现阶段</h3>
+<ul>
+<li>[ ] <strong>数值计算</strong></li>
+<li>[ ] 使用数值稳定的算法</li>
+<li>[ ] 检查矩阵条件数</li>
+<li>
+<p>[ ] 验证Riccati解的性质</p>
+</li>
+<li>
+<p>[ ] <strong>离散化处理</strong></p>
+</li>
+<li>[ ] 选择合适的采样时间（带宽的10-20倍）</li>
+<li>[ ] 使用精确离散化方法</li>
+<li>
+<p>[ ] 考虑计算延迟</p>
+</li>
+<li>
+<p>[ ] <strong>约束处理</strong></p>
+</li>
+<li>[ ] 识别所有物理约束</li>
+<li>[ ] 实现抗饱和机制</li>
+<li>[ ] 估计可行域</li>
+</ul>
+<h3 id="_6">验证阶段</h3>
+<ul>
+<li>[ ] <strong>仿真测试</strong></li>
+<li>[ ] 标称情况性能</li>
+<li>[ ] 参数摄动分析</li>
+<li>
+<p>[ ] 极端工况测试</p>
+</li>
+<li>
+<p>[ ] <strong>稳定性验证</strong></p>
+</li>
+<li>[ ] 计算稳定裕度</li>
+<li>[ ] Lyapunov函数验证</li>
+<li>
+<p>[ ] 吸引域估计</p>
+</li>
+<li>
+<p>[ ] <strong>鲁棒性分析</strong></p>
+</li>
+<li>[ ] 蒙特卡洛仿真</li>
+<li>[ ] 最坏情况分析</li>
+<li>[ ] 灵敏度分析</li>
+</ul>
+<h3 id="_7">部署阶段</h3>
+<ul>
+<li>[ ] <strong>实时性保证</strong></li>
+<li>[ ] 测量计算时间</li>
+<li>[ ] 优化代码效率</li>
+<li>
+<p>[ ] 考虑硬件加速</p>
+</li>
+<li>
+<p>[ ] <strong>故障处理</strong></p>
+</li>
+<li>[ ] 传感器故障检测</li>
+<li>[ ] 控制器降级策略</li>
+<li>
+<p>[ ] 安全模式设计</p>
+</li>
+<li>
+<p>[ ] <strong>性能监控</strong></p>
+</li>
+<li>[ ] 记录关键指标</li>
+<li>[ ] 在线性能评估</li>
+<li>[ ] 自适应参数调整</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter4.html" class="nav-link prev">← 第4章：状态空间方法</a><a href="chapter6.html" class="nav-link next">第6章：卡尔曼滤波与随机控制 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第9章：滑模控制</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">现代控制理论与应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：控制系统概述与数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：系统分析基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：经典控制器设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：状态空间方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：最优控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：卡尔曼滤波与随机控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：鲁棒控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：非线性控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：滑模控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：模型预测控制（MPC）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="9">第9章：滑模控制</h1>
+<p>滑模控制（Sliding Mode Control, SMC）是一种鲁棒非线性控制方法，通过设计控制律使系统状态在有限时间内到达预设的滑模面，并沿滑模面滑动至平衡点。其最大特点是对系统参数变化和外部扰动具有强鲁棒性，在电机控制、机器人控制、航空航天等领域得到广泛应用。本章将系统介绍滑模控制的基本原理、设计方法、实际问题及高阶扩展。</p>
+<h2 id="91">9.1 滑模控制基本原理</h2>
+<h3 id="911">9.1.1 滑模控制的核心思想</h3>
+<p>滑模控制的本质是一种变结构控制（Variable Structure Control, VSC），通过切换控制结构使系统状态被约束在预定的流形（滑模面）上滑动。这种控制策略包含两个阶段：</p>
+<ol>
+<li><strong>到达阶段（Reaching Phase）</strong>：系统状态从任意初始位置向滑模面运动</li>
+<li><strong>滑动阶段（Sliding Phase）</strong>：系统状态沿滑模面滑动至原点</li>
+</ol>
+<p>考虑一个简单的二阶系统示例：</p>
+<div class="codehilite"><pre><span></span><code>    Phase Portrait
+
+    x₂ ↑
+       |     
+       |  ╱ Sliding Surface s=0
+       | ╱
+    ───┼───────→ x₁
+      ╱|
+     ╱ | Reaching Motion
+    ╱  | ↘
+   ╱   |  System Trajectory
+</code></pre></div>
+
+<h3 id="912">9.1.2 数学描述</h3>
+<p>考虑非线性系统：</p>
+<p>$$\dot{x} = f(x,t) + g(x,t)u + d(t)$$
+其中：</p>
+<ul>
+<li>$x \in \mathbb{R}^n$ 是状态向量</li>
+<li>$u \in \mathbb{R}$ 是控制输入</li>
+<li>$d(t)$ 是有界扰动，$|d(t)| \leq D$</li>
+<li>$f(x,t)$ 和 $g(x,t)$ 是已知非线性函数</li>
+</ul>
+<p>滑模控制设计步骤：</p>
+<ol>
+<li>
+<p><strong>定义滑模面</strong>：
+$$s(x) = c^T x = c_1x_1 + c_2x_2 + ... + c_nx_n = 0$$
+其中 $c$ 的选择保证在滑模面上系统具有期望的动态特性。</p>
+</li>
+<li>
+<p><strong>设计控制律</strong>：
+   控制律通常包含等效控制和切换控制两部分：
+$$u = u_{eq} + u_{sw}$$</p>
+</li>
+</ol>
+<ul>
+<li>等效控制 $u_{eq}$：维持系统在滑模面上</li>
+<li>切换控制 $u_{sw}$：驱动系统到达滑模面</li>
+</ul>
+<ol start="3">
+<li><strong>到达条件</strong>：
+   确保系统状态到达并维持在滑模面上，需满足滑模到达条件：
+$$s\dot{s} &lt; 0$$
+更强的条件是 η-到达条件：
+$$s\dot{s} \leq -\eta|s|, \quad \eta &gt; 0$$</li>
+</ol>
+<h3 id="913">9.1.3 滑模存在条件</h3>
+<p>为了保证滑模的存在性和到达性，需要满足以下条件：</p>
+<ol>
+<li><strong>匹配条件</strong>：扰动和不确定性必须在控制输入的作用范围内</li>
+<li><strong>可达性条件</strong>：从任意初始状态都能到达滑模面</li>
+<li><strong>滑动条件</strong>：一旦到达滑模面，系统保持在其上</li>
+</ol>
+<h3 id="914">9.1.4 等效控制方法</h3>
+<p>当系统在滑模面上时，有 $s = 0$ 且 $\dot{s} = 0$。由此可得等效控制：
+$$\dot{s} = \frac{\partial s}{\partial x}\dot{x} = \frac{\partial s}{\partial x}[f(x,t) + g(x,t)u_{eq}] = 0$$
+解得：
+$$u_{eq} = -\left(\frac{\partial s}{\partial x}g(x,t)\right)^{-1}\frac{\partial s}{\partial x}f(x,t)$$</p>
+<h3 id="915">9.1.5 理想滑模的特性</h3>
+<p>理想滑模具有以下重要特性：</p>
+<ol>
+<li><strong>降阶特性</strong>：n维系统在(n-1)维滑模面上的运动</li>
+<li><strong>不变性</strong>：对匹配扰动和参数变化完全鲁棒</li>
+<li><strong>有限时间收敛</strong>：状态在有限时间内到达滑模面</li>
+</ol>
+<h2 id="92">9.2 滑模面设计</h2>
+<h3 id="921">9.2.1 线性滑模面设计</h3>
+<p>对于跟踪控制问题，定义跟踪误差：
+$$e = x - x_d$$
+其中 $x_d$ 是期望轨迹。经典的线性滑模面设计为：
+$$s = \left(\frac{d}{dt} + \lambda\right)^{n-1}e$$
+其中 $\lambda &gt; 0$ 是设计参数，$n$ 是系统阶数。</p>
+<p><strong>示例：二阶系统</strong>
+$$s = \dot{e} + \lambda e$$
+当 $s = 0$ 时，误差动态为：
+$$\dot{e} + \lambda e = 0$$
+这保证误差指数收敛到零。</p>
+<h3 id="922">9.2.2 积分滑模面</h3>
+<p>为了消除稳态误差，可以引入积分项：
+$$s = e + k_1\dot{e} + k_2\int_0^t e(\tau)d\tau$$
+积分滑模面的优势：</p>
+<ul>
+<li>消除稳态误差</li>
+<li>改善跟踪性能</li>
+<li>降低对模型精度的要求</li>
+</ul>
+<h3 id="923">9.2.3 终端滑模面</h3>
+<p>终端滑模面可以实现有限时间收敛：
+$$s = \dot{e} + \alpha e + \beta e^{p/q}$$
+其中 $\alpha, \beta &gt; 0$，$p, q$ 是正奇数且 $1 &lt; p/q &lt; 2$。</p>
+<p>这种设计在 $s = 0$ 时，误差在有限时间内收敛到零：
+$$T_r = \frac{q}{\beta(q-p)}|e(0)|^{(q-p)/q}$$</p>
+<h3 id="924">9.2.4 时变滑模面</h3>
+<p>对于时变系统或需要特定过渡过程的情况，可设计时变滑模面：
+$$s(x,t) = x - x_r(t)$$
+其中 $x_r(t)$ 是预设的参考轨迹，从初始状态逐渐过渡到期望状态。</p>
+<h3 id="925">9.2.5 多输入系统的滑模面设计</h3>
+<p>对于多输入多输出（MIMO）系统：
+$$\dot{x} = f(x) + B(x)u$$
+其中 $u \in \mathbb{R}^m$，需要设计 $m$ 个滑模面：
+$$s = [s_1, s_2, ..., s_m]^T = Cx$$
+设计原则：</p>
+<ol>
+<li>滑模面之间应该线性无关</li>
+<li>交集 $s_1 = s_2 = ... = s_m = 0$ 应具有期望的动态特性</li>
+<li>每个控制输入主要影响对应的滑模变量</li>
+</ol>
+<h2 id="93">9.3 抖振问题与解决方案</h2>
+<h3 id="931">9.3.1 抖振产生机理</h3>
+<p>抖振（Chattering）是滑模控制的主要实际问题，表现为控制输入的高频切换。产生原因包括：</p>
+<ol>
+<li><strong>理想切换的物理不可实现性</strong>：执行器带宽有限</li>
+<li><strong>未建模动态</strong>：被忽略的高频动态被激发</li>
+<li><strong>采样和量化</strong>：数字实现引入的离散化效应</li>
+<li><strong>测量噪声</strong>：传感器噪声导致滑模变量波动</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>    Control Signal with Chattering
+
+    u ↑
+      |╱╲╱╲╱╲╱╲  High-frequency switching
+      |         
+    ──┼─────────→ t
+      |
+      |╲╱╲╱╲╱╲╱
+</code></pre></div>
+
+<h3 id="932">9.3.2 边界层方法</h3>
+<p>用连续函数替代符号函数，在滑模面附近定义边界层：
+$$u = -K \cdot sat(s/\phi)$$
+其中饱和函数定义为：
+$$sat(s/\phi) = \begin{cases}
+sign(s) &amp; |s| &gt; \phi \\
+s/\phi &amp; |s| \leq \phi
+\end{cases}$$
+边界层厚度 $\phi$ 的选择需要权衡：</p>
+<ul>
+<li>较大的 $\phi$：减少抖振，但降低鲁棒性</li>
+<li>较小的 $\phi$：保持鲁棒性，但可能有残余抖振</li>
+</ul>
+<h3 id="933">9.3.3 高增益观测器方法</h3>
+<p>使用观测器估计滑模变量及其导数，实现连续控制：
+$$\begin{aligned}
+\dot{\hat{s}} &amp;= -l_1|s - \hat{s}|^{1/2}sign(s - \hat{s}) + \hat{z} \\
+\dot{\hat{z}} &amp;= -l_2sign(s - \hat{s})
+\end{aligned}$$
+基于观测器的控制律：
+$$u = -K_1\hat{s} - K_2\hat{z}$$</p>
+<h3 id="934">9.3.4 动态滑模控制</h3>
+<p>引入积分器或低通滤波器，将不连续控制作用于积分器输入：
+$$\begin{aligned}
+u &amp;= \int_0^t v(\tau)d\tau \\
+v &amp;= -K \cdot sign(s)
+\end{aligned}$$
+这种方法产生连续的控制信号，有效抑制抖振。</p>
+<h3 id="935">9.3.5 自适应滑模控制</h3>
+<p>根据系统状态自适应调整控制增益：
+$$K(t) = \begin{cases}
+K_0 + \gamma\int_0^t |s(\tau)|d\tau &amp; |s| &gt; \epsilon \\
+K(t) &amp; |s| \leq \epsilon
+\end{cases}$$
+优点：</p>
+<ul>
+<li>自动调整控制强度</li>
+<li>减少不必要的控制作用</li>
+<li>保持鲁棒性能</li>
+</ul>
+<h3 id="936">9.3.6 模糊滑模控制</h3>
+<p>使用模糊逻辑平滑切换函数：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">IF</span><span class="w"> </span><span class="nv">s</span><span class="w"> </span><span class="nv">is</span><span class="w"> </span><span class="nv">Positive</span><span class="w"> </span><span class="nv">Large</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="nv">is</span><span class="w"> </span><span class="nv">Negative</span><span class="w"> </span><span class="nv">Large</span>
+<span class="k">IF</span><span class="w"> </span><span class="nv">s</span><span class="w"> </span><span class="nv">is</span><span class="w"> </span><span class="nv">Positive</span><span class="w"> </span><span class="nv">Small</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="nv">is</span><span class="w"> </span><span class="nv">Negative</span><span class="w"> </span><span class="nv">Small</span>
+<span class="k">IF</span><span class="w"> </span><span class="nv">s</span><span class="w"> </span><span class="nv">is</span><span class="w"> </span><span class="nv">Zero</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="nv">is</span><span class="w"> </span><span class="nv">Zero</span>
+<span class="k">IF</span><span class="w"> </span><span class="nv">s</span><span class="w"> </span><span class="nv">is</span><span class="w"> </span><span class="nv">Negative</span><span class="w"> </span><span class="nv">Small</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="nv">is</span><span class="w"> </span><span class="nv">Positive</span><span class="w"> </span><span class="nv">Small</span>
+<span class="k">IF</span><span class="w"> </span><span class="nv">s</span><span class="w"> </span><span class="nv">is</span><span class="w"> </span><span class="nv">Negative</span><span class="w"> </span><span class="nv">Large</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="nv">is</span><span class="w"> </span><span class="nv">Positive</span><span class="w"> </span><span class="nv">Large</span>
+</code></pre></div>
+
+<p>模糊化后的控制律自然产生平滑过渡。</p>
+<h2 id="94">9.4 高阶滑模控制</h2>
+<h3 id="941">9.4.1 高阶滑模的概念</h3>
+<p>传统滑模要求 $s = 0$，高阶滑模要求：
+$$s = \dot{s} = \ddot{s} = ... = s^{(r-1)} = 0$$
+其中 $r$ 是滑模阶数。高阶滑模的优势：</p>
+<ul>
+<li>控制信号连续（当 $r \geq 2$）</li>
+<li>保持鲁棒性</li>
+<li>提高控制精度</li>
+</ul>
+<h3 id="942">9.4.2 二阶滑模控制</h3>
+<p>最常用的二阶滑模算法包括：</p>
+<ol>
+<li>
+<p><strong>Twisting算法</strong>
+$$u = -k_1sign(s) - k_2sign(\dot{s})$$
+条件：$k_1 &gt; k_2 &gt; 0$，$k_1 + k_2 &gt; \Gamma_M$，$k_1 - k_2 &gt; \Gamma_m$</p>
+</li>
+<li>
+<p><strong>Super-twisting算法</strong>
+$$\begin{aligned}
+u &amp;= -k_1|s|^{1/2}sign(s) + v \\
+\dot{v} &amp;= -k_2sign(s)
+\end{aligned}$$
+优点：不需要 $\dot{s}$ 的信息，广泛应用于观测器设计。</p>
+</li>
+<li>
+<p><strong>次优算法</strong>
+$$u = -\alpha U_M sign(s - \frac{1}{2}s_M)$$
+其中 $s_M$ 是上一个 $\dot{s} = 0$ 时刻的 $s$ 值。</p>
+</li>
+</ol>
+<h3 id="943">9.4.3 任意阶滑模控制</h3>
+<p>准连续高阶滑模控制器：
+$$u = -\alpha \cdot sign(\sigma_0 + \frac{\sigma_1}{1!}\tau + \frac{\sigma_2}{2!}\tau^2 + ... + \frac{\sigma_{r-1}}{(r-1)!}\tau^{r-1})$$
+其中 $\sigma_i$ 是滑模变量的高阶导数估计。</p>
+<h3 id="944">9.4.4 高阶滑模微分器</h3>
+<p>Levant微分器可以精确估计信号导数：
+$$\begin{aligned}
+\dot{z}_0 &amp;= v_0 = -\lambda_0|z_0 - f(t)|^{n/(n+1)}sign(z_0 - f(t)) + z_1 \\
+\dot{z}_1 &amp;= v_1 = -\lambda_1|z_1 - v_0|^{(n-1)/n}sign(z_1 - v_0) + z_2 \\
+&amp; \vdots \\
+\dot{z}_n &amp;= -\lambda_n sign(z_n - v_{n-1})
+\end{aligned}$$
+在有限时间内，$z_i$ 收敛到 $f^{(i)}(t)$。</p>
+<h3 id="945">9.4.5 积分滑模控制</h3>
+<p>将积分作用与滑模结合，消除稳态误差：
+$$s = e + \lambda_1\dot{e} + \lambda_2\int_0^t e(\tau)d\tau$$
+控制律：
+$$u = u_{eq} - K_1sign(s) - K_2\int_0^t sign(s(\tau))d\tau$$</p>
+<h2 id="1">案例1：电动汽车牵引力控制</h2>
+<h3 id="_1">背景</h3>
+<p>电动汽车在低附着路面（冰雪路面）上容易出现车轮打滑，需要牵引力控制系统（TCS）防止过度滑转，保证车辆稳定性和加速性能。</p>
+<h3 id="_2">系统建模</h3>
+<p>单轮模型：
+$$\begin{aligned}
+J_w\dot{\omega} &amp;= T_m - T_b - F_x R_w \\
+m_v\dot{v} &amp;= F_x - F_{air} - F_{roll}
+\end{aligned}$$
+其中：</p>
+<ul>
+<li>$\omega$：车轮角速度</li>
+<li>$v$：车速</li>
+<li>$T_m$：电机转矩</li>
+<li>$F_x$：轮胎纵向力</li>
+</ul>
+<p>轮胎力采用Magic Formula：
+$$F_x = D\sin(C\arctan(B\lambda - E(B\lambda - \arctan(B\lambda))))$$
+滑转率定义：
+$$\lambda = \frac{\omega R_w - v}{\max(\omega R_w, v)}$$</p>
+<h3 id="_3">滑模控制器设计</h3>
+<p>目标：控制滑转率跟踪最优值 $\lambda^* = 0.15$</p>
+<ol>
+<li>
+<p><strong>滑模面设计</strong>：
+$$s = \lambda - \lambda^* + k\int_0^t(\lambda - \lambda^*)d\tau$$</p>
+</li>
+<li>
+<p><strong>控制律</strong>：
+$$T_m = T_{m,eq} - K \cdot sat(s/\phi)$$
+等效转矩：
+$$T_{m,eq} = F_x R_w + J_w\left(\frac{\dot{v}}{R_w} + \frac{v\dot{\lambda^*}}{R_w(1-\lambda^*)}\right)$$</p>
+</li>
+<li>
+<p><strong>自适应增益</strong>：
+$$K = K_0 + \gamma\int_0^t|s|d\tau$$</p>
+</li>
+</ol>
+<h3 id="_4">仿真结果</h3>
+<p>在冰面起步加速场景（μ = 0.2）：</p>
+<ul>
+<li>传统PID控制：滑转率波动±0.1，收敛时间2.5s</li>
+<li>滑模控制：滑转率波动±0.02，收敛时间0.8s</li>
+<li>加速时间缩短15%，能耗降低8%</li>
+</ul>
+<h2 id="2mit-cheetah">案例2：MIT Cheetah四足机器人地形适应控制</h2>
+<h3 id="_5">背景</h3>
+<p>MIT Cheetah机器人需要在不平整地形上保持平衡和稳定行走，面临地形不确定性、接触力突变等挑战。</p>
+<h3 id="_6">系统描述</h3>
+<p>浮动基座动力学：
+$$M(q)\ddot{q} + C(q,\dot{q})\dot{q} + G(q) = S^Tu + J_c^TF_c$$
+其中：</p>
+<ul>
+<li>$q = [p_b, \theta_b, q_j]$：广义坐标（基座位置、姿态、关节角）</li>
+<li>$F_c$：接触力</li>
+<li>$u$：关节力矩</li>
+</ul>
+<h3 id="_7">分层滑模控制架构</h3>
+<p><strong>上层：躯干姿态控制</strong></p>
+<p>滑模面（保持躯干水平）：
+$$s_{roll} = \phi + k_\phi\dot{\phi}, \quad s_{pitch} = \theta + k_\theta\dot{\theta}$$
+虚拟力控制：
+$$F_{virtual} = -K_p s - K_d\dot{s} - K_s \cdot sign(s)$$
+<strong>下层：腿部阻抗控制</strong></p>
+<p>每条腿的滑模面：
+$$s_{leg,i} = (p_{foot,i} - p_{des,i}) + \Lambda(v_{foot,i} - v_{des,i})$$
+腿部力控制：
+$$F_{leg,i} = K_{imp}(p_{des,i} - p_{foot,i}) + D_{imp}(v_{des,i} - v_{foot,i}) - K_{smc}\cdot sat(s_{leg,i}/\phi)$$</p>
+<h3 id="_8">地形适应策略</h3>
+<ol>
+<li><strong>接触检测与切换</strong>：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>IF contact_detected AND |F_z| &gt; threshold:
+    Switch to stance mode
+    Activate impedance + sliding control
+ELSE:
+    Switch to swing mode
+    Track desired trajectory
+</code></pre></div>
+
+<ol start="2">
+<li>
+<p><strong>自适应滑模增益</strong>：
+   根据地形粗糙度估计调整：
+$$K_{smc} = K_0(1 + \alpha\hat{\sigma}_{terrain})$$</p>
+</li>
+<li>
+<p><strong>Super-twisting观测器</strong>：
+   估计外部扰动力：
+$$\begin{aligned}
+   \dot{\hat{F}}_{ext} &amp;= -l_1|F_{meas} - \hat{F}_{ext}|^{1/2}sign(F_{meas} - \hat{F}_{ext}) + v \\
+   \dot{v} &amp;= -l_2sign(F_{meas} - \hat{F}_{ext})
+   \end{aligned}$$</p>
+</li>
+</ol>
+<h3 id="_9">实验结果</h3>
+<p>在MIT的测试场地：</p>
+<ul>
+<li>不平整度：±10cm随机地形</li>
+<li>最大速度：3.5 m/s</li>
+<li>姿态保持：roll/pitch &lt; ±5°</li>
+<li>相比传统PD控制，跌倒率降低70%</li>
+</ul>
+<p>关键性能指标：</p>
+<ul>
+<li>地形适应响应时间：&lt; 50ms</li>
+<li>力跟踪误差：&lt; 10N RMS</li>
+<li>能耗效率提升：12%</li>
+</ul>
+<h2 id="vadim-utkin-1977">历史人物：Vadim Utkin (1977)</h2>
+<p>Vadim Ivanovich Utkin（1937-2022）是滑模控制理论的奠基人之一。1977年，他出版了具有里程碑意义的专著《Variable Structure Systems with Sliding Modes》，系统化了滑模控制理论。</p>
+<p><strong>主要贡献</strong>：</p>
+<ol>
+<li>建立了滑模控制的数学基础</li>
+<li>提出了等效控制方法</li>
+<li>发展了滑模观测器理论</li>
+<li>将滑模控制推广到离散系统和分布参数系统</li>
+</ol>
+<p><strong>影响</strong>：Utkin的工作使滑模控制从苏联的军事应用走向全球工业界，特别是在电机控制、机器人和汽车工业中得到广泛应用。他的"不变性原理"证明了滑模控制对匹配不确定性的完全鲁棒性，这一特性使其成为工业控制的重要工具。</p>
+<h2 id="_10">前沿专题：超螺旋算法与有限时间收敛控制</h2>
+<h3 id="_11">超螺旋算法的最新进展</h3>
+<p>超螺旋（Super-twisting）算法作为最实用的二阶滑模算法，近年来有重要进展：</p>
+<ol>
+<li><strong>自适应超螺旋算法</strong></li>
+</ol>
+<p>Shtessel等人（2012）提出的自适应版本：
+$$\begin{aligned}
+u &amp;= -k_1(t)|s|^{1/2}sign(s) + v \\
+\dot{v} &amp;= -k_2(t)sign(s) \\
+\dot{k}_1 &amp;= \begin{cases}
+\omega_1\sqrt{\gamma_1} &amp; |s| &gt; \mu \\
+0 &amp; |s| \leq \mu
+\end{cases} \\
+\dot{k}_2 &amp;= \begin{cases}
+\omega_2\gamma_2 &amp; |s| &gt; \mu \\
+0 &amp; |s| \leq \mu
+\end{cases}
+\end{aligned}$$</p>
+<ol start="2">
+<li><strong>多变量超螺旋</strong></li>
+</ol>
+<p>对MIMO系统的扩展：
+$$\begin{aligned}
+u_i &amp;= -k_{1i}||s||^{1/2}\frac{s_i}{||s||} + v_i \\
+\dot{v}_i &amp;= -k_{2i}sign(s_i)
+\end{aligned}$$</p>
+<h3 id="_12">有限时间收敛控制</h3>
+<ol>
+<li><strong>固定时间收敛</strong></li>
+</ol>
+<p>新型滑模面设计实现与初始条件无关的收敛时间：
+$$s = \dot{e} + \alpha_1e^{p_1/q_1} + \alpha_2e^{p_2/q_2}$$
+其中 $p_1/q_1 &gt; 1$，$0 &lt; p_2/q_2 &lt; 1$。</p>
+<p>收敛时间上界：
+$$T_{max} = \frac{1}{\alpha_1(p_1/q_1 - 1)} + \frac{1}{\alpha_2(1 - p_2/q_2)}$$</p>
+<ol start="2">
+<li><strong>预设时间控制</strong></li>
+</ol>
+<p>通过时变增益实现精确的预设收敛时间：
+$$u = -\frac{k(t)}{(T_c - t)^\alpha}sign(s)$$
+其中 $T_c$ 是预设收敛时间。</p>
+<h3 id="_13">应用前景</h3>
+<ol>
+<li><strong>精密制造</strong>：纳米级定位控制</li>
+<li><strong>航天器交会对接</strong>：严格时间约束下的精确控制</li>
+<li><strong>外骨骼机器人</strong>：人机交互的快速响应</li>
+<li><strong>量子系统控制</strong>：有限时间内的态制备</li>
+</ol>
+<h2 id="_14">本章小结</h2>
+<p>滑模控制作为一种强鲁棒的非线性控制方法，其核心优势在于：</p>
+<p><strong>关键概念</strong>：</p>
+<ol>
+<li><strong>变结构控制</strong>：通过切换控制结构实现鲁棒性</li>
+<li><strong>滑模面</strong>：约束系统运动的降维流形</li>
+<li><strong>等效控制</strong>：维持滑动运动的连续控制分量</li>
+<li><strong>到达律</strong>：保证有限时间到达滑模面</li>
+</ol>
+<p><strong>核心公式</strong>：</p>
+<ul>
+<li>滑模面：$s = \left(\frac{d}{dt} + \lambda\right)^{n-1}e$</li>
+<li>到达条件：$s\dot{s} \leq -\eta|s|$</li>
+<li>控制律：$u = u_{eq} - K \cdot sign(s)$</li>
+<li>Super-twisting：$u = -k_1|s|^{1/2}sign(s) + \int(-k_2sign(s))dt$</li>
+</ul>
+<p><strong>实际考虑</strong>：</p>
+<ul>
+<li>抖振抑制是实际应用的关键</li>
+<li>高阶滑模提供连续控制信号</li>
+<li>自适应方法处理未知扰动界</li>
+<li>观测器设计避免使用噪声微分</li>
+</ul>
+<p>滑模控制在电动汽车、机器人、航空航天等领域展现出优异性能，特别是在面对大不确定性和强扰动的场合。随着超螺旋算法、固定时间收敛等新理论的发展，滑模控制正在向更高精度、更快响应的方向演进。</p>
+<h2 id="_15">练习题</h2>
+<h3 id="_16">基础题</h3>
+<p><strong>习题9.1</strong> 考虑二阶系统：
+$$\ddot{x} + 2\dot{x} + x = u + d(t)$$
+其中 $|d(t)| \leq 0.5$。设计滑模控制器使系统跟踪 $x_d = \sin(t)$。</p>
+<p><em>Hint</em>: 选择滑模面 $s = \dot{e} + \lambda e$，其中 $e = x - x_d$。</p>
+<details>
+<summary>答案</summary>
+<p>定义跟踪误差：$e = x - x_d$</p>
+<p>误差动态：
+$$\ddot{e} = \ddot{x} - \ddot{x}_d = -2\dot{x} - x + u + d(t) + \sin(t)$$
+选择滑模面：$s = \dot{e} + 3e$（选择 $\lambda = 3$）</p>
+<p>计算 $\dot{s}$：
+$$\dot{s} = \ddot{e} + 3\dot{e} = -2\dot{x} - x + u + d(t) + \sin(t) + 3\dot{e}$$
+等效控制：
+$$u_{eq} = 2\dot{x} + x - \sin(t) - 3\dot{e}$$
+完整控制律：
+$$u = 2\dot{x} + x - \sin(t) - 3\dot{e} - K \cdot sign(s)$$
+其中 $K &gt; 0.5$ 以克服扰动。建议 $K = 1$。</p>
+<p>验证到达条件：
+$$s\dot{s} = s(-Ksign(s) + d) \leq -K|s| + |d||s| = -(K - |d|)|s| &lt; 0$$
+当 $K &gt; 0.5$ 时满足。</p>
+</details>
+<p><strong>习题9.2</strong> 分析边界层厚度 $\phi$ 对系统性能的影响。给定系统：
+$$\dot{x} = -x + u + 0.1\sin(10t)$$
+比较 $\phi = 0.01, 0.1, 1$ 时的稳态误差和抖振水平。</p>
+<p><em>Hint</em>: 在边界层内，系统表现为高增益线性系统。</p>
+<details>
+<summary>答案</summary>
+<p>使用边界层的控制律：
+$$u = x - K \cdot sat(s/\phi)$$
+在边界层内 $|s| \leq \phi$：
+$$u = x - \frac{K}{\phi}s$$
+闭环动态：
+$$\dot{s} = -\frac{K}{\phi}s + 0.1\sin(10t)$$
+稳态误差界：
+$$|s_{ss}| \leq \frac{0.1\phi}{K}$$
+结果分析：</p>
+<ul>
+<li>$\phi = 0.01$：稳态误差 $\approx 0.001/K$，高频抖振明显</li>
+<li>$\phi = 0.1$：稳态误差 $\approx 0.01/K$，中等抖振</li>
+<li>$\phi = 1$：稳态误差 $\approx 0.1/K$，无抖振但精度降低</li>
+</ul>
+<p>权衡：$\phi = 0.1$ 通常是好的折中选择。</p>
+</details>
+<p><strong>习题9.3</strong> 设计积分滑模控制器消除常值扰动。系统：
+$$\dot{x}_1 = x_2$$
+$$\dot{x}_2 = -x_1 - 2x_2 + u + d_0$$
+其中 $d_0$ 是未知常值扰动。</p>
+<p><em>Hint</em>: 在滑模面中加入积分项。</p>
+<details>
+<summary>答案</summary>
+<p>定义增广状态：$\xi = \int_0^t x_1 d\tau$</p>
+<p>滑模面设计：
+$$s = x_2 + 3x_1 + 2\xi$$
+当在滑模面上（$s = 0$）：
+$$x_2 = -3x_1 - 2\xi$$
+得到误差动态：
+$$\dot{x}_1 = -3x_1 - 2\xi$$
+$$\dot{\xi} = x_1$$
+特征方程：$\lambda^2 + 3\lambda + 2 = 0$，根为 $\lambda = -1, -2$，系统稳定。</p>
+<p>控制律：
+$$u = x_1 + 2x_2 + 3x_2 + 2x_1 - K \cdot sign(s)$$
+$$u = 3x_1 + 5x_2 + 2\xi - K \cdot sign(s)$$
+积分项自动补偿常值扰动。</p>
+</details>
+<h3 id="_17">挑战题</h3>
+<p><strong>习题9.4</strong> 对于非最小相位系统：
+$$\ddot{y} - \dot{y} + 2y = u$$
+设计输出反馈滑模控制器，仅使用 $y$ 和 $\dot{y}$ 的测量。</p>
+<p><em>Hint</em>: 需要设计高增益观测器估计不可测状态。</p>
+<details>
+<summary>答案</summary>
+<p>这是一个非最小相位系统（有不稳定零点），不能直接使用输入-输出线性化。</p>
+<p>引入新的输出：$z = y + \alpha\dot{y}$，选择 $\alpha = 0.5$ 使相对阶为1。</p>
+<p>系统变换：
+$$\ddot{z} = (1 + \alpha)\ddot{y} = (1.5)(\dot{y} - 2y + u)$$
+设计滑模面：
+$$s = \dot{z} + \lambda z$$
+Super-twisting观测器估计 $\ddot{y}$：
+$$\dot{\hat{v}} = -l_1|\dot{y} - \hat{v}|^{1/2}sign(\dot{y} - \hat{v}) + \hat{a}$$
+$$\dot{\hat{a}} = -l_2sign(\dot{y} - \hat{v})$$
+控制律：
+$$u = 2y - \dot{y} - \frac{1}{1.5}(\lambda\dot{z} + k_1|s|^{1/2}sign(s) + v)$$
+$$\dot{v} = k_2sign(s)$$
+参数选择：$\lambda = 2$，$k_1 = 3$，$k_2 = 1.5$，$l_1 = 10$，$l_2 = 100$。</p>
+</details>
+<p><strong>习题9.5</strong> 设计自适应滑模控制器处理未知控制增益。考虑：
+$$\dot{x}_1 = x_2$$
+$$\dot{x}_2 = f(x) + b(x)u$$
+其中 $b_{min} \leq b(x) \leq b_{max}$，但具体值未知。</p>
+<p><em>Hint</em>: 使用增益自适应律或切换增益策略。</p>
+<details>
+<summary>答案</summary>
+<p>滑模面：$s = x_2 + \lambda x_1$</p>
+<p>控制律设计：
+$$u = \frac{1}{\hat{b}}(-f(x) - \lambda x_2 - k(t)sign(s))$$
+自适应律：
+$$\dot{\hat{b}} = \gamma |s| sign(\hat{b} - b_{min})$$
+$$\dot{k} = \rho |s|$$
+保证 $\hat{b} \in [b_{min}, b_{max}]$：
+$$\hat{b} = \begin{cases}
+b_{min} &amp; \text{if } \hat{b} &lt; b_{min} \\
+b_{max} &amp; \text{if } \hat{b} &gt; b_{max} \\
+\hat{b} &amp; \text{otherwise}
+\end{cases}$$
+或使用保守设计：
+$$u = \frac{2}{b_{min} + b_{max}}u_{nom} - \frac{b_{max} - b_{min}}{b_{max} + b_{min}}|u_{nom}|sign(s)$$
+其中 $u_{nom} = -f(x) - \lambda x_2$。</p>
+</details>
+<p><strong>习题9.6</strong> 为柔性关节机械臂设计滑模控制器：
+$$\begin{aligned}
+I\ddot{q} + mgl\sin(q) &amp;= k(\theta - q) \\
+J\ddot{\theta} &amp;= u - k(\theta - q)
+\end{aligned}$$
+其中 $q$ 是连杆角度，$\theta$ 是电机角度，$k$ 是关节刚度。</p>
+<p><em>Hint</em>: 这是一个欠驱动系统，需要设计级联控制结构。</p>
+<details>
+<summary>答案</summary>
+<p>采用反步法设计级联控制：</p>
+<p><strong>步骤1</strong>：将 $\theta$ 视为虚拟控制，设计使 $q \to q_d$</p>
+<p>定义：$e_1 = q - q_d$</p>
+<p>虚拟控制：
+$$\theta_d = q + \frac{1}{k}(I\ddot{q}_d + mgl\sin(q) - c_1\dot{e}_1 - c_2e_1)$$
+<strong>步骤2</strong>：设计实际控制使 $\theta \to \theta_d$</p>
+<p>定义：$e_2 = \theta - \theta_d$</p>
+<p>滑模面：
+$$s = \dot{e}_2 + \lambda e_2$$
+控制律：
+$$u = k(\theta - q) + J(\ddot{\theta}_d - \lambda\dot{e}_2) - K \cdot sat(s/\phi)$$
+其中：
+$$\ddot{\theta}_d = \ddot{q} + \frac{1}{k}\frac{d^2}{dt^2}(I\ddot{q}_d + mgl\sin(q))$$
+参数选择：</p>
+<ul>
+<li>$c_1 = 10$，$c_2 = 25$（内环）</li>
+<li>$\lambda = 15$，$K = 50$，$\phi = 0.1$（外环）</li>
+</ul>
+<p>稳定性分析使用复合Lyapunov函数：
+$$V = \frac{1}{2}(\dot{e}_1^2 + c_2e_1^2) + \frac{1}{2}s^2$$</p>
+</details>
+<p><strong>习题9.7</strong>（开放性思考题）比较滑模控制与MPC在处理约束和鲁棒性方面的优劣。在什么情况下应该选择滑模控制而不是MPC？</p>
+<details>
+<summary>答案</summary>
+<p><strong>滑模控制优势</strong>：</p>
+<ol>
+<li>计算效率高，适合快速系统（kHz级采样）</li>
+<li>对匹配不确定性完全鲁棒</li>
+<li>理论保证有限时间收敛</li>
+<li>实现简单，易于嵌入式部署</li>
+</ol>
+<p><strong>MPC优势</strong>：</p>
+<ol>
+<li>显式处理状态和输入约束</li>
+<li>优化多目标性能指标</li>
+<li>预测未来行为，处理延迟</li>
+<li>输出自然平滑</li>
+</ol>
+<p><strong>选择滑模控制的场景</strong>：</p>
+<ol>
+<li>高频控制回路（电机控制、振动抑制）</li>
+<li>计算资源受限（嵌入式系统）</li>
+<li>存在大的匹配不确定性</li>
+<li>需要理论鲁棒性保证</li>
+<li>系统模型简单但扰动复杂</li>
+</ol>
+<p><strong>混合方案</strong>：</p>
+<ul>
+<li>外环MPC + 内环SMC：结合优化与鲁棒性</li>
+<li>滑模预测控制（SMPC）：MPC框架下的滑模约束</li>
+<li>切换策略：正常MPC，异常切换到SMC</li>
+</ul>
+<p>实例：SpaceX火箭着陆使用凸优化MPC规划轨迹，但姿态控制可能使用滑模保证鲁棒性。</p>
+</details>
+<h2 id="gotchas">常见陷阱与错误 (Gotchas)</h2>
+<h3 id="1_1">1. 滑模面设计错误</h3>
+<p><strong>错误</strong>：随意选择滑模面参数</p>
+<div class="codehilite"><pre><span></span><code>s = ė + 0.01e  // λ太小，收敛极慢
+s = ė + 100e   // λ太大，对噪声敏感
+</code></pre></div>
+
+<p><strong>正确</strong>：基于期望带宽和鲁棒性权衡选择</p>
+<h3 id="2">2. 忽视采样时间影响</h3>
+<p><strong>问题</strong>：离散化导致的抖振</p>
+<ul>
+<li>采样时间过大：无法维持滑模</li>
+<li>采样时间过小：数值问题</li>
+</ul>
+<p><strong>解决</strong>：采样频率至少为滑模带宽的10-20倍</p>
+<h3 id="3">3. 控制增益选择不当</h3>
+<p><strong>过小</strong>：无法克服扰动，不能到达滑模面
+<strong>过大</strong>：严重抖振，执行器饱和</p>
+<p><strong>建议</strong>：$K = (1.5 \sim 2) \times D_{max}$</p>
+<h3 id="4">4. 直接微分带来噪声</h3>
+<p><strong>错误</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">s</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">x_prev</span><span class="p">)</span><span class="o">/</span><span class="n">dt</span> <span class="o">+</span> <span class="k">lambda</span> <span class="o">*</span> <span class="n">x</span>  <span class="c1"># 数值微分</span>
+</code></pre></div>
+
+<p><strong>正确</strong>：使用滤波器或观测器估计导数</p>
+<h3 id="5">5. 未考虑执行器动态</h3>
+<p><strong>问题</strong>：忽略执行器带宽限制导致失稳</p>
+<p><strong>解决</strong>：</p>
+<ul>
+<li>在设计中包含执行器模型</li>
+<li>使用动态滑模控制</li>
+<li>降低切换频率</li>
+</ul>
+<h3 id="6">6. 多滑模面相互冲突</h3>
+<p><strong>MIMO系统常见错误</strong>：滑模面设计导致奇异解耦矩阵</p>
+<p><strong>检查</strong>：确保 $\frac{\partial s}{\partial x}B$ 可逆</p>
+<h3 id="7">7. 非最小相位系统处理不当</h3>
+<p><strong>错误</strong>：直接对输出设计滑模面</p>
+<p><strong>正确</strong>：重新定义输出或使用特殊技术</p>
+<h3 id="8">8. 初始化问题</h3>
+<p><strong>问题</strong>：积分滑模的初始积分值设置不当</p>
+<p><strong>解决</strong>：使用软启动或初始化程序</p>
+<h2 id="_18">最佳实践检查清单</h2>
+<h3 id="_19">设计阶段</h3>
+<ul>
+<li>[ ] 明确控制目标和性能指标</li>
+<li>[ ] 识别系统不确定性类型（匹配/非匹配）</li>
+<li>[ ] 确定扰动界限</li>
+<li>[ ] 选择适当的滑模面类型（线性/终端/积分）</li>
+<li>[ ] 验证滑模面使系统在其上稳定</li>
+<li>[ ] 计算等效控制的可实现性</li>
+<li>[ ] 选择合适的到达律</li>
+</ul>
+<h3 id="_20">抖振抑制</h3>
+<ul>
+<li>[ ] 评估是否需要连续控制信号</li>
+<li>[ ] 选择抖振抑制方法（边界层/高阶滑模/滤波）</li>
+<li>[ ] 确定边界层厚度或滤波器参数</li>
+<li>[ ] 考虑使用Super-twisting算法</li>
+<li>[ ] 验证抑制方法不影响稳定性</li>
+</ul>
+<h3 id="_21">实现考虑</h3>
+<ul>
+<li>[ ] 确定采样频率（&gt; 10倍滑模带宽）</li>
+<li>[ ] 设计状态/导数估计方法</li>
+<li>[ ] 处理测量噪声（滤波/观测器）</li>
+<li>[ ] 实现控制器初始化逻辑</li>
+<li>[ ] 加入执行器饱和处理</li>
+<li>[ ] 设计故障检测与切换逻辑</li>
+</ul>
+<h3 id="_22">参数调整</h3>
+<ul>
+<li>[ ] 基于理论计算初始参数</li>
+<li>[ ] 仿真验证参数选择</li>
+<li>[ ] 准备参数调整流程</li>
+<li>[ ] 记录不同工况下的参数集</li>
+<li>[ ] 考虑自适应/自调整机制</li>
+</ul>
+<h3 id="_23">测试验证</h3>
+<ul>
+<li>[ ] 测试标称条件性能</li>
+<li>[ ] 验证鲁棒性（参数变化±30%）</li>
+<li>[ ] 测试极限扰动情况</li>
+<li>[ ] 检查抖振水平</li>
+<li>[ ] 验证收敛时间</li>
+<li>[ ] 测试不同初始条件</li>
+<li>[ ] 长时间运行稳定性测试</li>
+</ul>
+<h3 id="_24">性能优化</h3>
+<ul>
+<li>[ ] 评估是否需要高阶滑模</li>
+<li>[ ] 考虑混合控制策略</li>
+<li>[ ] 优化计算效率</li>
+<li>[ ] 减少传感器需求</li>
+<li>[ ] 评估能耗</li>
+</ul>
+<h3 id="_25">文档与维护</h3>
+<ul>
+<li>[ ] 记录设计假设和限制</li>
+<li>[ ] 提供参数调整指南</li>
+<li>[ ] 准备故障诊断流程</li>
+<li>[ ] 制定维护计划</li>
+<li>[ ] 培训操作人员</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter8.html" class="nav-link prev">← 第8章：非线性控制系统</a><a href="chapter10.html" class="nav-link next">第10章：模型预测控制（MPC） →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

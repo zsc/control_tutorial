@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第6章：卡尔曼滤波与随机控制</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">现代控制理论与应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：控制系统概述与数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：系统分析基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：经典控制器设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：状态空间方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：最优控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：卡尔曼滤波与随机控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：鲁棒控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：非线性控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：滑模控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：模型预测控制（MPC）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="6">第6章：卡尔曼滤波与随机控制</h1>
+<h2 id="_1">本章概述</h2>
+<p>在实际控制系统中，不确定性无处不在——传感器噪声、过程干扰、模型误差等都会影响系统性能。本章介绍处理随机系统的核心理论与方法，重点讲解卡尔曼滤波器的设计原理及其在状态估计中的应用，以及如何将估计与控制结合形成完整的随机控制系统。我们还将探讨后向随机微分方程（BSDE）这一前沿工具在控制中的应用。通过GPS/INS组合导航系统案例，展示这些理论在实际工程中的威力。</p>
+<p><strong>学习目标</strong>：</p>
+<ul>
+<li>掌握随机过程的基本概念和在控制系统中的建模方法</li>
+<li>理解卡尔曼滤波器的推导过程和最优性质</li>
+<li>学会设计和调试扩展卡尔曼滤波器（EKF）</li>
+<li>掌握线性二次高斯（LQG）控制器设计</li>
+<li>了解BSDE在随机控制中的应用</li>
+<li>通过实际案例理解随机控制系统的工程实现</li>
+</ul>
+<h2 id="61">6.1 随机过程基础</h2>
+<h3 id="611">6.1.1 随机系统建模</h3>
+<p>在确定性系统基础上，我们引入随机性来更准确地描述实际系统：</p>
+<p><strong>连续时间随机系统</strong>：
+$$\dot{x}(t) = f(x(t), u(t), t) + G(t)w(t)$$
+$$y(t) = h(x(t), t) + v(t)$$
+其中：</p>
+<ul>
+<li>$w(t)$ 是过程噪声（如风扰、振动）</li>
+<li>$v(t)$ 是测量噪声（如传感器误差）</li>
+<li>$G(t)$ 是噪声输入矩阵</li>
+</ul>
+<p><strong>离散时间随机系统</strong>（更常用于数字控制）：
+$$x_{k+1} = f(x_k, u_k) + w_k$$
+$$y_k = h(x_k) + v_k$$</p>
+<h3 id="612">6.1.2 噪声的统计特性</h3>
+<p><strong>白噪声假设</strong>：</p>
+<ul>
+<li>过程噪声：$w_k \sim \mathcal{N}(0, Q)$，协方差矩阵 $Q$</li>
+<li>测量噪声：$v_k \sim \mathcal{N}(0, R)$，协方差矩阵 $R$</li>
+<li>独立性：$E[w_i v_j^T] = 0$ 对所有 $i, j$</li>
+</ul>
+<p><strong>功率谱密度</strong>：
+连续白噪声的功率谱密度是常数，这在实际中是理想化的，但在离散采样下是合理近似。</p>
+<div class="codehilite"><pre><span></span><code>功率谱密度图示：
+    |
+PSD |━━━━━━━━━━━━━━  白噪声（理想）
+    |
+    |   ╱╲
+    |  ╱  ╲           有色噪声（实际）
+    |_╱____╲_________
+     0     频率
+</code></pre></div>
+
+<h3 id="613">6.1.3 随机状态的传播</h3>
+<p><strong>均值传播</strong>：
+对于线性系统 $x_{k+1} = Ax_k + Bu_k + w_k$：
+$$\mu_{k+1} = A\mu_k + Bu_k$$
+<strong>协方差传播</strong>：
+$$P_{k+1} = AP_kA^T + Q$$
+这描述了不确定性如何随时间演化——即使初始状态确定（$P_0 = 0$），过程噪声会导致不确定性增长。</p>
+<h2 id="62">6.2 卡尔曼滤波器设计</h2>
+<h3 id="621">6.2.1 问题描述</h3>
+<p>给定带噪声的测量，如何最优地估计系统状态？卡尔曼滤波器提供了线性系统下的最优解（最小均方误差意义下）。</p>
+<p><strong>系统模型</strong>：
+$$x_{k+1} = A_kx_k + B_ku_k + w_k$$
+$$y_k = C_kx_k + v_k$$
+<strong>目标</strong>：找到状态估计 $\hat{x}_k$，使得估计误差协方差 $P_k = E[(x_k - \hat{x}_k)(x_k - \hat{x}_k)^T]$ 最小。</p>
+<h3 id="622">6.2.2 卡尔曼滤波递推公式</h3>
+<p>卡尔曼滤波包含两个步骤：预测和更新。</p>
+<p><strong>预测步骤</strong>（时间更新）：
+$$\hat{x}_{k+1|k} = A_k\hat{x}_{k|k} + B_ku_k$$
+$$P_{k+1|k} = A_kP_{k|k}A_k^T + Q_k$$
+<strong>更新步骤</strong>（测量更新）：
+$$K_{k+1} = P_{k+1|k}C_{k+1}^T(C_{k+1}P_{k+1|k}C_{k+1}^T + R_{k+1})^{-1}$$
+$$\hat{x}_{k+1|k+1} = \hat{x}_{k+1|k} + K_{k+1}(y_{k+1} - C_{k+1}\hat{x}_{k+1|k})$$
+$$P_{k+1|k+1} = (I - K_{k+1}C_{k+1})P_{k+1|k}$$
+其中 $K_{k+1}$ 是卡尔曼增益，它平衡了预测和测量的可信度。</p>
+<h3 id="623">6.2.3 卡尔曼增益的直观理解</h3>
+<div class="codehilite"><pre><span></span><code>卡尔曼增益的作用：
+
+测量噪声小 (R↓)  →  K↑  →  更相信测量
+过程噪声小 (Q↓)  →  K↓  →  更相信预测
+</code></pre></div>
+
+<p><strong>极限情况</strong>：</p>
+<ul>
+<li>当 $R \to 0$（完美测量）：$K \to C^{-1}$，完全相信测量</li>
+<li>当 $R \to \infty$（测量无用）：$K \to 0$，完全相信预测</li>
+<li>当 $Q \to 0$（完美模型）：$P$ 收敛到零，估计变得确定</li>
+</ul>
+<h3 id="624">6.2.4 最优性证明要点</h3>
+<p>卡尔曼滤波器是<strong>线性最小方差无偏估计器</strong>（LMMSE）：</p>
+<ol>
+<li><strong>线性</strong>：估计器形式为 $\hat{x} = Ky + b$</li>
+<li><strong>无偏</strong>：$E[\hat{x}] = E[x]$</li>
+<li><strong>最小方差</strong>：在所有线性无偏估计器中，协方差矩阵最小</li>
+</ol>
+<p>对于高斯噪声，卡尔曼滤波器也是所有估计器（包括非线性）中的最优解。</p>
+<h2 id="63-ekf">6.3 扩展卡尔曼滤波（EKF）</h2>
+<h3 id="631">6.3.1 非线性系统的处理</h3>
+<p>实际系统往往是非线性的：
+$$x_{k+1} = f(x_k, u_k) + w_k$$
+$$y_k = h(x_k) + v_k$$
+EKF通过局部线性化来应用卡尔曼滤波框架。</p>
+<h3 id="632-ekf">6.3.2 EKF算法</h3>
+<p><strong>预测步骤</strong>：
+$$\hat{x}_{k+1|k} = f(\hat{x}_{k|k}, u_k)$$
+$$P_{k+1|k} = F_kP_{k|k}F_k^T + Q_k$$
+其中 $F_k = \frac{\partial f}{\partial x}\bigg|_{x=\hat{x}_{k|k}}$ 是状态转移雅可比矩阵。</p>
+<p><strong>更新步骤</strong>：
+$$K_{k+1} = P_{k+1|k}H_{k+1}^T(H_{k+1}P_{k+1|k}H_{k+1}^T + R_{k+1})^{-1}$$
+$$\hat{x}_{k+1|k+1} = \hat{x}_{k+1|k} + K_{k+1}(y_{k+1} - h(\hat{x}_{k+1|k}))$$
+$$P_{k+1|k+1} = (I - K_{k+1}H_{k+1})P_{k+1|k}$$
+其中 $H_{k+1} = \frac{\partial h}{\partial x}\bigg|_{x=\hat{x}_{k+1|k}}$ 是测量雅可比矩阵。</p>
+<h3 id="633-ekf">6.3.3 EKF的局限性</h3>
+<ol>
+<li><strong>线性化误差</strong>：当非线性很强时，一阶泰勒展开不够准确</li>
+<li><strong>雅可比计算</strong>：需要解析导数或数值微分，计算量大</li>
+<li><strong>发散风险</strong>：初始误差大或模型不准确时可能发散</li>
+<li><strong>非高斯分布</strong>：非线性变换后，状态分布不再是高斯的</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>线性化误差示意：
+    真实轨迹
+      ╱
+     ╱ ← 线性化误差
+    ╱
+   ╱━━━ EKF估计
+  ╱
+ ╱ 线性化点
+</code></pre></div>
+
+<h3 id="634">6.3.4 改进方法</h3>
+<p><strong>无迹卡尔曼滤波（UKF）</strong>：
+使用确定性采样点（sigma点）来捕获均值和协方差，避免显式计算雅可比矩阵：</p>
+<ul>
+<li>选择2n+1个sigma点（n是状态维度）</li>
+<li>通过非线性函数传播这些点</li>
+<li>从传播后的点重构均值和协方差</li>
+</ul>
+<p><strong>迭代EKF（IEKF）</strong>：
+在更新步骤中多次迭代，每次在新的线性化点重新计算雅可比矩阵，提高精度。</p>
+<h2 id="64-lqg">6.4 线性二次高斯（LQG）控制</h2>
+<h3 id="641">6.4.1 分离原理</h3>
+<p>LQG控制的核心是<strong>分离原理</strong>：最优控制器可以分解为：</p>
+<ol>
+<li><strong>卡尔曼滤波器</strong>：基于测量估计状态</li>
+<li><strong>LQR控制器</strong>：基于估计状态计算控制输入</li>
+</ol>
+<p>这种分离在线性高斯系统下是最优的。</p>
+<h3 id="642-lqg">6.4.2 LQG问题设置</h3>
+<p><strong>系统模型</strong>：
+$$x_{k+1} = Ax_k + Bu_k + w_k, \quad w_k \sim \mathcal{N}(0, Q_w)$$
+$$y_k = Cx_k + v_k, \quad v_k \sim \mathcal{N}(0, R_v)$$
+<strong>代价函数</strong>：
+$$J = E\left[\sum_{k=0}^{N-1}(x_k^TQ_xx_k + u_k^TR_uu_k) + x_N^TQ_fx_N\right]$$</p>
+<h3 id="643-lqg">6.4.3 LQG控制器设计</h3>
+<p><strong>步骤1</strong>：设计卡尔曼滤波器估计状态 $\hat{x}_k$</p>
+<p><strong>步骤2</strong>：解确定性LQR问题，得到反馈增益 $K$</p>
+<p><strong>步骤3</strong>：控制律为：
+$$u_k = -K\hat{x}_k$$
+完整的控制系统结构：</p>
+<div class="codehilite"><pre><span></span><code>     ┌─────────────────────────────────┐
+     │                                 │
+w_k →┤  真实系统  x_{k+1} = Ax_k + Bu_k + w_k │
+     │                                 │
+     └────────┬────────────────────────┘
+              │ y_k = Cx_k + v_k
+              ↓
+     ┌─────────────────────────────────┐
+     │   卡尔曼滤波器                    │
+     │   估计状态 \hat{x}_k              │
+     └────────┬────────────────────────┘
+              │ \hat{x}_k
+              ↓
+     ┌─────────────────────────────────┐
+     │   LQR控制器                      │
+     │   u_k = -K\hat{x}_k              │
+     └────────┬────────────────────────┘
+              │ u_k
+              └──────────────┐
+                            ↓
+                          系统输入
+</code></pre></div>
+
+<h3 id="644-lqg">6.4.4 LQG的鲁棒性问题</h3>
+<p>虽然LQG在理论上是最优的，但它缺乏鲁棒性保证：</p>
+<ul>
+<li>LQR有至少60°相位裕度和无穷增益裕度</li>
+<li>LQG可能有任意小的稳定裕度</li>
+</ul>
+<p>这就是为什么实践中常需要加入鲁棒性考虑，发展出H∞控制等理论。</p>
+<h2 id="65-bsde">6.5 后向随机微分方程（BSDE）在控制中的应用</h2>
+<h3 id="651-bsde">6.5.1 BSDE基本概念</h3>
+<p>经典的随机微分方程（前向SDE）：
+$$dx_t = f(t, x_t)dt + \sigma(t, x_t)dW_t, \quad x_0 = x$$
+后向随机微分方程（BSDE）：
+$$dY_t = -f(t, Y_t, Z_t)dt + Z_tdW_t, \quad Y_T = \xi$$
+其中终端条件 $\xi$ 给定，需要求解 $(Y_t, Z_t)$ 过程。</p>
+<h3 id="652-bsde">6.5.2 BSDE与随机控制的联系</h3>
+<p><strong>随机最优控制问题</strong>：
+最小化代价函数
+$$J(t, x) = E\left[\int_t^T L(s, X_s, u_s)ds + g(X_T) \bigg| X_t = x\right]$$
+<strong>对应的BSDE</strong>：
+值函数 $V(t, x)$ 满足
+$$Y_t = V(t, X_t)$$
+$$Z_t = \sigma^T(t, X_t)\nabla_xV(t, X_t)$$
+这提供了求解随机控制问题的新途径。</p>
+<h3 id="653-bsdericcati">6.5.3 线性BSDE与随机Riccati方程</h3>
+<p>对于LQG问题，相应的BSDE是线性的：
+$$dY_t = -(A^TY_t + Y_tA + Q - Y_tBR^{-1}B^TY_t)dt + Z_tdW_t$$
+这等价于随机Riccati方程，但BSDE形式在某些情况下更便于数值求解。</p>
+<h3 id="654-bsde">6.5.4 BSDE的数值方法</h3>
+<p><strong>时间离散化</strong>：
+将 $[0, T]$ 分成 $N$ 个区间，在每个区间上：
+$$Y_{t_i} = E[Y_{t_{i+1}}|F_{t_i}] + \Delta t \cdot f(t_i, Y_{t_i}, Z_{t_i})$$
+<strong>最小二乘蒙特卡洛方法</strong>：</p>
+<ol>
+<li>生成前向SDE的样本路径</li>
+<li>从终端条件反向递推</li>
+<li>用基函数逼近条件期望</li>
+</ol>
+<h2 id="66-gpsins">6.6 案例研究：GPS/INS组合导航系统</h2>
+<h3 id="661">6.6.1 系统背景</h3>
+<p>GPS（全球定位系统）和INS（惯性导航系统）是现代导航的两大支柱技术：</p>
+<p><strong>GPS特点</strong>：</p>
+<ul>
+<li>优点：长期精度高，误差不累积</li>
+<li>缺点：更新率低（1-10 Hz），易受干扰，城市峡谷效应</li>
+</ul>
+<p><strong>INS特点</strong>：</p>
+<ul>
+<li>优点：更新率高（100-1000 Hz），完全自主，短期精度高</li>
+<li>缺点：误差随时间累积，需要初始对准</li>
+</ul>
+<p>组合导航通过卡尔曼滤波融合两者优势，是现代飞机、导弹、自动驾驶车辆的标准配置。</p>
+<h3 id="662">6.6.2 系统建模</h3>
+<p><strong>状态向量</strong>（15维）：
+$$x = [r^T, v^T, \psi^T, b_a^T, b_g^T]^T$$
+其中：</p>
+<ul>
+<li>$r = [x, y, z]^T$：位置</li>
+<li>$v = [v_x, v_y, v_z]^T$：速度</li>
+<li>$\psi = [\phi, \theta, \psi]^T$：姿态角（滚转、俯仰、偏航）</li>
+<li>$b_a$：加速度计偏差</li>
+<li>$b_g$：陀螺仪偏差</li>
+</ul>
+<p><strong>系统动力学</strong>：
+$$\dot{r} = v$$
+$$\dot{v} = C_b^n(a_m - b_a - n_a) + g$$
+$$\dot{\psi} = \Omega(\omega_m - b_g - n_g)$$
+$$\dot{b}_a = -\frac{1}{\tau_a}b_a + w_a$$
+$$\dot{b}_g = -\frac{1}{\tau_g}b_g + w_g$$
+其中：</p>
+<ul>
+<li>$C_b^n$：从机体坐标系到导航坐标系的转换矩阵</li>
+<li>$a_m, \omega_m$：IMU测量值</li>
+<li>$n_a, n_g$：测量噪声</li>
+<li>$\tau_a, \tau_g$：偏差相关时间常数</li>
+</ul>
+<h3 id="663">6.6.3 测量模型</h3>
+<p><strong>GPS测量</strong>：
+$$y_{GPS} = \begin{bmatrix} r \\ v \end{bmatrix} + v_{GPS}$$
+<strong>磁力计测量</strong>（用于航向校正）：
+$$y_{mag} = C_n^b \cdot m_{ref} + v_{mag}$$
+其中 $m_{ref}$ 是地磁场参考向量。</p>
+<h3 id="664-ekf">6.6.4 EKF实现细节</h3>
+<p><strong>误差状态EKF</strong>：
+不直接估计状态，而是估计误差状态 $\delta x$：
+$$\delta x = [δr^T, δv^T, δ\psi^T, δb_a^T, δb_g^T]^T$$
+这样可以：</p>
+<ol>
+<li>保持小信号线性化假设</li>
+<li>简化四元数姿态表示</li>
+<li>提高数值稳定性</li>
+</ol>
+<p><strong>预测步骤</strong>（IMU更新，高频）：</p>
+<div class="codehilite"><pre><span></span><code>每个IMU样本（200Hz）：
+
+1. 积分运动方程更新名义状态
+2. 传播误差状态协方差
+3. 考虑IMU噪声增加不确定性
+</code></pre></div>
+
+<p><strong>更新步骤</strong>（GPS更新，低频）：</p>
+<div class="codehilite"><pre><span></span><code>每个GPS样本（1Hz）：
+
+1. 计算创新（测量残差）
+2. 检查创新是否合理（野值剔除）
+3. 更新误差状态估计
+4. 修正名义状态
+5. 重置误差状态
+</code></pre></div>
+
+<h3 id="665">6.6.5 实际工程考虑</h3>
+<p><strong>时间同步</strong>：
+GPS和IMU的时间戳必须精确对齐，1ms的误差在高速运动时可导致米级定位误差。</p>
+<p><strong>野值检测</strong>：
+使用马氏距离检验GPS测量：
+$$d^2 = (y - \hat{y})^T S^{-1} (y - \hat{y})$$
+其中 $S = HPH^T + R$ 是创新协方差。若 $d^2 &gt; \chi^2_{threshold}$，拒绝该测量。</p>
+<p><strong>自适应滤波</strong>：
+根据创新序列在线调整噪声参数：
+$$\hat{R}_k = \alpha \hat{R}_{k-1} + (1-\alpha)(e_ke_k^T - HP_{k|k-1}H^T)$$
+<strong>多路径效应处理</strong>：
+城市环境中GPS信号反射严重，可以：</p>
+<ol>
+<li>使用载噪比（C/N0）加权</li>
+<li>几何精度因子（GDOP）筛选</li>
+<li>多假设跟踪处理多路径</li>
+</ol>
+<h3 id="666">6.6.6 性能指标</h3>
+<p>典型的GPS/INS组合导航系统性能：</p>
+<p>| 指标 | GPS独立 | INS独立(1分钟) | 组合系统 |</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>GPS独立</th>
+<th>INS独立(1分钟)</th>
+<th>组合系统</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>位置精度</td>
+<td>5-10m</td>
+<td>100m</td>
+<td>2-5m</td>
+</tr>
+<tr>
+<td>速度精度</td>
+<td>0.1m/s</td>
+<td>0.5m/s</td>
+<td>0.05m/s</td>
+</tr>
+<tr>
+<td>姿态精度</td>
+<td>-</td>
+<td>0.1°</td>
+<td>0.05°</td>
+</tr>
+<tr>
+<td>更新率</td>
+<td>1-10Hz</td>
+<td>100-1000Hz</td>
+<td>100-1000Hz</td>
+</tr>
+<tr>
+<td>可用性</td>
+<td>90%</td>
+<td>100%</td>
+<td>99.9%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="667">6.6.7 实际代码框架</h3>
+<div class="codehilite"><pre><span></span><code>GPS/INS融合系统架构：
+
+┌─────────────┐     ┌─────────────┐
+│   IMU传感器  │     │  GPS接收机   │
+│  (200 Hz)   │     │   (1 Hz)    │
+└──────┬──────┘     └──────┬──────┘
+       │                   │
+       ↓                   ↓
+┌─────────────────────────────────┐
+│        时间同步与对准             │
+└──────┬──────────────────┬───────┘
+       │                  │
+       ↓                  ↓
+┌──────────────┐   ┌──────────────┐
+│  IMU预处理    │   │  GPS预处理    │
+│  -温度补偿    │   │  -野值剔除    │
+│  -标定修正    │   │  -多路径检测  │
+└──────┬───────┘   └──────┬───────┘
+       │                  │
+       ↓                  ↓
+┌─────────────────────────────────┐
+│         误差状态EKF              │
+│  - 预测（IMU驱动）               │
+│  - 更新（GPS触发）               │
+│  - 零速检测（ZUPT）              │
+└──────┬──────────────────────────┘
+       │
+       ↓
+┌─────────────────────────────────┐
+│      导航解输出                  │
+│  - 位置、速度、姿态              │
+│  - 不确定性估计                  │
+└─────────────────────────────────┘
+</code></pre></div>
+
+<h2 id="67-rudolf-kalman-1930-2016">6.7 历史人物：Rudolf Kalman (1930-2016)</h2>
+<p>Rudolf Emil Kálmán 是现代控制理论的奠基人之一。1960年，他发表了具有里程碑意义的论文"A New Approach to Linear Filtering and Prediction Problems"，提出了卡尔曼滤波器。</p>
+<p><strong>主要贡献</strong>：</p>
+<ol>
+<li><strong>卡尔曼滤波器</strong>（1960）：革命性的状态估计方法</li>
+<li><strong>状态空间理论</strong>：可控性、可观性概念的提出</li>
+<li><strong>线性二次调节器</strong>：与Bucy合作发展LQG理论</li>
+</ol>
+<p><strong>Apollo计划的关键技术</strong>：
+卡尔曼滤波器是Apollo登月计划导航系统的核心。当时MIT的工程师最初对这个"过于理论化"的方法持怀疑态度，但Stanley Schmidt首先认识到其价值，开发了"Apollo滤波器"——实际上就是卡尔曼滤波器的实现。这使得Apollo飞船能够精确导航38万公里到达月球，误差仅几公里。</p>
+<p><strong>轶事</strong>：</p>
+<ul>
+<li>Kalman访问NASA时，工程师问他如何调试滤波器。他回答："如果不工作，说明你的模型是错的。"这句话虽然简单，却道出了模型准确性对滤波器性能的决定性影响。</li>
+<li>他强调："The purpose of computing is insight, not numbers"——这成为现代计算科学的名言。</li>
+</ul>
+<h2 id="68">6.8 前沿专题：粒子滤波与高斯过程在控制中的应用</h2>
+<h3 id="681-particle-filter">6.8.1 粒子滤波（Particle Filter）</h3>
+<p>当系统强非线性或噪声非高斯时，EKF和UKF可能失效。粒子滤波通过蒙特卡洛方法直接逼近后验概率分布。</p>
+<p><strong>基本思想</strong>：
+用一组带权重的粒子 $\{x_i^k, w_i^k\}_{i=1}^N$ 表示概率分布：
+$$p(x_k|y_{1:k}) \approx \sum_{i=1}^N w_i^k \delta(x_k - x_i^k)$$
+<strong>序贯重要性采样（SIS）</strong>：</p>
+<ol>
+<li>采样：$x_i^k \sim q(x_k|x_i^{k-1}, y_k)$</li>
+<li>更新权重：$w_i^k \propto w_i^{k-1} \frac{p(y_k|x_i^k)p(x_i^k|x_i^{k-1})}{q(x_i^k|x_i^{k-1}, y_k)}$</li>
+<li>归一化：$w_i^k = w_i^k / \sum_j w_j^k$</li>
+</ol>
+<p><strong>重采样</strong>：
+解决权重退化问题，当有效粒子数 $N_{eff} = 1/\sum_i (w_i^k)^2$ 过小时触发。</p>
+<p><strong>在控制中的应用</strong>：</p>
+<ul>
+<li>SLAM（同时定位与地图构建）</li>
+<li>目标跟踪与多假设处理</li>
+<li>故障检测与诊断</li>
+</ul>
+<h3 id="682-gaussian-process">6.8.2 高斯过程（Gaussian Process）</h3>
+<p>高斯过程提供了一种非参数的函数逼近方法，特别适合建模未知动力学。</p>
+<p><strong>GP动力学模型</strong>：
+$$x_{k+1} = f(x_k, u_k) + w_k$$
+其中 $f \sim GP(m(\cdot), k(\cdot, \cdot))$，均值函数 $m$ 和协方差函数 $k$。</p>
+<p><strong>GP-MPC框架</strong>：</p>
+<ol>
+<li>从数据学习GP模型</li>
+<li>传播不确定性through GP</li>
+<li>考虑模型不确定性的鲁棒MPC</li>
+</ol>
+<p><strong>优势</strong>：</p>
+<ul>
+<li>自动量化模型不确定性</li>
+<li>在线学习和适应</li>
+<li>理论保证（如PAC-Bayes界）</li>
+</ul>
+<h3 id="683">6.8.3 深度卡尔曼滤波</h3>
+<p>结合深度学习和卡尔曼滤波：</p>
+<p><strong>可微分卡尔曼滤波</strong>：
+将卡尔曼滤波嵌入神经网络，端到端学习：</p>
+<ul>
+<li>系统矩阵 $A, B, C$ 由神经网络参数化</li>
+<li>噪声协方差 $Q, R$ 可学习</li>
+<li>通过反向传播优化</li>
+</ul>
+<p><strong>应用案例</strong>：</p>
+<ul>
+<li>视觉惯性里程计（VIO）</li>
+<li>从像素直接估计状态</li>
+<li>多模态传感器融合</li>
+</ul>
+<h2 id="69">6.9 本章小结</h2>
+<p>本章系统介绍了随机控制系统的核心理论和方法：</p>
+<p><strong>核心概念</strong>：</p>
+<ol>
+<li><strong>随机系统建模</strong>：过程噪声和测量噪声的统计描述</li>
+<li><strong>卡尔曼滤波</strong>：线性系统最优状态估计，预测-更新递推结构</li>
+<li><strong>扩展卡尔曼滤波</strong>：通过线性化处理非线性系统</li>
+<li><strong>LQG控制</strong>：分离原理，估计与控制的最优结合</li>
+<li><strong>BSDE</strong>：随机控制的现代数学工具</li>
+</ol>
+<p><strong>关键公式汇总</strong>：</p>
+<p>卡尔曼滤波递推：</p>
+<ul>
+<li>预测：$\hat{x}_{k+1|k} = A\hat{x}_{k|k} + Bu_k$</li>
+<li>卡尔曼增益：$K = PC^T(CPC^T + R)^{-1}$</li>
+<li>更新：$\hat{x}_{k|k} = \hat{x}_{k|k-1} + K(y_k - C\hat{x}_{k|k-1})$</li>
+</ul>
+<p>LQG控制律：</p>
+<ul>
+<li>$u_k = -K_{LQR}\hat{x}_k$，其中 $\hat{x}_k$ 来自卡尔曼滤波器</li>
+</ul>
+<p><strong>实践要点</strong>：</p>
+<ul>
+<li>模型准确性决定滤波器性能</li>
+<li>噪声统计参数需要仔细调试</li>
+<li>计算效率与精度需要平衡</li>
+<li>鲁棒性考虑不可忽视</li>
+</ul>
+<h2 id="610">6.10 练习题</h2>
+<h3 id="_2">基础题</h3>
+<p><strong>习题6.1</strong> 一维卡尔曼滤波器
+考虑标量系统：
+$$x_{k+1} = ax_k + w_k, \quad w_k \sim \mathcal{N}(0, q)$$
+$$y_k = x_k + v_k, \quad v_k \sim \mathcal{N}(0, r)$$
+推导卡尔曼增益的稳态值，并分析 $q/r$ 比值对滤波器行为的影响。</p>
+<p><em>Hint</em>: 稳态时 $P_{k+1|k} = P_{k|k}$，求解代数Riccati方程。</p>
+<details>
+<summary>答案</summary>
+<p>稳态协方差满足：
+$$P = a^2(P - \frac{P^2}{P + r}) + q$$
+整理得到二次方程：
+$$P^2 - P(a^2r + q + r) + qr = 0$$
+解得：
+$$P = \frac{(a^2r + q + r) + \sqrt{(a^2r + q + r)^2 - 4qr}}{2}$$
+稳态卡尔曼增益：
+$$K = \frac{P}{P + r}$$
+当 $q/r \to 0$（过程噪声小）：$K \to 0$，更相信预测
+当 $q/r \to \infty$（测量噪声小）：$K \to 1$，更相信测量</p>
+</details>
+<p><strong>习题6.2</strong> 观测器与卡尔曼滤波器
+证明：当过程噪声和测量噪声都为零时，卡尔曼滤波器退化为确定性观测器。</p>
+<p><em>Hint</em>: 考虑 $Q = 0, R = 0$ 的极限情况。</p>
+<details>
+<summary>答案</summary>
+<p>当 $Q = 0, R \to 0$ 时：</p>
+<ol>
+<li>初始估计误差会指数衰减到零</li>
+<li>稳态协方差 $P \to 0$</li>
+<li>卡尔曼增益变为 $K = PC^T(CPC^T + R)^{-1}$</li>
+</ol>
+<p>在 $R \to 0$ 极限下，如果系统可观，则 $K \to $ 使得 $(A - KC)$ 稳定的增益，这正是Luenberger观测器的设计。</p>
+</details>
+<p><strong>习题6.3</strong> EKF线性化点选择
+某非线性系统 $x_{k+1} = x_k^2 + u_k$。比较以下两种EKF实现的差异：
+a) 在预测值 $\hat{x}_{k+1|k}$ 处线性化
+b) 在更新值 $\hat{x}_{k|k}$ 处线性化</p>
+<p><em>Hint</em>: 计算雅可比矩阵 $F = 2x$，分析线性化误差。</p>
+<details>
+<summary>答案</summary>
+<p>a) 标准EKF：$F_k = 2\hat{x}_{k|k}$</p>
+<ul>
+<li>线性化在已知的最佳估计点</li>
+<li>预测步骤：$\hat{x}_{k+1|k} = \hat{x}_{k|k}^2 + u_k$</li>
+</ul>
+<p>b) 迭代EKF思想：在预测值处重新线性化</p>
+<ul>
+<li>可能更准确但需要迭代</li>
+<li>当 $|\hat{x}_{k+1|k} - \hat{x}_{k|k}|$ 大时差异明显</li>
+</ul>
+<p>对于强非线性系统，迭代EKF或UKF可能更合适。</p>
+</details>
+<h3 id="_3">挑战题</h3>
+<p><strong>习题6.4</strong> 多传感器融合
+三个传感器测量同一个二维位置，测量噪声协方差分别为：
+$$R_1 = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 4 \end{bmatrix}, R_2 = \begin{bmatrix} 4 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}, R_3 = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}$$
+设计最优融合算法，使得估计误差协方差最小。</p>
+<p><em>Hint</em>: 考虑加权最小二乘或信息滤波形式。</p>
+<details>
+<summary>答案</summary>
+<p>最优融合使用加权最小二乘：
+$$\hat{x} = (\sum_{i=1}^3 R_i^{-1})^{-1} \sum_{i=1}^3 R_i^{-1}y_i$$
+融合后的协方差：
+$$P = (\sum_{i=1}^3 R_i^{-1})^{-1}$$
+计算各信息矩阵：
+$$R_1^{-1} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0.25 \end{bmatrix}, R_2^{-1} = \begin{bmatrix} 0.25 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}$$
+$$R_3^{-1} = \frac{1}{3}\begin{bmatrix} 2 &amp; -1 \\ -1 &amp; 2 \end{bmatrix}$$
+融合后：
+$$P = (\begin{bmatrix} 1.92 &amp; -0.33 \\ -0.33 &amp; 1.92 \end{bmatrix})^{-1} \approx \begin{bmatrix} 0.54 &amp; 0.09 \\ 0.09 &amp; 0.54 \end{bmatrix}$$</p>
+</details>
+<p><strong>习题6.5</strong> 自适应卡尔曼滤波
+设计一个自适应算法，在线估计未知的测量噪声协方差 $R$。</p>
+<p><em>Hint</em>: 使用创新序列的统计特性。</p>
+<details>
+<summary>答案</summary>
+<p>创新序列：$e_k = y_k - C\hat{x}_{k|k-1}$</p>
+<p>理论协方差：$S_k = CP_{k|k-1}C^T + R$</p>
+<p>自适应算法：</p>
+<ol>
+<li>
+<p>计算样本协方差：
+$$\hat{S}_k = \frac{1}{N}\sum_{i=k-N+1}^k e_ie_i^T$$</p>
+</li>
+<li>
+<p>估计 $R$：
+$$\hat{R}_k = \hat{S}_k - CP_{k|k-1}C^T$$</p>
+</li>
+<li>
+<p>渐消记忆法：
+$$\hat{R}_k = \alpha\hat{R}_{k-1} + (1-\alpha)(\hat{S}_k - CP_{k|k-1}C^T)$$
+其中 $\alpha \in (0.9, 0.99)$ 是遗忘因子。</p>
+</li>
+</ol>
+</details>
+<p><strong>习题6.6</strong> BSDE与HJB方程（开放题）
+考虑随机LQR问题，其值函数满足随机HJB方程。说明如何用BSDE方法求解，并与确定性Riccati方程对比。</p>
+<p><em>Hint</em>: 考虑值函数的鞅表示。</p>
+<details>
+<summary>答案</summary>
+<p>值函数 $V(t,x)$ 满足：
+$$dV = -\inf_u[L(x,u)]dt + \nabla V^T\sigma dW$$
+对应的BSDE：
+$$dY_t = -[x^TQx + u^TRu]dt + Z_tdW_t$$
+$$Y_T = x_T^TQ_fx_T$$
+其中 $(Y_t, Z_t)$ 满足：</p>
+<ul>
+<li>$Y_t = V(t, X_t) = X_t^TP_tX_t$</li>
+<li>$Z_t = 2P_t\sigma X_t$</li>
+<li>$P_t$ 满足随机Riccati方程</li>
+</ul>
+<p>与确定性情况的区别：</p>
+<ol>
+<li>多了扩散项 $Z_tdW_t$</li>
+<li>Riccati方程变为BSDE</li>
+<li>数值求解需要前向-后向迭代</li>
+</ol>
+</details>
+<p><strong>习题6.7</strong> GPS欺骗检测
+设计一个算法检测GPS欺骗攻击（spoofing），攻击者发送虚假GPS信号试图误导接收机。</p>
+<p><em>Hint</em>: 利用INS预测和GPS测量的一致性检验。</p>
+<details>
+<summary>答案</summary>
+<p>多层检测策略：</p>
+<ol>
+<li>
+<p><strong>创新检验</strong>：
+$$\chi^2 = e^TS^{-1}e &gt; \text{threshold}$$
+其中 $e = y_{GPS} - \hat{y}_{INS}$</p>
+</li>
+<li>
+<p><strong>残差序列检验</strong>：
+   - CUSUM检测突变
+   - 自相关函数检测异常模式</p>
+</li>
+<li>
+<p><strong>多假设跟踪</strong>：
+   维护正常和欺骗两个假设：</p>
+</li>
+</ol>
+<ul>
+<li>$H_0$: 正常GPS</li>
+<li>$H_1$: GPS被欺骗</li>
+</ul>
+<p>似然比：
+$$\Lambda = \frac{p(y_{1:k}|H_1)}{p(y_{1:k}|H_0)}$$</p>
+<ol start="4">
+<li>
+<p><strong>物理一致性</strong>：
+   - 检查加速度是否超过物理限制
+   - 验证多路径特征是否合理</p>
+</li>
+<li>
+<p><strong>多接收机交叉验证</strong>：
+   如果有多个GPS接收机，比较它们的一致性。</p>
+</li>
+</ol>
+</details>
+<p><strong>习题6.8</strong> 分布式卡尔曼滤波
+多个节点各自有局部观测，设计分布式算法使每个节点都能估计全局状态，且达到集中式卡尔曼滤波的性能。</p>
+<p><em>Hint</em>: 考虑信息形式的卡尔曼滤波和一致性协议。</p>
+<details>
+<summary>答案</summary>
+<p>信息形式卡尔曼滤波：</p>
+<ul>
+<li>信息矩阵：$Y = P^{-1}$</li>
+<li>信息向量：$y = P^{-1}\hat{x}$</li>
+</ul>
+<p>分布式算法：</p>
+<ol>
+<li>
+<p><strong>局部更新</strong>：
+   节点 $i$ 的测量更新：
+$$Y_i = Y_{pred} + H_i^TR_i^{-1}H_i$$
+   $$y_i = y_{pred} + H_i^TR_i^{-1}z_i$$</p>
+</li>
+<li>
+<p><strong>信息交换</strong>：
+   与邻居交换信息矩阵和向量</p>
+</li>
+<li>
+<p><strong>一致性迭代</strong>：
+$$Y_i^{(k+1)} = \sum_{j \in \mathcal{N}_i} w_{ij}Y_j^{(k)}$$
+   $$y_i^{(k+1)} = \sum_{j \in \mathcal{N}_i} w_{ij}y_j^{(k)}$$</p>
+</li>
+<li>
+<p><strong>状态恢复</strong>：
+$$\hat{x}_i = (Y_i)^{-1}y_i$$
+收敛条件：通信图连通，权重矩阵双随机。</p>
+</li>
+</ol>
+</details>
+<h2 id="611-gotchas">6.11 常见陷阱与错误（Gotchas）</h2>
+<h3 id="6111">6.11.1 数值稳定性问题</h3>
+<p><strong>问题</strong>：协方差矩阵失去正定性</p>
+<div class="codehilite"><pre><span></span><code>症状：
+
+- 协方差矩阵特征值变负
+- 滤波器发散
+- 出现NaN或Inf
+</code></pre></div>
+
+<p><strong>解决方案</strong>：</p>
+<ol>
+<li>
+<p>Joseph形式更新：
+$$P = (I - KH)P(I - KH)^T + KRK^T$$
+保证正定性但计算量大</p>
+</li>
+<li>
+<p>对称化：
+$$P = \frac{P + P^T}{2}$$</p>
+</li>
+<li>
+<p>UD分解或平方根滤波器</p>
+</li>
+</ol>
+<h3 id="6112">6.11.2 初始化错误</h3>
+<p><strong>问题</strong>：初始估计偏差过大导致EKF发散</p>
+<p><strong>解决方案</strong>：</p>
+<ul>
+<li>使用较大的初始协方差（保守但安全）</li>
+<li>多假设初始化</li>
+<li>渐进式启动（先用简单模型）</li>
+</ul>
+<h3 id="6113">6.11.3 时间戳问题</h3>
+<p><strong>问题</strong>：传感器时间不同步</p>
+<div class="codehilite"><pre><span></span><code>影响：
+
+- 100ms延迟 → 100km/h车辆产生2.8m误差
+- 时变延迟导致滤波器不稳定
+</code></pre></div>
+
+<p><strong>解决方案</strong>：</p>
+<ul>
+<li>硬件时间同步（GPS时钟）</li>
+<li>软件时间补偿</li>
+<li>延迟状态增广</li>
+</ul>
+<h3 id="6114">6.11.4 模型不匹配</h3>
+<p><strong>问题</strong>：实际系统与模型差异大</p>
+<p><strong>诊断方法</strong>：</p>
+<ul>
+<li>检查创新序列是否白噪声</li>
+<li>监控标准化创新平方（NIS）</li>
+</ul>
+<p><strong>解决方案</strong>：</p>
+<ul>
+<li>增加过程噪声（鲁棒但次优）</li>
+<li>自适应调整参数</li>
+<li>多模型方法（IMM）</li>
+</ul>
+<h3 id="6115">6.11.5 观测野值</h3>
+<p><strong>问题</strong>：传感器偶尔输出错误数据</p>
+<p><strong>解决方案</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 卡方检验</span>
+<span class="n">innovation</span> <span class="o">=</span> <span class="n">y</span> <span class="o">-</span> <span class="n">H</span> <span class="o">@</span> <span class="n">x_pred</span>
+<span class="n">S</span> <span class="o">=</span> <span class="n">H</span> <span class="o">@</span> <span class="n">P_pred</span> <span class="o">@</span> <span class="n">H</span><span class="o">.</span><span class="n">T</span> <span class="o">+</span> <span class="n">R</span>
+<span class="n">chi2</span> <span class="o">=</span> <span class="n">innovation</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">inv</span><span class="p">(</span><span class="n">S</span><span class="p">)</span> <span class="o">@</span> <span class="n">innovation</span>
+<span class="k">if</span> <span class="n">chi2</span> <span class="o">&gt;</span> <span class="n">chi2_threshold</span><span class="p">:</span>
+    <span class="c1"># 拒绝这个测量</span>
+    <span class="k">return</span> <span class="n">x_pred</span><span class="p">,</span> <span class="n">P_pred</span>
+</code></pre></div>
+
+<h2 id="612_1">6.12 最佳实践检查清单</h2>
+<h3 id="_4">设计阶段</h3>
+<ul>
+<li>[ ] <strong>系统建模</strong></li>
+<li>[ ] 状态变量选择合理完备</li>
+<li>[ ] 考虑了所有重要噪声源</li>
+<li>[ ] 线性化点选择合适（EKF）</li>
+<li>
+<p>[ ] 离散化方法正确（采样时间）</p>
+</li>
+<li>
+<p>[ ] <strong>可观性分析</strong></p>
+</li>
+<li>[ ] 检查系统可观性矩阵秩</li>
+<li>[ ] 识别弱可观方向</li>
+<li>[ ] 设计额外测量改善可观性</li>
+</ul>
+<h3 id="_5">实现阶段</h3>
+<ul>
+<li>[ ] <strong>数值鲁棒性</strong></li>
+<li>[ ] 使用Joseph形式或UD分解</li>
+<li>[ ] 协方差矩阵对称化</li>
+<li>[ ] 避免矩阵求逆，用Cholesky分解</li>
+<li>
+<p>[ ] 检查条件数</p>
+</li>
+<li>
+<p>[ ] <strong>参数调试</strong></p>
+</li>
+<li>[ ] 过程噪声Q：从物理分析开始</li>
+<li>[ ] 测量噪声R：从传感器规格书开始</li>
+<li>[ ] 用Allan方差分析IMU噪声</li>
+<li>[ ] 留出参数调试接口</li>
+</ul>
+<h3 id="_6">测试阶段</h3>
+<ul>
+<li>[ ] <strong>仿真测试</strong></li>
+<li>[ ] Monte Carlo分析</li>
+<li>[ ] 极端工况测试</li>
+<li>[ ] 传感器故障模拟</li>
+<li>
+<p>[ ] 与真值比较</p>
+</li>
+<li>
+<p>[ ] <strong>性能监控</strong></p>
+</li>
+<li>[ ] 创新序列白度检验</li>
+<li>[ ] NIS/NEES一致性检验</li>
+<li>[ ] 计算时间监控</li>
+<li>[ ] 内存使用跟踪</li>
+</ul>
+<h3 id="_7">部署阶段</h3>
+<ul>
+<li>[ ] <strong>故障处理</strong></li>
+<li>[ ] 传感器失效检测</li>
+<li>[ ] 滤波器发散检测</li>
+<li>[ ] 降级模式设计</li>
+<li>
+<p>[ ] 故障恢复机制</p>
+</li>
+<li>
+<p>[ ] <strong>在线调试</strong></p>
+</li>
+<li>[ ] 关键变量日志记录</li>
+<li>[ ] 可视化工具准备</li>
+<li>[ ] 参数在线调整能力</li>
+<li>[ ] 性能指标实时监控</li>
+</ul>
+<h3 id="_8">优化建议</h3>
+<ul>
+<li>[ ] <strong>计算优化</strong></li>
+<li>[ ] 稀疏矩阵利用</li>
+<li>[ ] 固定点/定点实现（嵌入式）</li>
+<li>[ ] SIMD指令优化</li>
+<li>
+<p>[ ] 多线程并行（多传感器）</p>
+</li>
+<li>
+<p>[ ] <strong>精度提升</strong></p>
+</li>
+<li>[ ] 考虑高阶滤波器（UKF/PF）</li>
+<li>[ ] 自适应噪声估计</li>
+<li>[ ] 多模型融合</li>
+<li>[ ] 约束滤波（如位置非负）</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter5.html" class="nav-link prev">← 第5章：最优控制理论</a><a href="chapter7.html" class="nav-link next">第7章：鲁棒控制理论 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

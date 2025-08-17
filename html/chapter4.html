@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第4章：状态空间方法</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">现代控制理论与应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：控制系统概述与数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：系统分析基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：经典控制器设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：状态空间方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：最优控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：卡尔曼滤波与随机控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：鲁棒控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：非线性控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：滑模控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：模型预测控制（MPC）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="4">第4章：状态空间方法</h1>
+<h2 id="_1">本章导读</h2>
+<p>状态空间方法是现代控制理论的基石，它提供了一种系统化的方法来分析和设计多输入多输出（MIMO）系统。与经典控制理论依赖传递函数不同，状态空间方法直接处理系统的内部状态，为我们提供了更深入的系统洞察。本章将介绍可控性、可观性、状态反馈、观测器设计等核心概念，并通过磁悬浮系统案例展示这些理论的实际应用。</p>
+<h2 id="41">4.1 可控性与可观性</h2>
+<h3 id="411">4.1.1 状态空间模型回顾</h3>
+<p>考虑线性时不变（LTI）系统的状态空间表示：</p>
+<p>$$\begin{align}
+\dot{x}(t) &amp;= Ax(t) + Bu(t) \\
+y(t) &amp;= Cx(t) + Du(t)
+\end{align}$$
+其中 $x \in \mathbb{R}^n$ 是状态向量，$u \in \mathbb{R}^m$ 是输入向量，$y \in \mathbb{R}^p$ 是输出向量。</p>
+<h3 id="412">4.1.2 可控性概念</h3>
+<p><strong>定义</strong>：如果存在有限时间 $T &gt; 0$ 和输入 $u(t)$，能够将系统从任意初始状态 $x_0$ 转移到任意目标状态 $x_f$，则系统是完全可控的。</p>
+<p><strong>可控性矩阵</strong>：
+$$\mathcal{C} = [B \quad AB \quad A^2B \quad \cdots \quad A^{n-1}B]$$
+<strong>可控性判据</strong>：系统完全可控当且仅当 $\text{rank}(\mathcal{C}) = n$。</p>
+<p><strong>物理意义</strong>：可控性反映了输入对系统状态的影响能力。如果某些状态模态不可控，意味着无论如何设计输入，都无法影响这些模态。</p>
+<h3 id="413">4.1.3 可观性概念</h3>
+<p><strong>定义</strong>：如果能够通过有限时间内的输出测量 $y(t)$ 唯一确定初始状态 $x_0$，则系统是完全可观的。</p>
+<p><strong>可观性矩阵</strong>：
+$$\mathcal{O} = \begin{bmatrix} C \\ CA \\ CA^2 \\ \vdots \\ CA^{n-1} \end{bmatrix}$$
+<strong>可观性判据</strong>：系统完全可观当且仅当 $\text{rank}(\mathcal{O}) = n$。</p>
+<p><strong>物理意义</strong>：可观性反映了从输出推断系统内部状态的能力。不可观的状态模态无法通过输出测量获得信息。</p>
+<h3 id="414">4.1.4 对偶性</h3>
+<p>可控性和可观性存在对偶关系：系统 $(A, B, C)$ 可控等价于系统 $(A^T, C^T, B^T)$ 可观。</p>
+<h3 id="415">4.1.5 可控标准型与可观标准型</h3>
+<p><strong>可控标准型</strong>：对于单输入系统，如果完全可控，可通过相似变换转化为：
+$$A_c = \begin{bmatrix}
+0 &amp; 1 &amp; 0 &amp; \cdots &amp; 0 \\
+0 &amp; 0 &amp; 1 &amp; \cdots &amp; 0 \\
+\vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+0 &amp; 0 &amp; 0 &amp; \cdots &amp; 1 \\
+-a_0 &amp; -a_1 &amp; -a_2 &amp; \cdots &amp; -a_{n-1}
+\end{bmatrix}, \quad B_c = \begin{bmatrix}
+0 \\ 0 \\ \vdots \\ 0 \\ 1
+\end{bmatrix}$$
+这种形式直接反映了系统的特征多项式系数。</p>
+<h2 id="42">4.2 状态反馈与极点配置</h2>
+<h3 id="421">4.2.1 状态反馈控制律</h3>
+<p>状态反馈控制律形式为：
+$$u(t) = -Kx(t) + r(t)$$
+其中 $K \in \mathbb{R}^{m \times n}$ 是反馈增益矩阵，$r(t)$ 是参考输入。</p>
+<p>闭环系统动态变为：
+$$\dot{x}(t) = (A - BK)x(t) + Br(t)$$</p>
+<h3 id="422">4.2.2 极点配置定理</h3>
+<p><strong>定理</strong>：对于完全可控的单输入系统 $(A, b)$，存在状态反馈增益 $k$，使得闭环系统 $A - bk^T$ 的特征值可以任意配置。</p>
+<p><strong>Ackermann公式</strong>：
+$$k^T = [0 \quad 0 \quad \cdots \quad 1] \mathcal{C}^{-1} p(A)$$
+其中 $p(s) = (s - \lambda_1)(s - \lambda_2)\cdots(s - \lambda_n)$ 是期望的特征多项式。</p>
+<h3 id="423">4.2.3 多输入系统的极点配置</h3>
+<p>对于多输入系统，反馈增益矩阵不唯一。常用方法包括：</p>
+<ul>
+<li>模态控制：将系统解耦为独立模态</li>
+<li>特征结构配置：同时配置特征值和特征向量</li>
+<li>鲁棒极点配置：考虑参数不确定性</li>
+</ul>
+<h3 id="424">4.2.4 极点选择准则</h3>
+<p>极点位置直接影响系统性能：</p>
+<ul>
+<li><strong>稳定性</strong>：所有极点必须在左半平面</li>
+<li><strong>响应速度</strong>：极点距虚轴越远，响应越快</li>
+<li><strong>阻尼比</strong>：复极点的角度决定振荡特性</li>
+<li><strong>主导极点</strong>：最接近虚轴的极点主导系统响应</li>
+</ul>
+<p>工程经验法则：</p>
+<ul>
+<li>闭环极点实部应比开环极点实部小2-5倍</li>
+<li>避免极点过于接近，防止数值敏感性</li>
+<li>考虑执行器饱和限制</li>
+</ul>
+<h2 id="43">4.3 全维与降维观测器设计</h2>
+<h3 id="431">4.3.1 全维状态观测器</h3>
+<p>当状态不能直接测量时，需要构造观测器估计状态。全维观测器（Luenberger观测器）结构：
+$$\dot{\hat{x}}(t) = A\hat{x}(t) + Bu(t) + L(y(t) - C\hat{x}(t))$$
+其中 $\hat{x}$ 是状态估计，$L$ 是观测器增益矩阵。</p>
+<p>估计误差动态：
+$$\dot{e}(t) = (A - LC)e(t)$$
+其中 $e(t) = x(t) - \hat{x}(t)$。</p>
+<h3 id="432">4.3.2 观测器增益设计</h3>
+<p>通过选择 $L$ 配置 $(A - LC)$ 的特征值，控制误差收敛速度。由对偶性，若系统可观，则可任意配置观测器极点。</p>
+<p><strong>设计准则</strong>：</p>
+<ul>
+<li>观测器极点应比控制器极点快3-5倍</li>
+<li>过快的观测器极点会放大测量噪声</li>
+<li>考虑传感器带宽限制</li>
+</ul>
+<h3 id="433">4.3.3 降维观测器</h3>
+<p>当部分状态可直接测量时，只需估计不可测状态，降低观测器维数。</p>
+<p>假设输出 $y = C_1x_1 + C_2x_2$，其中 $x_1$ 可测，$x_2$ 需要估计。降维观测器维数为 $n - p$。</p>
+<p><strong>优点</strong>：</p>
+<ul>
+<li>降低计算复杂度</li>
+<li>减少噪声影响</li>
+<li>提高数值稳定性</li>
+</ul>
+<h2 id="44">4.4 分离原理</h2>
+<h3 id="441">4.4.1 分离原理陈述</h3>
+<p><strong>定理</strong>：对于线性系统，状态反馈控制器和状态观测器可以独立设计。闭环系统的特征值是控制器特征值和观测器特征值的并集。</p>
+<p>数学表述：考虑增广系统
+$$\begin{bmatrix} \dot{x} \\ \dot{e} \end{bmatrix} = \begin{bmatrix} A-BK &amp; BK \\ 0 &amp; A-LC \end{bmatrix} \begin{bmatrix} x \\ e \end{bmatrix}$$
+系统矩阵是块三角形，特征值为 $\lambda(A-BK) \cup \lambda(A-LC)$。</p>
+<h3 id="442">4.4.2 实际应用考虑</h3>
+<p>虽然分离原理保证了独立设计的可行性，但实际中需要考虑：</p>
+<ul>
+<li><strong>鲁棒性</strong>：分离设计可能降低鲁棒性</li>
+<li><strong>性能权衡</strong>：观测器动态影响瞬态响应</li>
+<li><strong>计算延迟</strong>：实时系统中的计算延迟影响</li>
+</ul>
+<h2 id="45">4.5 案例研究：磁悬浮系统控制</h2>
+<h3 id="451">4.5.1 系统描述</h3>
+<p>磁悬浮系统是典型的非线性不稳定系统，通过电磁力克服重力使物体悬浮。</p>
+<div class="codehilite"><pre><span></span><code>     电磁铁
+        |
+    ┌───┴───┐
+    │       │
+    └───┬───┘
+        ↓ F_m
+        │
+        │ x
+        ○ 悬浮球
+        ↓ mg
+</code></pre></div>
+
+<h3 id="452">4.5.2 动力学建模</h3>
+<p>根据牛顿第二定律和电磁学原理：
+$$m\ddot{x} = mg - F_m = mg - \frac{c i^2}{x^2}$$
+电路方程：
+$$L\frac{di}{dt} = u - Ri - \frac{d\lambda}{dt}$$
+其中 $x$ 是位置，$i$ 是电流，$u$ 是电压输入。</p>
+<h3 id="453">4.5.3 线性化</h3>
+<p>在平衡点 $(x_0, i_0)$ 附近线性化，令 $\delta x = x - x_0$，$\delta i = i - i_0$：</p>
+<p>选择状态变量 $[x_1, x_2, x_3]^T = [\delta x, \dot{x}, \delta i]^T$：
+$$A = \begin{bmatrix}
+0 &amp; 1 &amp; 0 \\
+k_x &amp; 0 &amp; -k_i \\
+0 &amp; 0 &amp; -\frac{R}{L}
+\end{bmatrix}, \quad B = \begin{bmatrix}
+0 \\ 0 \\ \frac{1}{L}
+\end{bmatrix}$$
+其中 $k_x = \frac{2ci_0^2}{mx_0^3}$，$k_i = \frac{2ci_0}{mx_0^2}$。</p>
+<h3 id="454">4.5.4 可控性与可观性分析</h3>
+<p>计算可控性矩阵：
+$$\mathcal{C} = [B \quad AB \quad A^2B]$$
+对于典型参数，$\text{rank}(\mathcal{C}) = 3$，系统完全可控。</p>
+<p>假设只测量位置：$C = [1 \quad 0 \quad 0]$
+$$\mathcal{O} = \begin{bmatrix} C \\ CA \\ CA^2 \end{bmatrix}$$
+系统完全可观。</p>
+<h3 id="455">4.5.5 控制器设计</h3>
+<p><strong>步骤1</strong>：选择期望极点</p>
+<ul>
+<li>稳定时间要求：$t_s &lt; 0.5s$ → 实部 $&lt; -8$</li>
+<li>避免过冲：阻尼比 $\zeta &gt; 0.7$</li>
+<li>选择：$\lambda_{1,2} = -10 \pm 5j$，$\lambda_3 = -15$</li>
+</ul>
+<p><strong>步骤2</strong>：计算反馈增益
+使用Ackermann公式或直接求解得到：
+$$K = [k_1 \quad k_2 \quad k_3] = [250 \quad 35 \quad 8]$$
+<strong>步骤3</strong>：设计观测器
+观测器极点选择：$\lambda_{o1,2} = -30 \pm 10j$，$\lambda_{o3} = -40$</p>
+<h3 id="456">4.5.6 实施考虑</h3>
+<p><strong>非线性补偿</strong>：</p>
+<ul>
+<li>在大范围运动时需要增益调度</li>
+<li>考虑磁饱和效应</li>
+</ul>
+<p><strong>实际限制</strong>：</p>
+<ul>
+<li>电流限制：$0 &lt; i &lt; i_{max}$</li>
+<li>位置约束：避免碰撞</li>
+<li>传感器噪声滤波</li>
+</ul>
+<p><strong>数字实现</strong>：</p>
+<ul>
+<li>采样频率 &gt; 1kHz</li>
+<li>使用离散化状态空间模型</li>
+<li>抗积分饱和措施</li>
+</ul>
+<h2 id="46-rudolf-kalman">4.6 历史人物：Rudolf Kalman</h2>
+<p>Rudolf Emil Kalman（1930-2016）是现代控制理论的奠基人之一。1960年，他发表了两篇革命性论文，建立了状态空间理论框架和卡尔曼滤波器。</p>
+<p><strong>主要贡献</strong>：</p>
+<ul>
+<li><strong>可控性与可观性概念</strong>：首次系统阐述了这两个基本概念，奠定了现代控制理论基础</li>
+<li><strong>卡尔曼滤波器</strong>：最优状态估计理论，在Apollo登月计划中发挥关键作用</li>
+<li><strong>代数Riccati方程</strong>：LQR和LQG控制的数学基础</li>
+<li><strong>系统实现理论</strong>：最小实现和正则形式</li>
+</ul>
+<p><strong>影响</strong>：Kalman的工作使控制理论从频域方法转向时域状态空间方法，为处理多变量系统、时变系统和随机系统提供了统一框架。他的理论不仅在控制领域，在信号处理、通信、经济学等领域也有广泛应用。</p>
+<h2 id="47">4.7 前沿专题：描述符系统与奇异摄动理论</h2>
+<h3 id="471">4.7.1 描述符系统</h3>
+<p>描述符系统（也称广义状态空间系统或微分代数系统）形式：
+$$E\dot{x}(t) = Ax(t) + Bu(t)$$
+其中 $E$ 可能奇异（$\det(E) = 0$）。</p>
+<p><strong>应用场景</strong>：</p>
+<ul>
+<li>电路系统（包含代数约束）</li>
+<li>机械系统（刚体约束）</li>
+<li>经济模型（均衡条件）</li>
+</ul>
+<p><strong>关键概念</strong>：</p>
+<ul>
+<li><strong>正则性</strong>：$\det(sE - A) \not\equiv 0$</li>
+<li><strong>脉冲可控性</strong>：消除脉冲模态的能力</li>
+<li><strong>因果性</strong>：系统响应不依赖未来输入</li>
+</ul>
+<h3 id="472">4.7.2 奇异摄动理论</h3>
+<p>奇异摄动系统包含不同时间尺度的动态：
+$$\begin{align}
+\dot{x} &amp;= f(x, z, \epsilon) \\
+\epsilon\dot{z} &amp;= g(x, z, \epsilon)
+\end{align}$$
+其中 $\epsilon \ll 1$ 是小参数，$x$ 是慢变量，$z$ 是快变量。</p>
+<p><strong>边界层理论</strong>：</p>
+<ul>
+<li>外部解：令 $\epsilon = 0$，得到降阶系统</li>
+<li>内部解：引入快时间尺度 $\tau = t/\epsilon$</li>
+<li>复合解：匹配内外解</li>
+</ul>
+<p><strong>应用实例</strong>：</p>
+<ul>
+<li><strong>柔性机械臂</strong>：刚体模态（慢）vs 弹性振动（快）</li>
+<li><strong>电机控制</strong>：机械动态（慢）vs 电气动态（快）</li>
+<li><strong>飞行器控制</strong>：姿态动力学（慢）vs 执行器动力学（快）</li>
+</ul>
+<p><strong>设计方法</strong>：</p>
+<ol>
+<li><strong>复合控制</strong>：分别设计慢、快子系统控制器</li>
+<li><strong>积分流形方法</strong>：构造不变流形分离时间尺度</li>
+<li><strong>奇异摄动最优控制</strong>：考虑不同时间尺度的性能指标</li>
+</ol>
+<h2 id="48">4.8 本章小结</h2>
+<h3 id="_2">核心概念回顾</h3>
+<ol>
+<li>
+<p><strong>可控性与可观性</strong>：
+   - 可控性矩阵：$\mathcal{C} = [B \quad AB \quad \cdots \quad A^{n-1}B]$
+   - 可观性矩阵：$\mathcal{O} = [C^T \quad A^TC^T \quad \cdots \quad (A^T)^{n-1}C^T]^T$
+   - 对偶原理：$(A,B,C)$ 可控 ↔ $(A^T,C^T,B^T)$ 可观</p>
+</li>
+<li>
+<p><strong>状态反馈</strong>：
+   - 控制律：$u = -Kx + r$
+   - 闭环系统：$\dot{x} = (A-BK)x + Br$
+   - Ackermann公式：极点配置的直接计算方法</p>
+</li>
+<li>
+<p><strong>观测器设计</strong>：
+   - 全维观测器：$\dot{\hat{x}} = A\hat{x} + Bu + L(y - C\hat{x})$
+   - 误差动态：$\dot{e} = (A-LC)e$
+   - 降维观测器：只估计不可测状态</p>
+</li>
+<li>
+<p><strong>分离原理</strong>：
+   - 控制器和观测器可独立设计
+   - 闭环特征值 = 控制特征值 ∪ 观测特征值
+   - 实际应用需考虑鲁棒性</p>
+</li>
+</ol>
+<h3 id="_3">关键公式汇总</h3>
+<p>| 概念 | 公式 | 条件 |</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>公式</th>
+<th>条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可控性判据</td>
+<td>$\text{rank}(\mathcal{C}) = n$</td>
+<td>完全可控</td>
+</tr>
+<tr>
+<td>可观性判据</td>
+<td>$\text{rank}(\mathcal{O}) = n$</td>
+<td>完全可观</td>
+</tr>
+<tr>
+<td>状态反馈</td>
+<td>$u = -Kx + r$</td>
+<td>闭环稳定</td>
+</tr>
+<tr>
+<td>观测器</td>
+<td>$\dot{\hat{x}} = A\hat{x} + Bu + L(y - C\hat{x})$</td>
+<td>误差收敛</td>
+</tr>
+<tr>
+<td>分离原理</td>
+<td>$\lambda_{cl} = \lambda(A-BK) \cup \lambda(A-LC)$</td>
+<td>线性系统</td>
+</tr>
+</tbody>
+</table>
+<h2 id="49">4.9 练习题</h2>
+<h3 id="_4">基础题</h3>
+<p><strong>习题4.1</strong> 考虑系统：
+$$A = \begin{bmatrix} -1 &amp; 0 \\ 0 &amp; -2 \end{bmatrix}, \quad B = \begin{bmatrix} 1 \\ 1 \end{bmatrix}, \quad C = \begin{bmatrix} 1 &amp; 0 \end{bmatrix}$$
+判断系统的可控性和可观性。</p>
+<details>
+<summary>提示</summary>
+<p>计算可控性矩阵和可观性矩阵的秩。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>可控性矩阵：
+$$\mathcal{C} = [B \quad AB] = \begin{bmatrix} 1 &amp; -1 \\ 1 &amp; -2 \end{bmatrix}$$
+$\det(\mathcal{C}) = -1 \neq 0$，系统完全可控。</p>
+<p>可观性矩阵：
+$$\mathcal{O} = \begin{bmatrix} C \\ CA \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 \\ -1 &amp; 0 \end{bmatrix}$$
+$\text{rank}(\mathcal{O}) = 1 &lt; 2$，系统不完全可观。第二个状态不可观。</p>
+</details>
+<p><strong>习题4.2</strong> 对于完全可控的二阶系统，设计状态反馈使闭环极点位于 $-3 \pm 2j$。系统矩阵为：
+$$A = \begin{bmatrix} 0 &amp; 1 \\ 2 &amp; -1 \end{bmatrix}, \quad B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$$</p>
+<details>
+<summary>提示</summary>
+<p>使用特征多项式匹配或Ackermann公式。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>期望特征多项式：$p(s) = (s+3-2j)(s+3+2j) = s^2 + 6s + 13$</p>
+<p>闭环特征多项式：$\det(sI - A + BK) = s^2 + (1+k_2)s + (k_1-2)$</p>
+<p>匹配系数：$k_1 = 15$，$k_2 = 5$</p>
+<p>因此 $K = [15 \quad 5]$</p>
+</details>
+<p><strong>习题4.3</strong> 设计一个全维观测器，使观测器极点位于 $-10, -12$。系统参数同习题4.2，输出矩阵 $C = [1 \quad 0]$。</p>
+<details>
+<summary>提示</summary>
+<p>观测器极点由 $A - LC$ 的特征值决定。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>期望特征多项式：$p(s) = (s+10)(s+12) = s^2 + 22s + 120$</p>
+<p>设 $L = [l_1 \quad l_2]^T$，则：
+$$A - LC = \begin{bmatrix} -l_1 &amp; 1 \\ 2-l_2 &amp; -1 \end{bmatrix}$$
+特征多项式：$s^2 + (1+l_1)s + (l_1-l_2+2)$</p>
+<p>匹配得：$l_1 = 21$，$l_2 = -97$</p>
+<p>因此 $L = [21 \quad -97]^T$</p>
+</details>
+<h3 id="_5">挑战题</h3>
+<p><strong>习题4.4</strong> 考虑双积分系统（如卫星姿态控制）：
+$$\ddot{\theta} = u$$
+其中 $\theta$ 是角度，$u$ 是控制力矩。
+a) 写出状态空间表示
+b) 证明系统完全可控但开环不稳定
+c) 设计状态反馈实现临界阻尼响应（$\zeta = 1$），自然频率 $\omega_n = 2$ rad/s
+d) 如果只能测量角度 $\theta$，设计观测器估计角速度</p>
+<details>
+<summary>提示</summary>
+<p>临界阻尼对应重根 $s = -\zeta\omega_n = -2$（重根）。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>a) 选择状态 $x = [\theta \quad \dot{\theta}]^T$：
+$$A = \begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}, \quad B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \quad C = \begin{bmatrix} 1 &amp; 0 \end{bmatrix}$$
+b) 可控性矩阵：$\mathcal{C} = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}$，$\text{rank}(\mathcal{C}) = 2$，完全可控。
+特征值：$\lambda = 0, 0$（重根在原点），系统临界稳定（实际不稳定）。</p>
+<p>c) 期望极点：$-2, -2$，特征多项式：$(s+2)^2 = s^2 + 4s + 4$
+反馈增益：$K = [4 \quad 4]$</p>
+<p>d) 观测器极点选择：$-6, -6$（比控制器快3倍）
+观测器增益：$L = [12 \quad 36]^T$</p>
+</details>
+<p><strong>习题4.5</strong> （开放性思考题）磁悬浮列车使用多个电磁铁维持悬浮。讨论以下设计挑战：
+a) 为什么需要分布式控制而不是集中控制？
+b) 如何处理轨道不平整造成的扰动？
+c) 乘客上下车时质量变化如何影响控制设计？</p>
+<details>
+<summary>提示</summary>
+<p>考虑计算复杂度、故障容错、扰动传播等因素。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>a) 分布式控制的优势：</p>
+<ul>
+<li>降低计算复杂度（每个控制器处理局部状态）</li>
+<li>提高故障容错性（单点故障不影响整体）</li>
+<li>减少通信延迟（局部反馈）</li>
+<li>便于模块化设计和维护</li>
+</ul>
+<p>b) 轨道不平整处理：</p>
+<ul>
+<li>前馈控制：基于轨道地图预补偿</li>
+<li>扰动观测器：实时估计并补偿扰动</li>
+<li>鲁棒控制：H∞设计保证扰动抑制</li>
+<li>自适应悬浮间隙：根据速度调整目标间隙</li>
+</ul>
+<p>c) 质量变化影响：</p>
+<ul>
+<li>使用自适应控制估计质量变化</li>
+<li>增益调度：根据载重调整控制参数</li>
+<li>积分控制消除稳态误差</li>
+<li>设计时考虑最坏情况（满载/空载）</li>
+</ul>
+</details>
+<p><strong>习题4.6</strong> 证明对于单输入系统，如果 $(A, b)$ 可控，则对于几乎所有的输出矩阵 $c$（除了测度为零的集合），系统 $(A, b, c)$ 是可观的。这个结果的实际意义是什么？</p>
+<details>
+<summary>提示</summary>
+<p>使用可控标准型分析。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>在可控标准型下：
+$$A_c = \begin{bmatrix} 0 &amp; 1 &amp; \cdots &amp; 0 \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ 0 &amp; 0 &amp; \cdots &amp; 1 \\ -a_0 &amp; -a_1 &amp; \cdots &amp; -a_{n-1} \end{bmatrix}$$</p>
+<p>可观性矩阵的行列式是 $c$ 的多项式函数。多项式只在有限个点为零（测度为零）。</p>
+<p>实际意义：</p>
+<ul>
+<li>随机选择传感器位置几乎总能保证可观性</li>
+<li>可观性丧失需要特殊的传感器配置</li>
+<li>在实际系统中，由于噪声和不确定性，完全不可观很少发生</li>
+</ul>
+</details>
+<p><strong>习题4.7</strong> 考虑柔性梁的振动控制，其中包含刚体模态和多个弹性模态。假设只控制和观测前两个模态，分析溢出（spillover）问题：
+a) 什么是控制溢出和观测溢出？
+b) 如何在设计中减小溢出影响？</p>
+<details>
+<summary>提示</summary>
+<p>考虑模态截断和剩余模态的影响。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>a) 溢出问题：</p>
+<ul>
+<li><strong>控制溢出</strong>：控制输入激发了未建模的高频模态，可能导致不稳定</li>
+<li><strong>观测溢出</strong>：高频模态通过传感器影响状态估计，造成估计误差</li>
+</ul>
+<p>b) 减小溢出的方法：</p>
+<ul>
+<li><strong>模态滤波</strong>：在控制器中加入低通滤波器，衰减高频成分</li>
+<li><strong>配置优化</strong>：选择执行器/传感器位置，使其在高频模态节点处</li>
+<li><strong>鲁棒设计</strong>：将高频模态作为有界扰动，使用H∞或μ综合</li>
+<li><strong>增加模态数</strong>：在模型中包含更多模态（计算复杂度权衡）</li>
+<li><strong>主动阻尼</strong>：对关键剩余模态添加阻尼</li>
+<li><strong>频率分离</strong>：确保控制带宽远低于未建模模态频率</li>
+</ul>
+</details>
+<h2 id="410">4.10 常见陷阱与错误</h2>
+<h3 id="1">1. 数值条件问题</h3>
+<p><strong>陷阱</strong>：可控性/可观性矩阵在高阶系统中条件数很差。</p>
+<p><strong>症状</strong>：</p>
+<ul>
+<li>理论可控但数值计算显示不可控</li>
+<li>极点配置产生极大的增益</li>
+<li>仿真中出现数值振荡</li>
+</ul>
+<p><strong>解决方案</strong>：</p>
+<ul>
+<li>使用平衡实现（balanced realization）</li>
+<li>采用数值稳定的算法（QR分解）</li>
+<li>适当缩放系统矩阵</li>
+<li>考虑使用正交变换而非直接求逆</li>
+</ul>
+<h3 id="2">2. 极点选择不当</h3>
+<p><strong>陷阱</strong>：选择过快的闭环极点。</p>
+<p><strong>后果</strong>：</p>
+<ul>
+<li>控制输入饱和</li>
+<li>对模型误差敏感</li>
+<li>激发未建模动态</li>
+</ul>
+<p><strong>最佳实践</strong>：</p>
+<ul>
+<li>闭环带宽 &lt; 执行器带宽的1/3</li>
+<li>考虑采样频率限制（离散系统）</li>
+<li>进行灵敏度分析</li>
+</ul>
+<h3 id="3-">3. 观测器-控制器相互作用</h3>
+<p><strong>陷阱</strong>：忽略观测器动态对闭环性能的影响。</p>
+<p><strong>表现</strong>：</p>
+<ul>
+<li>初始瞬态响应差</li>
+<li>对扰动响应慢</li>
+<li>噪声放大</li>
+</ul>
+<p><strong>调试技巧</strong>：</p>
+<ul>
+<li>先用真实状态测试控制器</li>
+<li>逐步引入观测器</li>
+<li>监控估计误差演化</li>
+<li>调整观测器/控制器带宽比</li>
+</ul>
+<h3 id="4_1">4. 分离原理的局限</h3>
+<p><strong>误解</strong>：分离原理在所有情况下都成立。</p>
+<p><strong>实际限制</strong>：</p>
+<ul>
+<li>仅对线性系统严格成立</li>
+<li>不保证鲁棒性</li>
+<li>不考虑约束</li>
+</ul>
+<p><strong>改进方法</strong>：</p>
+<ul>
+<li>使用LQG/LTR保证鲁棒性</li>
+<li>考虑综合设计方法</li>
+<li>非线性系统需要特殊处理</li>
+</ul>
+<h3 id="5">5. 离散化错误</h3>
+<p><strong>陷阱</strong>：不当的离散化方法破坏系统性质。</p>
+<p><strong>问题</strong>：</p>
+<ul>
+<li>前向欧拉可能使稳定系统变不稳定</li>
+<li>采样时间选择不当</li>
+<li>忽略采样间行为</li>
+</ul>
+<p><strong>正确做法</strong>：</p>
+<ul>
+<li>使用零阶保持器（ZOH）离散化</li>
+<li>采样频率 &gt; 10倍闭环带宽</li>
+<li>考虑采样延迟影响</li>
+<li>验证离散系统的可控性/可观性</li>
+</ul>
+<h2 id="411_1">4.11 最佳实践检查清单</h2>
+<h3 id="_6">设计前检查</h3>
+<ul>
+<li>[ ] 系统模型是否经过验证？</li>
+<li>[ ] 是否进行了可控性/可观性分析？</li>
+<li>[ ] 是否识别了主导模态？</li>
+<li>[ ] 执行器/传感器带宽是否足够？</li>
+<li>[ ] 是否考虑了模型不确定性？</li>
+</ul>
+<h3 id="_7">控制器设计</h3>
+<ul>
+<li>[ ] 极点选择是否合理？（不太快/不太慢）</li>
+<li>[ ] 是否考虑了执行器饱和？</li>
+<li>[ ] 是否进行了灵敏度分析？</li>
+<li>[ ] 是否验证了闭环稳定性？</li>
+<li>[ ] 增益值是否在合理范围？</li>
+</ul>
+<h3 id="_8">观测器设计</h3>
+<ul>
+<li>[ ] 观测器极点是否比控制器快3-5倍？</li>
+<li>[ ] 是否考虑了测量噪声影响？</li>
+<li>[ ] 初始化策略是否合理？</li>
+<li>[ ] 是否需要降维观测器？</li>
+<li>[ ] 计算延迟是否可接受？</li>
+</ul>
+<h3 id="_9">实现验证</h3>
+<ul>
+<li>[ ] 离散化方法是否合适？</li>
+<li>[ ] 采样时间是否满足要求？</li>
+<li>[ ] 是否进行了数值稳定性检查？</li>
+<li>[ ] 是否包含抗积分饱和？</li>
+<li>[ ] 是否有故障检测机制？</li>
+</ul>
+<h3 id="_10">性能评估</h3>
+<ul>
+<li>[ ] 是否满足时域指标？（上升时间、超调、稳态误差）</li>
+<li>[ ] 是否满足频域指标？（带宽、相位裕度、增益裕度）</li>
+<li>[ ] 鲁棒性是否足够？（参数变化、扰动抑制）</li>
+<li>[ ] 是否进行了蒙特卡洛仿真？</li>
+<li>[ ] 是否考虑了最坏情况？</li>
+</ul>
+<h3 id="_11">文档记录</h3>
+<ul>
+<li>[ ] 设计假设是否明确？</li>
+<li>[ ] 参数选择理由是否记录？</li>
+<li>[ ] 是否包含仿真结果？</li>
+<li>[ ] 调试经验是否总结？</li>
+<li>[ ] 是否有维护指南？</li>
+</ul>
+<hr />
+<p><strong>下一章预告</strong>：<a href="chapter5.html">第5章：最优控制理论</a> 将介绍如何系统地设计最优控制器，包括变分法、Pontryagin最大值原理、LQR控制等内容，并通过Apollo登月舱轨迹优化等案例展示最优控制的强大能力。</p>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter3.html" class="nav-link prev">← 第3章：经典控制器设计</a><a href="chapter5.html" class="nav-link next">第5章：最优控制理论 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

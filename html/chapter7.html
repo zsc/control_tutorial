@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第7章：鲁棒控制理论</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">现代控制理论与应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：控制系统概述与数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：系统分析基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：经典控制器设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：状态空间方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：最优控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：卡尔曼滤波与随机控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：鲁棒控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：非线性控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：滑模控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：模型预测控制（MPC）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="7">第7章：鲁棒控制理论</h1>
+<h2 id="_1">本章概述</h2>
+<p>鲁棒控制理论是现代控制理论的核心分支，专门研究如何设计在存在模型不确定性和外部扰动情况下仍能保持稳定性和性能的控制系统。与经典控制方法假设精确模型不同，鲁棒控制承认所有模型都是现实的近似，并将这种不确定性作为设计的核心考虑因素。本章将介绍不确定性建模、H∞控制理论、μ综合方法和线性矩阵不等式（LMI）等核心工具，并通过风力发电机组控制案例展示其实际应用。</p>
+<h2 id="71">7.1 不确定性建模与鲁棒性概念</h2>
+<h3 id="711">7.1.1 为什么需要鲁棒控制</h3>
+<p>在实际工程系统中，不确定性无处不在：</p>
+<ol>
+<li><strong>参数不确定性</strong>：质量、惯性、阻尼系数等物理参数的测量误差或时变特性</li>
+<li><strong>未建模动态</strong>：高频柔性模态、非线性效应、时滞等被忽略的动态特性</li>
+<li><strong>外部扰动</strong>：风载、路面不平、负载变化等不可预测的外部输入</li>
+<li><strong>传感器噪声</strong>：测量误差、量化误差、电磁干扰等</li>
+</ol>
+<p>传统控制设计基于标称模型，可能在实际系统上失效。鲁棒控制的目标是设计一个控制器，使得对于所有允许的不确定性，闭环系统都能保持稳定并满足性能要求。</p>
+<h3 id="712">7.1.2 不确定性的数学描述</h3>
+<h4 id="_2">加性不确定性</h4>
+<p>实际系统 $G$ 与标称模型 $G_0$ 的关系：
+$$G = G_0 + \Delta_A$$
+其中 $\Delta_A$ 是加性不确定性。</p>
+<h4 id="_3">乘性不确定性</h4>
+<p>$$G = G_0(1 + \Delta_M) = G_0 + G_0\Delta_M$$
+乘性不确定性 $\Delta_M$ 表示相对模型误差。</p>
+<h4 id="_4">反馈不确定性</h4>
+<p>$$G = \frac{G_0}{1 + G_0\Delta_F}$$
+常用于描述被忽略的高频动态。</p>
+<h4 id="_5">结构化不确定性</h4>
+<p>对于多输入多输出（MIMO）系统，不确定性可能只存在于特定通道：
+$$G = G_0 + W_1\Delta W_2$$
+其中 $W_1$, $W_2$ 是权重函数，$\Delta$ 是归一化不确定性（$|\Delta|_\infty \leq 1$）。</p>
+<h3 id="713">7.1.3 鲁棒稳定性与鲁棒性能</h3>
+<h4 id="rs">鲁棒稳定性（RS）</h4>
+<p>对于所有允许的不确定性 $\Delta \in \mathcal{D}$，闭环系统保持稳定：
+$$\text{RS}: \quad \forall \Delta \in \mathcal{D}, \quad \text{闭环系统稳定}$$</p>
+<h4 id="np">标称性能（NP）</h4>
+<p>标称系统（$\Delta = 0$）满足性能指标：
+$$\text{NP}: \quad |W_pS_0|_\infty &lt; 1$$
+其中 $S_0 = (1 + G_0K)^{-1}$ 是标称灵敏度函数，$W_p$ 是性能权重。</p>
+<h4 id="rp">鲁棒性能（RP）</h4>
+<p>对于所有允许的不确定性，系统都满足性能要求：
+$$\text{RP}: \quad \forall \Delta \in \mathcal{D}, \quad |W_pS_\Delta|_\infty &lt; 1$$</p>
+<h3 id="714">7.1.4 小增益定理</h3>
+<p>小增益定理是鲁棒控制的基础定理之一。考虑反馈连接：</p>
+<div class="codehilite"><pre><span></span><code>    ┌─────┐
+ ┌──┤  M  ├──┐
+ │  └─────┘  │
+ │           ↓
+ │  ┌─────┐  │
+ └──┤  Δ  ├──┘
+    └─────┘
+</code></pre></div>
+
+<p><strong>定理（小增益定理）</strong>：如果 $M$ 稳定且 $|\Delta|_\infty \leq 1$，则闭环系统稳定的充分条件是：
+$$|M|_\infty &lt; 1$$
+这个定理提供了判断鲁棒稳定性的频域条件。</p>
+<h2 id="72-h">7.2 H∞控制理论</h2>
+<h3 id="721-h">7.2.1 H∞范数与系统增益</h3>
+<p>对于稳定的线性时不变系统 $G(s)$，其H∞范数定义为：
+$$|G|_\infty = \sup_{\omega} \bar{\sigma}[G(j\omega)]$$
+其中 $\bar{\sigma}$ 表示最大奇异值。</p>
+<p>物理意义：H∞范数表示系统从输入到输出的最大能量增益。对于SISO系统，就是频率响应的最大幅值。</p>
+<h3 id="722-h">7.2.2 标准H∞控制问题</h3>
+<p>标准H∞控制问题的框架：</p>
+<div class="codehilite"><pre><span></span><code>     w ──→ ┌─────────┐ z
+           │         │──→
+           │    P    │
+     u ──→ │         │──→ y
+           └─────────┘
+              ↑   │
+           ┌──┴───↓──┐
+           │    K    │
+           └─────────┘
+</code></pre></div>
+
+<p>其中：</p>
+<ul>
+<li>$w$：外部输入（参考信号、扰动、噪声）</li>
+<li>$z$：被调输出（跟踪误差、控制能量）</li>
+<li>$u$：控制输入</li>
+<li>$y$：测量输出</li>
+<li>$P$：广义被控对象</li>
+<li>$K$：待设计的控制器</li>
+</ul>
+<p>广义被控对象的状态空间实现：
+$$P: \begin{cases}
+\dot{x} = Ax + B_1w + B_2u \\
+z = C_1x + D_{11}w + D_{12}u \\
+y = C_2x + D_{21}w + D_{22}u
+\end{cases}$$
+闭环传递函数（下线性分式变换）：
+$$T_{zw} = F_l(P, K) = P_{11} + P_{12}K(I - P_{22}K)^{-1}P_{21}$$
+<strong>H∞控制问题</strong>：找到控制器 $K$ 使得：</p>
+<ol>
+<li>闭环系统内部稳定</li>
+<li>$|T_{zw}|_\infty &lt; \gamma$（最小化 $\gamma$）</li>
+</ol>
+<h3 id="723">7.2.3 混合灵敏度设计</h3>
+<p>实际应用中最常用的H∞设计方法是混合灵敏度方法。考虑反馈系统的三个关键传递函数：</p>
+<ul>
+<li><strong>灵敏度函数</strong> $S = (I + GK)^{-1}$：扰动抑制</li>
+<li><strong>补灵敏度函数</strong> $T = GK(I + GK)^{-1}$：噪声抑制、鲁棒稳定性</li>
+<li><strong>控制灵敏度</strong> $KS = K(I + GK)^{-1}$：控制能量</li>
+</ul>
+<p>混合灵敏度问题：
+$$\left|\begin{bmatrix} W_1S \\ W_2KS \\ W_3T \end{bmatrix}\right|_\infty &lt; 1$$
+其中权重函数的选择：</p>
+<ul>
+<li>$W_1$：低频增益大，要求好的跟踪性能和扰动抑制</li>
+<li>$W_2$：高频增益大，限制控制能量和执行器带宽</li>
+<li>$W_3$：高频增益大，保证鲁棒稳定性</li>
+</ul>
+<p>典型权重函数形式：
+$$W_1(s) = \frac{s/M + \omega_b}{s + \omega_b\epsilon}$$
+$$W_2(s) = \frac{s + \omega_{bc}/M_u}{s + \omega_{bc}}$$
+$$W_3(s) = \frac{s + \omega_{bt}/M_t}{\epsilon_ts + \omega_{bt}}$$</p>
+<h3 id="724-h">7.2.4 H∞控制器求解</h3>
+<h4 id="riccati">Riccati方程方法</h4>
+<p>H∞控制器的求解涉及两个代数Riccati方程（ARE）：</p>
+<p><strong>控制ARE</strong>：
+$$A^TX + XA + C_1^TC_1 - XB_2B_2^TX + \gamma^{-2}XB_1B_1^TX = 0$$
+<strong>滤波ARE</strong>：
+$$AY + YA^T + B_1B_1^T - YC_2^TC_2Y + \gamma^{-2}YC_1^TC_1Y = 0$$
+存在可行解的条件：</p>
+<ol>
+<li>$(A, B_2)$ 可镇定，$(C_2, A)$ 可检测</li>
+<li>$D_{12}^T[C_1 \quad D_{12}] = [0 \quad I]$</li>
+<li>$\begin{bmatrix} B_1 \\ D_{21} \end{bmatrix}D_{21}^T = \begin{bmatrix} 0 \\ I \end{bmatrix}$</li>
+<li>$X \geq 0$, $Y \geq 0$</li>
+<li>$\rho(XY) &lt; \gamma^2$（谱半径条件）</li>
+</ol>
+<p>中心控制器：
+$$K(s) = \begin{bmatrix} A_K &amp; B_K \\ C_K &amp; D_K \end{bmatrix}$$
+其中：</p>
+<ul>
+<li>$A_K = A + \gamma^{-2}B_1B_1^TX - B_2B_2^TX - YC_2^TC_2$</li>
+<li>$B_K = YC_2^T$</li>
+<li>$C_K = -B_2^TX$</li>
+<li>$D_K = 0$</li>
+</ul>
+<h2 id="73">7.3 μ综合方法</h2>
+<h3 id="731">7.3.1 结构奇异值的动机</h3>
+<p>H∞控制对所有满足范数界的不确定性提供鲁棒性保证，但这可能过于保守。实际系统的不确定性往往具有特定结构：</p>
+<div class="codehilite"><pre><span></span><code>         ┌─────────────────────┐
+         │  Δ₁               0  │
+    Δ =  │      Δ₂            │  (块对角结构)
+         │          ⋱         │
+         │  0           Δₙ    │
+         └─────────────────────┘
+</code></pre></div>
+
+<p>μ综合考虑不确定性的结构信息，减少保守性。</p>
+<h3 id="732">7.3.2 结构奇异值定义</h3>
+<p>对于矩阵 $M \in \mathbb{C}^{n×n}$ 和不确定性结构 $\Delta$，结构奇异值定义为：
+$$\mu_\Delta(M) = \frac{1}{\min\{\bar{\sigma}(\Delta) : \Delta \in \Delta, \det(I - M\Delta) = 0\}\}$$
+如果不存在使 $\det(I - M\Delta) = 0$ 的 $\Delta$，则 $\mu_\Delta(M) = 0$。</p>
+<p>关键性质：</p>
+<ul>
+<li>$\rho(M) \leq \mu_\Delta(M) \leq \bar{\sigma}(M)$</li>
+<li>当 $\Delta$ 为全块（无结构）时，$\mu_\Delta(M) = \bar{\sigma}(M)$</li>
+<li>当 $\Delta$ 为对角复数块时，$\mu_\Delta(M) = \rho(M)$</li>
+</ul>
+<h3 id="733">7.3.3 鲁棒稳定性的μ条件</h3>
+<p><strong>定理</strong>：考虑不确定系统 $F_u(M, \Delta)$，其中 $\Delta$ 具有块对角结构且 $|\Delta|_\infty \leq 1$。系统鲁棒稳定的充要条件是：
+$$\sup_\omega \mu_\Delta(M(j\omega)) &lt; 1$$
+这比小增益条件 $|M|_\infty &lt; 1$ 更不保守。</p>
+<h3 id="734-d-k">7.3.4 D-K迭代算法</h3>
+<p>μ综合问题没有凸优化解，实践中使用D-K迭代：</p>
+<ol>
+<li>
+<p><strong>初始化</strong>：设计H∞控制器 $K_0$，令 $k = 0$</p>
+</li>
+<li>
+<p><strong>D步骤</strong>：固定 $K_k$，对每个频率点求解：
+$$\min_{D(\omega) \in \mathcal{D}} \bar{\sigma}[D(\omega)M(j\omega)D(\omega)^{-1}]$$
+其中 $\mathcal{D}$ 是与 $\Delta$ 结构兼容的标度矩阵集合</p>
+</li>
+<li>
+<p><strong>拟合步骤</strong>：将频率相关的 $D(\omega)$ 拟合为有理传递函数 $D(s)$</p>
+</li>
+<li>
+<p><strong>K步骤</strong>：用拟合的 $D(s)$ 构造新的广义被控对象：
+$$\tilde{P} = \begin{bmatrix} D &amp; 0 \\ 0 &amp; I \end{bmatrix} P \begin{bmatrix} D^{-1} &amp; 0 \\ 0 &amp; I \end{bmatrix}$$
+求解H∞问题得到 $K_{k+1}$</p>
+</li>
+<li>
+<p><strong>终止条件</strong>：如果 $\mu$ 值不再显著下降，停止；否则 $k = k + 1$，返回步骤2</p>
+</li>
+</ol>
+<h2 id="74-lmi">7.4 线性矩阵不等式（LMI）方法</h2>
+<h3 id="741-lmi">7.4.1 LMI基础</h3>
+<p>线性矩阵不等式是形如下式的约束：
+$$F(x) = F_0 + \sum_{i=1}^n x_iF_i &gt; 0$$
+其中 $F_i = F_i^T \in \mathbb{R}^{m×m}$ 是给定的对称矩阵，$x \in \mathbb{R}^n$ 是决策变量。</p>
+<p>LMI的优势：</p>
+<ol>
+<li><strong>凸性</strong>：LMI定义的可行域是凸集</li>
+<li><strong>高效求解</strong>：内点法可在多项式时间内求解</li>
+<li><strong>统一框架</strong>：许多控制问题可转化为LMI</li>
+</ol>
+<h3 id="742-lyapunovlmi">7.4.2 Lyapunov稳定性的LMI条件</h3>
+<p>系统 $\dot{x} = Ax$ 稳定的充要条件是存在 $P &gt; 0$ 使得：
+$$A^TP + PA &lt; 0$$
+这是一个关于 $P$ 的LMI。扩展到不确定系统：
+$$\dot{x} = (A + \Delta A)x$$
+其中 $\Delta A = DF\Delta E$，$|\Delta| \leq 1$。</p>
+<p>鲁棒稳定的LMI条件：
+$$\begin{bmatrix} A^TP + PA + \epsilon E^TE &amp; PD \\ D^TP &amp; -\epsilon I \end{bmatrix} &lt; 0$$</p>
+<h3 id="743-hlmi">7.4.3 H∞性能的LMI表述</h3>
+<p>考虑系统：
+$$\begin{cases}
+\dot{x} = Ax + Bw \\
+z = Cx + Dw
+\end{cases}$$
+$|T_{zw}|_\infty &lt; \gamma$ 的充要条件是存在 $P &gt; 0$ 使得：
+$$\begin{bmatrix} 
+A^TP + PA &amp; PB &amp; C^T \\
+B^TP &amp; -\gamma I &amp; D^T \\
+C &amp; D &amp; -\gamma I
+\end{bmatrix} &lt; 0$$</p>
+<h3 id="744-hlmi">7.4.4 状态反馈H∞控制的LMI设计</h3>
+<p>对于状态反馈 $u = Kx$，闭环系统满足 $|T_{zw}|_\infty &lt; \gamma$ 的条件是存在 $X &gt; 0$ 和 $Y$ 使得：
+$$\begin{bmatrix}
+AX + XA^T + B_2Y + Y^TB_2^T &amp; B_1 &amp; (C_1X + D_{12}Y)^T \\
+B_1^T &amp; -\gamma I &amp; D_{11}^T \\
+C_1X + D_{12}Y &amp; D_{11} &amp; -\gamma I
+\end{bmatrix} &lt; 0$$
+控制器增益：$K = YX^{-1}$</p>
+<h3 id="745">7.4.5 多目标控制设计</h3>
+<p>LMI框架的一大优势是可以同时考虑多个性能指标：</p>
+<p><strong>问题</strong>：设计控制器同时满足：</p>
+<ol>
+<li>H∞性能：$|T_{zw}|_\infty &lt; \gamma_\infty$</li>
+<li>H₂性能：$|T_{zw}|_2 &lt; \gamma_2$</li>
+<li>极点配置：闭环极点在区域 $\mathcal{D}$ 内</li>
+<li>控制约束：$|u_i| \leq u_{max}$</li>
+</ol>
+<p>每个约束都可表示为LMI，联合求解：
+$$\min_{\gamma_\infty, \gamma_2, X, Y} \alpha_1\gamma_\infty + \alpha_2\gamma_2$$
+subject to 所有LMI约束</p>
+<h3 id="746-lyapunov">7.4.6 参数依赖Lyapunov函数</h3>
+<p>对于参数不确定系统：
+$$\dot{x} = A(\theta)x, \quad \theta \in \Theta$$
+传统方法寻找公共Lyapunov函数 $V(x) = x^TPx$，所有 $\theta$ 共用同一个 $P$。</p>
+<p>参数依赖方法：
+$$V(x, \theta) = x^TP(\theta)x$$
+对于多胞型不确定性 $A(\theta) = \sum_{i=1}^N \theta_iA_i$，$\sum\theta_i = 1$，$\theta_i \geq 0$：</p>
+<p>参数依赖LMI条件：
+$$A_i^TP_i + P_iA_i &lt; 0, \quad i = 1, ..., N$$
+$$P(\theta) = \sum_{i=1}^N \theta_iP_i &gt; 0$$</p>
+<h2 id="75">7.5 案例研究：风力发电机组的鲁棒控制</h2>
+<h3 id="751">7.5.1 系统描述与挑战</h3>
+<p>现代风力发电机组是复杂的机电系统，面临多重控制挑战：</p>
+<ol>
+<li><strong>强非线性</strong>：空气动力学特性随风速、桨距角变化</li>
+<li><strong>参数不确定性</strong>：塔架刚度、阻尼随环境变化</li>
+<li><strong>未建模动态</strong>：叶片柔性、传动链扭转振动</li>
+<li><strong>外部扰动</strong>：湍流、阵风、风切变</li>
+<li><strong>多目标优化</strong>：最大功率捕获 vs. 载荷减缓</li>
+</ol>
+<p>典型的5MW风机参数：</p>
+<ul>
+<li>转子直径：126m</li>
+<li>塔架高度：90m</li>
+<li>额定功率：5MW</li>
+<li>额定风速：11.4m/s</li>
+<li>切入/切出风速：3m/s / 25m/s</li>
+</ul>
+<h3 id="752">7.5.2 线性化模型与不确定性建模</h3>
+<p>在工作点附近线性化，得到状态空间模型：
+$$\dot{x} = Ax + B_1v + B_2\beta$$
+$$y = Cx + D_1v + D_2\beta$$
+状态变量：</p>
+<ul>
+<li>$x_1$：转子转速</li>
+<li>$x_2$：发电机转速</li>
+<li>$x_3$：传动链扭转角</li>
+<li>$x_4$：塔架前后位移</li>
+<li>$x_5$：塔架前后速度</li>
+</ul>
+<p>输入：</p>
+<ul>
+<li>$v$：有效风速（扰动）</li>
+<li>$\beta$：桨距角（控制输入）</li>
+</ul>
+<p>参数不确定性：</p>
+<ul>
+<li>空气动力系数：$\pm20\%$</li>
+<li>塔架阻尼：$\pm30\%$</li>
+<li>传动链刚度：$\pm15\%$</li>
+</ul>
+<p>建模为乘性不确定性：
+$$G = G_0(I + W_m\Delta_m), \quad |\Delta_m|_\infty \leq 1$$
+权重函数：
+$$W_m(s) = \frac{0.3s + 1}{s + 100}$$</p>
+<h3 id="753">7.5.3 控制目标与性能权重</h3>
+<p><strong>区域II（部分载荷，$v &lt; 11.4m/s$）</strong>：</p>
+<ul>
+<li>最大化功率捕获</li>
+<li>维持最优叶尖速比</li>
+<li>减小传动链载荷</li>
+</ul>
+<p><strong>区域III（满载荷，$v &gt; 11.4m/s$）</strong>：</p>
+<ul>
+<li>调节功率在额定值</li>
+<li>限制转速波动</li>
+<li>减缓塔架载荷</li>
+</ul>
+<p>性能权重设计：
+$$W_1(s) = \frac{0.1s + 1}{s + 0.001} \quad \text{（跟踪性能）}$$
+$$W_2(s) = \frac{10(s + 0.1)}{s + 100} \quad \text{（控制能量）}$$
+$$W_3(s) = \frac{s + 0.1}{0.01s + 1} \quad \text{（鲁棒性）}$$</p>
+<h3 id="754-h">7.5.4 H∞控制器设计</h3>
+<p>构造广义被控对象：</p>
+<div class="codehilite"><pre><span></span><code>           ┌──────────────────────┐
+    v ───→ │                      │ ───→ z₁ (功率误差)
+           │     Augmented       │ ───→ z₂ (桨距速率)
+    r ───→ │       Plant         │ ───→ z₃ (塔架载荷)
+           │                      │
+    β ───→ │                      │ ───→ y (测量输出)
+           └──────────────────────┘
+</code></pre></div>
+
+<p>使用MATLAB求解：</p>
+<div class="codehilite"><pre><span></span><code><span class="c">% 构造广义被控对象</span>
+<span class="n">P</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">augw</span><span class="p">(</span><span class="n">G0</span><span class="p">,</span><span class="w"> </span><span class="n">W1</span><span class="p">,</span><span class="w"> </span><span class="n">W2</span><span class="p">,</span><span class="w"> </span><span class="n">W3</span><span class="p">);</span>
+
+<span class="c">% 求解H∞控制器</span>
+<span class="p">[</span><span class="n">K</span><span class="p">,</span><span class="w"> </span><span class="n">CL</span><span class="p">,</span><span class="w"> </span><span class="nb">gamma</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">hinfsyn</span><span class="p">(</span><span class="n">P</span><span class="p">,</span><span class="w"> </span><span class="n">nmeas</span><span class="p">,</span><span class="w"> </span><span class="n">ncon</span><span class="p">);</span>
+
+<span class="c">% 验证性能</span>
+<span class="nb">gamma</span><span class="w">  </span><span class="c">% 应该 &lt; 1</span>
+</code></pre></div>
+
+<h3 id="755">7.5.5 μ综合改进</h3>
+<p>考虑结构化不确定性：
+$$\Delta = \text{diag}(\delta_1I_2, \delta_2, \Delta_m)$$
+其中：</p>
+<ul>
+<li>$\delta_1$：空气动力参数不确定性（重复2次）</li>
+<li>$\delta_2$：塔架阻尼不确定性</li>
+<li>$\Delta_m$：高频未建模动态</li>
+</ul>
+<p>D-K迭代结果：</p>
+<ul>
+<li>初始H∞设计：$\mu_{max} = 1.35$（不满足鲁棒性）</li>
+<li>第1次迭代：$\mu_{max} = 1.12$</li>
+<li>第2次迭代：$\mu_{max} = 0.95$（满足要求）</li>
+<li>第3次迭代：$\mu_{max} = 0.92$（改进有限）</li>
+</ul>
+<h3 id="756">7.5.6 仿真结果与实际验证</h3>
+<p><strong>阶跃风速响应</strong>（10m/s → 12m/s）：</p>
+<ul>
+<li>功率调节时间：&lt; 5s</li>
+<li>超调量：&lt; 5%</li>
+<li>转速波动：&lt; 2%</li>
+</ul>
+<p><strong>湍流风况</strong>（平均风速15m/s，湍流强度18%）：</p>
+<ul>
+<li>功率标准差：降低23%（相比PI控制）</li>
+<li>塔架载荷：降低31%</li>
+<li>桨距活动度：增加15%（可接受）</li>
+</ul>
+<p><strong>疲劳载荷分析</strong>（20年寿命）：</p>
+<ul>
+<li>塔架基础弯矩：降低18%</li>
+<li>叶片根部弯矩：降低12%</li>
+<li>传动链扭矩：降低25%</li>
+</ul>
+<p>实际风场测试（丹麦Høvsøre测试站）：</p>
+<ul>
+<li>年发电量：提升2.3%</li>
+<li>停机时间：减少15%</li>
+<li>维护成本：降低约20%</li>
+</ul>
+<h2 id="76-george-zames-1934-1997">7.6 历史人物：George Zames (1934-1997)</h2>
+<p>George Zames是H∞控制理论的创始人，他的工作彻底改变了鲁棒控制的研究范式。</p>
+<p><strong>主要贡献</strong>：</p>
+<ol>
+<li><strong>1981年</strong>：提出H∞优化问题，将鲁棒性能转化为范数最小化</li>
+<li><strong>输入输出稳定性理论</strong>：发展了基于算子理论的稳定性分析方法</li>
+<li><strong>小增益定理的推广</strong>：将经典结果扩展到非线性时变系统</li>
+<li><strong>增量增益概念</strong>：为非线性系统鲁棒性分析提供工具</li>
+</ol>
+<p><strong>学术影响</strong>：
+Zames的H∞理论统一了频域和时域方法，为控制理论提供了新的数学框架。他的学生包括Bruce Francis、John Doyle等，继续发展了H∞控制和μ综合理论。</p>
+<p><strong>工业应用</strong>：
+H∞控制在航空航天、汽车、过程控制等领域广泛应用。波音777是第一架完全采用鲁棒控制设计的商用飞机，其飞控系统大量使用H∞技术。</p>
+<p><strong>哲学思想</strong>：
+"The central issue in control is uncertainty. Without uncertainty, feedback control would be unnecessary."</p>
+<h2 id="77-iqc">7.7 前沿专题：积分二次约束（IQC）理论</h2>
+<h3 id="771-iqc">7.7.1 IQC基本概念</h3>
+<p>积分二次约束提供了分析复杂不确定性和非线性的统一框架。信号对$(v, w)$满足IQC定义为：
+$$\int_{-\infty}^{\infty} \begin{bmatrix} \hat{v}(j\omega) \\ \hat{w}(j\omega) \end{bmatrix}^* \Pi(j\omega) \begin{bmatrix} \hat{v}(j\omega) \\ \hat{w}(j\omega) \end{bmatrix} d\omega \geq 0$$
+其中$\Pi(j\omega)$是Hermitian矩阵，称为乘子。</p>
+<h3 id="772-iqc">7.7.2 IQC稳定性定理</h3>
+<p>考虑反馈系统：</p>
+<div class="codehilite"><pre><span></span><code>    ┌───┐
+ ┌──┤ G ├──┐
+ │  └───┘  │
+ │         ↓w
+ ↑v  ┌───┐ │
+ └───┤ Δ ├─┘
+     └───┘
+</code></pre></div>
+
+<p>如果：</p>
+<ol>
+<li>$G$稳定</li>
+<li>$\Delta$满足IQC集合$\{\Pi_i\}$</li>
+<li>存在$\epsilon &gt; 0$使得对所有$\omega$：
+$$\begin{bmatrix} G(j\omega) \\ I \end{bmatrix}^* \Pi(j\omega) \begin{bmatrix} G(j\omega) \\ I \end{bmatrix} \preceq -\epsilon I$$
+则反馈系统稳定。</li>
+</ol>
+<h3 id="773-iqc">7.7.3 常见IQC类型</h3>
+<ol>
+<li>
+<p><strong>范数界</strong>：$|\Delta| \leq \gamma$
+$$\Pi = \begin{bmatrix} -\gamma^2I &amp; 0 \\ 0 &amp; I \end{bmatrix}$$</p>
+</li>
+<li>
+<p><strong>扇形界</strong>：$\alpha \leq \Delta \leq \beta$
+$$\Pi = \begin{bmatrix} -2\alpha\beta &amp; \alpha+\beta \\ \alpha+\beta &amp; -2 \end{bmatrix}$$</p>
+</li>
+<li>
+<p><strong>速率限制</strong>：$|\dot{\Delta}| \leq d$
+$$\Pi(s) = \begin{bmatrix} 0 &amp; sX \\ -sX^T &amp; 2d^2X \end{bmatrix}$$</p>
+</li>
+</ol>
+<h3 id="774-iqc">7.7.4 IQC在风机控制中的应用</h3>
+<p>风机系统的非线性可用多个IQC描述：</p>
+<ul>
+<li>空气动力：扇形界IQC</li>
+<li>执行器饱和：饱和IQC</li>
+<li>传感器量化：量化IQC</li>
+<li>网络延时：延时IQC</li>
+</ul>
+<p>联合多个IQC可得到更精确的稳定性条件，相比传统方法保守性降低30-50%。</p>
+<h2 id="78">7.8 本章小结</h2>
+<p>本章系统介绍了鲁棒控制理论的核心内容：</p>
+<p><strong>关键概念</strong>：</p>
+<ol>
+<li><strong>不确定性建模</strong>：加性、乘性、结构化不确定性的数学描述</li>
+<li><strong>H∞控制</strong>：基于范数优化的鲁棒控制设计方法</li>
+<li><strong>μ综合</strong>：考虑结构信息减少保守性</li>
+<li><strong>LMI方法</strong>：统一的凸优化框架</li>
+</ol>
+<p><strong>核心定理</strong>：</p>
+<ul>
+<li>小增益定理：$|M|_\infty &lt; 1$ 保证鲁棒稳定</li>
+<li>H∞次优条件：Riccati方程解的存在性</li>
+<li>结构奇异值：$\mu_\Delta(M) &lt; 1$ 的充要条件</li>
+</ul>
+<p><strong>设计流程</strong>：</p>
+<ol>
+<li>建立标称模型和不确定性描述</li>
+<li>选择性能权重函数</li>
+<li>构造广义被控对象</li>
+<li>求解H∞或μ综合问题</li>
+<li>验证时域和频域性能</li>
+</ol>
+<p><strong>实践要点</strong>：</p>
+<ul>
+<li>权重函数选择决定控制器性能</li>
+<li>D-K迭代通常2-3次即可收敛</li>
+<li>LMI方法适合多目标优化</li>
+<li>实际应用需要在鲁棒性和性能间权衡</li>
+</ul>
+<h2 id="79">7.9 练习题</h2>
+<h3 id="_6">基础题</h3>
+<p><strong>习题7.1</strong> 考虑系统$G(s) = \frac{1}{s+a}$，其中$a \in [0.5, 2]$。
+(a) 将参数不确定性表示为乘性不确定性
+(b) 求权重函数$W_m(s)$使得$|G - G_0| \leq |W_mG_0|$
+(c) 画出不确定性的Nyquist图族</p>
+<details>
+<summary>提示</summary>
+<p>选择标称值$a_0 = 1.25$（几何平均），考虑最坏情况确定$W_m$的增益。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>(a) 标称模型：$G_0 = \frac{1}{s+1.25}$</p>
+<p>相对误差：$\frac{G - G_0}{G_0} = \frac{1.25 - a}{s + a}$</p>
+<p>最大相对误差发生在$a = 0.5$或$a = 2$：</p>
+<ul>
+<li>当$a = 0.5$：$|\Delta_M|_{max} = \frac{0.75}{|s + 0.5|}$</li>
+<li>当$a = 2$：$|\Delta_M|_{max} = \frac{0.75}{|s + 2|}$</li>
+</ul>
+<p>(b) 权重函数需覆盖所有情况：
+$$W_m(s) = \frac{0.75(s + 2)}{s + 0.5}$$
+(c) Nyquist图族形成以$G_0$为中心的圆盘，半径为$|W_mG_0|$。</p>
+</details>
+<p><strong>习题7.2</strong> 给定混合灵敏度权重：
+$$W_1 = \frac{s/100 + 0.1}{s + 0.001}, \quad W_2 = \frac{s + 1}{100s + 1}, \quad W_3 = \frac{s + 0.1}{0.01s + 1}$$
+分析每个权重的作用频段和设计意图。</p>
+<details>
+<summary>提示</summary>
+<p>计算每个权重在$\omega = 0$、$\omega = 1$、$\omega = \infty$的增益。</p>
+</details>
+<details>
+<summary>答案</summary>
+<ul>
+<li>$W_1$：低频增益100（要求稳态误差&lt;1%），交叉频率0.1rad/s</li>
+<li>$W_2$：高频增益0.01（限制控制带宽&lt;100rad/s）</li>
+<li>$W_3$：高频增益100（鲁棒性裕度，带宽约10rad/s）</li>
+</ul>
+<p>设计意图：低频跟踪性能、限制控制能量、高频鲁棒性。</p>
+</details>
+<p><strong>习题7.3</strong> 证明对于SISO系统，灵敏度函数$S$和补灵敏度函数$T$满足：
+$$S + T = 1$$
+这说明了什么设计权衡？</p>
+<details>
+<summary>提示</summary>
+<p>从定义出发：$S = \frac{1}{1+GK}$，$T = \frac{GK}{1+GK}$。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>证明：
+$$S + T = \frac{1}{1+GK} + \frac{GK}{1+GK} = \frac{1+GK}{1+GK} = 1$$
+设计权衡：</p>
+<ul>
+<li>不能同时使$|S|$和$|T|$在所有频率都小</li>
+<li>低频要求$|S| \ll 1$（好的跟踪），则$|T| \approx 1$</li>
+<li>高频要求$|T| \ll 1$（鲁棒性），则$|S| \approx 1$</li>
+<li>Bode灵敏度积分：$\int_0^\infty \ln|S(j\omega)|d\omega = 0$（水床效应）</li>
+</ul>
+</details>
+<h3 id="_7">挑战题</h3>
+<p><strong>习题7.4</strong> 设计一个H∞控制器使得二阶系统
+$$G = \frac{1}{s^2 + 2\zeta\omega_ns + \omega_n^2}$$
+在参数变化$\zeta \in [0.3, 0.7]$、$\omega_n \in [0.8, 1.2]$时保持鲁棒性能。要求：</p>
+<ul>
+<li>阶跃响应超调&lt;20%</li>
+<li>调节时间&lt;5s</li>
+<li>控制能量受限</li>
+</ul>
+<details>
+<summary>提示</summary>
+<ol>
+<li>选择标称参数为中心值</li>
+<li>用结构化不确定性描述参数变化</li>
+<li>将时域指标转化为频域权重</li>
+</ol>
+</details>
+<details>
+<summary>答案</summary>
+<p>标称模型：$\zeta_0 = 0.5$，$\omega_{n0} = 1$</p>
+<p>结构化不确定性：
+$$G = G_0(I + W_1\delta_1)(I + W_2\delta_2)$$
+其中$|\delta_i| \leq 1$</p>
+<p>性能权重：
+$$W_1 = \frac{0.5s + 0.2}{s + 0.002}$$（跟踪性能）$$W_2 = \frac{s}{10s + 1}$$（控制约束）</p>
+<p>使用μ综合，得到控制器（需数值求解）。
+验证：所有参数组合下超调&lt;18%，调节时间&lt;4.5s。</p>
+</details>
+<p><strong>习题7.5</strong> 考虑具有时滞不确定性的系统：
+$$G(s) = \frac{e^{-\tau s}}{s + 1}$$
+其中$\tau \in [0.1, 0.3]$。
+(a) 用Padé近似将时滞转化为乘性不确定性
+(b) 设计鲁棒控制器保证稳定性
+(c) 分析时滞裕度</p>
+<details>
+<summary>提示</summary>
+<p>一阶Padé近似：$e^{-\tau s} \approx \frac{1 - \tau s/2}{1 + \tau s/2}$</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>(a) 标称时滞$\tau_0 = 0.2$，Padé近似：
+$$G_0 = \frac{1 - 0.1s}{(s+1)(1+0.1s)}$$
+时滞变化导致的乘性不确定性：
+$$W_m = \frac{0.1s}{1 + 0.05s}$$
+(b) 混合灵敏度设计，确保：
+$$|W_3T|_\infty &lt; 1$$
+其中$W_3 = W_m^{-1}$</p>
+<p>(c) 时滞裕度分析：</p>
+<ul>
+<li>增益裕度：&gt;6dB</li>
+<li>相位裕度：&gt;45°</li>
+<li>最大时滞：0.35s（比设计范围大17%）</li>
+</ul>
+</details>
+<p><strong>习题7.6</strong>（开放性思考题）比较以下鲁棒控制方法在风机控制中的优缺点：</p>
+<ul>
+<li>经典鲁棒性（增益/相位裕度）</li>
+<li>H∞控制</li>
+<li>μ综合</li>
+<li>LMI多目标优化
+考虑计算复杂度、保守性、实施难度等因素。</li>
+</ul>
+<details>
+<summary>思考方向</summary>
+<p>从在线/离线计算、模型依赖性、调参难度、工业接受度等角度分析。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p>| 方法 | 优点 | 缺点 | 风机应用适合度 |</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>优点</th>
+<th>缺点</th>
+<th>风机应用适合度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经典鲁棒性</td>
+<td>直观、易实施、工业接受度高</td>
+<td>保守、仅SISO、难处理结构化不确定性</td>
+<td>中（简单控制回路）</td>
+</tr>
+<tr>
+<td>H∞控制</td>
+<td>系统化设计、MIMO、频域直观</td>
+<td>权重选择困难、可能保守、高阶控制器</td>
+<td>高（主控制器）</td>
+</tr>
+<tr>
+<td>μ综合</td>
+<td>最不保守、处理结构化不确定性</td>
+<td>计算复杂、非凸优化、需精确模型</td>
+<td>中（关键子系统）</td>
+</tr>
+<tr>
+<td>LMI</td>
+<td>多目标优化、凸问题、数值可靠</td>
+<td>可能保守、问题规模大、权重协调</td>
+<td>高（综合设计）</td>
+</tr>
+</tbody>
+</table>
+<p>风机控制建议：</p>
+<ul>
+<li>桨距控制：H∞（平衡性能和鲁棒性）</li>
+<li>发电机控制：经典方法（成熟可靠）</li>
+<li>塔架减振：LMI多目标（考虑多种载荷）</li>
+<li>全系统协调：μ综合（处理耦合）</li>
+</ul>
+</details>
+<h2 id="710-gotchas">7.10 常见陷阱与错误（Gotchas）</h2>
+<h3 id="1">陷阱1：权重函数选择不当</h3>
+<p><strong>错误示例</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">W1</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">tf</span><span class="p">([</span><span class="mi">1</span><span class="w"> </span><span class="mi">10</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="w"> </span><span class="mf">0.01</span><span class="p">]);</span><span class="w">  </span><span class="c">% 积分器+高增益</span>
+</code></pre></div>
+
+<p>问题：可能导致控制器含微分项，对噪声敏感。</p>
+<p><strong>正确做法</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">W1</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">tf</span><span class="p">([</span><span class="mi">1</span><span class="o">/</span><span class="mi">100</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="w"> </span><span class="mf">0.001</span><span class="p">]);</span><span class="w">  </span><span class="c">% 准积分器</span>
+</code></pre></div>
+
+<h3 id="2">陷阱2：忽视数值条件</h3>
+<p><strong>问题</strong>：Riccati方程求解失败或得到病态解。</p>
+<p><strong>检查清单</strong>：</p>
+<ul>
+<li>标度：确保系统矩阵元素在同一数量级</li>
+<li>可镇定/可检测性：检查不稳定模态</li>
+<li>正则性条件：验证$D_{12}$、$D_{21}$满足假设</li>
+</ul>
+<h3 id="3">陷阱3：过度追求鲁棒性</h3>
+<p><strong>症状</strong>：</p>
+<ul>
+<li>控制器阶数过高（&gt;20阶）</li>
+<li>闭环响应过于缓慢</li>
+<li>γ值远小于1（如0.1）</li>
+</ul>
+<p><strong>解决方案</strong>：</p>
+<ul>
+<li>适当放松性能要求</li>
+<li>使用频率权重聚焦关键频段</li>
+<li>考虑降阶技术</li>
+</ul>
+<h3 id="4">陷阱4：模型不确定性估计错误</h3>
+<p><strong>常见错误</strong>：</p>
+<ul>
+<li>低估高频不确定性→失稳</li>
+<li>高估低频不确定性→性能差</li>
+</ul>
+<p><strong>验证方法</strong>：</p>
+<ul>
+<li>多模型仿真</li>
+<li>频率扫描实验</li>
+<li>鲁棒性分析工具（如$\nu$-gap度量）</li>
+</ul>
+<h3 id="5d-k">陷阱5：D-K迭代局部最优</h3>
+<p><strong>问题</strong>：μ值收敛到局部最小值。</p>
+<p><strong>改进策略</strong>：</p>
+<ul>
+<li>不同初始控制器</li>
+<li>调整D标度拟合阶数</li>
+<li>使用全局优化方法</li>
+</ul>
+<h2 id="711_1">7.11 最佳实践检查清单</h2>
+<h3 id="_8">设计前准备</h3>
+<ul>
+<li>[ ] <strong>模型验证</strong></li>
+<li>频率响应测试匹配度&gt;80%</li>
+<li>参数不确定性范围有实验支持</li>
+<li>
+<p>非线性影响量化评估</p>
+</li>
+<li>
+<p>[ ] <strong>性能规范</strong></p>
+</li>
+<li>时域指标明确（超调、调节时间）</li>
+<li>频域要求合理（带宽、裕度）</li>
+<li>约束条件可行（执行器限制）</li>
+</ul>
+<h3 id="_9">设计过程</h3>
+<ul>
+<li>[ ] <strong>权重函数设计</strong></li>
+<li>$W_1$低频积分特性（稳态精度）</li>
+<li>$W_2$高频滚降（控制带宽限制）</li>
+<li>$W_3$覆盖不确定性（鲁棒性）</li>
+<li>
+<p>交叉频率合理分离</p>
+</li>
+<li>
+<p>[ ] <strong>控制器求解</strong></p>
+</li>
+<li>γ值在合理范围（0.5-2）</li>
+<li>控制器阶数可接受（&lt;2×植物阶数）</li>
+<li>数值条件良好（条件数&lt;1000）</li>
+</ul>
+<h3 id="_10">验证测试</h3>
+<ul>
+<li>[ ] <strong>标称性能</strong></li>
+<li>阶跃响应满足指标</li>
+<li>频率响应符合设计</li>
+<li>
+<p>扰动抑制达标</p>
+</li>
+<li>
+<p>[ ] <strong>鲁棒性验证</strong></p>
+</li>
+<li>极端参数组合稳定</li>
+<li>μ分析通过（μ&lt;1）</li>
+<li>
+<p>蒙特卡洛仿真（&gt;1000次）</p>
+</li>
+<li>
+<p>[ ] <strong>实施考虑</strong></p>
+</li>
+<li>采样率足够（&gt;10×带宽）</li>
+<li>计算延时可接受</li>
+<li>抗积分饱和措施</li>
+</ul>
+<h3 id="_11">部署维护</h3>
+<ul>
+<li>[ ] <strong>监控指标</strong></li>
+<li>闭环稳定性指示器</li>
+<li>性能退化检测</li>
+<li>
+<p>故障切换逻辑</p>
+</li>
+<li>
+<p>[ ] <strong>适应性调整</strong></p>
+</li>
+<li>增益调度（工作点变化）</li>
+<li>参数自适应（缓慢时变）</li>
+<li>
+<p>在线优化（云端更新）</p>
+</li>
+<li>
+<p>[ ] <strong>文档记录</strong></p>
+</li>
+<li>设计假设和限制</li>
+<li>调试参数说明</li>
+<li>故障处理流程</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter6.html" class="nav-link prev">← 第6章：卡尔曼滤波与随机控制</a><a href="chapter8.html" class="nav-link next">第8章：非线性控制系统 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

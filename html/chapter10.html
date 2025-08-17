@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第10章：模型预测控制（MPC）</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">现代控制理论与应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：控制系统概述与数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：系统分析基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：经典控制器设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：状态空间方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：最优控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：卡尔曼滤波与随机控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：鲁棒控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：非线性控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：滑模控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：模型预测控制（MPC）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="10mpc">第10章：模型预测控制（MPC）</h1>
+<p>模型预测控制（Model Predictive Control, MPC）是现代控制理论中最成功的先进控制策略之一，广泛应用于化工、石油炼制、航空航天、汽车工业等领域。MPC的核心思想是利用系统的数学模型，在每个采样时刻求解一个有限时域优化问题，得到最优控制序列，但只实施第一个控制动作，然后在下一时刻重复这个过程。这种"滚动时域"策略使MPC能够自然地处理多变量系统、约束条件和优化目标，成为工业界最受欢迎的先进控制技术。</p>
+<h2 id="101-mpc">10.1 MPC基本原理与公式化</h2>
+<h3 id="1011">10.1.1 预测模型</h3>
+<p>MPC的核心是一个能够预测系统未来行为的数学模型。考虑离散时间线性系统：</p>
+<p>$$
+\begin{aligned}
+x_{k+1} &amp;= Ax_k + Bu_k \\
+y_k &amp;= Cx_k + Du_k
+\end{aligned}
+$$</p>
+<p>其中 $x_k \in \mathbb{R}^n$ 是状态向量，$u_k \in \mathbb{R}^m$ 是控制输入，$y_k \in \mathbb{R}^p$ 是输出向量。</p>
+<p>给定当前状态 $x_k$，我们可以预测未来 $N$ 步的系统轨迹：</p>
+<p>$$
+\begin{aligned}
+x_{k+1|k} &amp;= Ax_k + Bu_{k|k} \\
+x_{k+2|k} &amp;= A^2x_k + ABu_{k|k} + Bu_{k+1|k} \\
+&amp;\vdots \\
+x_{k+N|k} &amp;= A^Nx_k + \sum_{i=0}^{N-1} A^{N-1-i}Bu_{k+i|k}
+\end{aligned}
+$$</p>
+<p>其中 $x_{k+i|k}$ 表示在时刻 $k$ 对时刻 $k+i$ 的状态预测。</p>
+<h3 id="1012">10.1.2 优化问题公式化</h3>
+<p>MPC在每个采样时刻求解如下优化问题：</p>
+<p>$$
+\begin{aligned}
+\min_{u_{k|k}, \ldots, u_{k+N-1|k}} \quad &amp; J = \sum_{i=0}^{N-1} \left( |x_{k+i|k} - x_{ref}|_Q^2 + |u_{k+i|k}|_R^2 \right) + |x_{k+N|k} - x_{ref}|_P^2 \\
+\text{s.t.} \quad &amp; x_{k+i+1|k} = Ax_{k+i|k} + Bu_{k+i|k}, \quad i = 0, \ldots, N-1 \\
+&amp; x_{k|k} = x_k \\
+&amp; x_{min} \leq x_{k+i|k} \leq x_{max}, \quad i = 1, \ldots, N \\
+&amp; u_{min} \leq u_{k+i|k} \leq u_{max}, \quad i = 0, \ldots, N-1
+\end{aligned}
+$$</p>
+<p>其中：</p>
+<ul>
+<li>$N$ 是预测时域</li>
+<li>$Q \succeq 0, R \succ 0$ 是权重矩阵</li>
+<li>$P \succeq 0$ 是终端代价权重</li>
+<li>$x_{ref}$ 是参考状态</li>
+<li>约束条件包括状态约束和输入约束</li>
+</ul>
+<h3 id="1013">10.1.3 滚动时域策略</h3>
+<p>MPC的关键特征是滚动时域（Receding Horizon）策略：</p>
+<ol>
+<li>在时刻 $k$，测量或估计当前状态 $x_k$</li>
+<li>求解优化问题，得到最优控制序列 $u^*_{k|k}, u^*_{k+1|k}, \ldots, u^*_{k+N-1|k}$</li>
+<li>只应用第一个控制动作 $u_k = u^*_{k|k}$</li>
+<li>在下一时刻 $k+1$，重复整个过程</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>时刻 k:   [u*_k, u*_{k+1}, ..., u*_{k+N-1}]  → 应用 u*_k
+            ↑___________________|
+            预测时域 N
+
+时刻 k+1: [u*_{k+1}, u*_{k+2}, ..., u*_{k+N}]  → 应用 u*_{k+1}
+            ↑_____________________|
+            预测时域 N（向前滚动）
+</code></pre></div>
+
+<p>这种策略的优势在于：</p>
+<ul>
+<li>能够利用最新的状态信息进行反馈控制</li>
+<li>可以补偿模型误差和外部扰动</li>
+<li>自然地实现了优化与反馈的结合</li>
+</ul>
+<h3 id="1014">10.1.4 将优化问题转化为二次规划</h3>
+<p>为了高效求解，我们通常将MPC优化问题转化为标准的二次规划（QP）形式。定义增广向量：</p>
+<p>$$
+\mathbf{U} = \begin{bmatrix} u_{k|k} \\ u_{k+1|k} \\ \vdots \\ u_{k+N-1|k} \end{bmatrix}, \quad
+\mathbf{X} = \begin{bmatrix} x_{k+1|k} \\ x_{k+2|k} \\ \vdots \\ x_{k+N|k} \end{bmatrix}
+$$</p>
+<p>预测方程可以写成紧凑形式：</p>
+<p>$$
+\mathbf{X} = \mathbf{F}x_k + \mathbf{G}\mathbf{U}
+$$</p>
+<p>其中：</p>
+<p>$$
+\mathbf{F} = \begin{bmatrix} A \\ A^2 \\ \vdots \\ A^N \end{bmatrix}, \quad
+\mathbf{G} = \begin{bmatrix} 
+B &amp; 0 &amp; \cdots &amp; 0 \\
+AB &amp; B &amp; \cdots &amp; 0 \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+A^{N-1}B &amp; A^{N-2}B &amp; \cdots &amp; B
+\end{bmatrix}
+$$</p>
+<p>代价函数可以写成：</p>
+<p>$$
+J = \mathbf{U}^T\mathbf{H}\mathbf{U} + 2\mathbf{f}^T\mathbf{U} + c
+$$</p>
+<p>其中 $\mathbf{H}$、$\mathbf{f}$ 和 $c$ 由权重矩阵和参考轨迹决定。这就是一个标准的QP问题，可以用专门的QP求解器高效求解。</p>
+<h2 id="102">10.2 约束处理与优化求解</h2>
+<h3 id="1021">10.2.1 约束类型</h3>
+<p>MPC能够系统地处理各种约束，这是其相对于传统控制方法的主要优势之一：</p>
+<ol>
+<li>
+<p><strong>输入约束</strong>
+- 幅值约束：$u_{min} \leq u_k \leq u_{max}$（如阀门开度0-100%）
+- 变化率约束：$\Delta u_{min} \leq u_k - u_{k-1} \leq \Delta u_{max}$（防止执行器磨损）</p>
+</li>
+<li>
+<p><strong>状态/输出约束</strong>
+- 安全约束：$x_{min} \leq x_k \leq x_{max}$（如温度、压力限制）
+- 软约束：允许短暂违反但会受到惩罚</p>
+</li>
+<li>
+<p><strong>终端约束</strong>
+- 终端状态约束：$x_{k+N|k} \in \mathcal{X}_f$（保证稳定性）
+- 终端等式约束：$x_{k+N|k} = x_{ref}$（用于轨迹跟踪）</p>
+</li>
+</ol>
+<h3 id="1022">10.2.2 软约束处理</h3>
+<p>硬约束可能导致优化问题无可行解，特别是在存在扰动或模型误差时。软约束通过引入松弛变量来解决这个问题：</p>
+<p>$$
+\begin{aligned}
+\min \quad &amp; J + \rho \sum_{i=1}^{N} |\epsilon_i|_1 \\
+\text{s.t.} \quad &amp; x_{min} - \epsilon_i \leq x_{k+i|k} \leq x_{max} + \epsilon_i \\
+&amp; \epsilon_i \geq 0
+\end{aligned}
+$$</p>
+<p>其中 $\epsilon_i$ 是松弛变量，$\rho$ 是惩罚权重。这种方法在保证问题始终有解的同时，尽可能减少约束违反。</p>
+<h3 id="1023">10.2.3 优化求解方法</h3>
+<ol>
+<li><strong>内点法（Interior Point Methods）</strong></li>
+</ol>
+<p>适用于中大规模问题，具有多项式时间复杂度：</p>
+<ul>
+<li>通过障碍函数将约束问题转化为无约束问题</li>
+<li>迭代次数对问题规模不敏感</li>
+<li>每次迭代需要求解大规模线性系统</li>
+</ul>
+<ol start="2">
+<li><strong>活动集方法（Active Set Methods）</strong></li>
+</ol>
+<p>适用于小规模问题，能够热启动：</p>
+<ul>
+<li>维护活动约束集合</li>
+<li>在可行域的边界上搜索</li>
+<li>利用前一时刻的解作为初始猜测</li>
+</ul>
+<ol start="3">
+<li><strong>快速梯度方法（Fast Gradient Methods）</strong></li>
+</ol>
+<p>适用于嵌入式实现：</p>
+<ul>
+<li>基于梯度投影的一阶方法</li>
+<li>内存需求小，适合实时系统</li>
+<li>收敛速度依赖于问题的条件数</li>
+</ul>
+<h3 id="1024">10.2.4 计算效率优化</h3>
+<ol>
+<li><strong>结构利用</strong></li>
+</ol>
+<p>MPC问题具有特殊的稀疏结构，可以利用这种结构加速求解：</p>
+<p>$$
+\mathbf{H} = \begin{bmatrix}
+H_{11} &amp; H_{12} &amp; &amp; \\
+H_{21} &amp; H_{22} &amp; H_{23} &amp; \\
+&amp; H_{32} &amp; \ddots &amp; \ddots \\
+&amp; &amp; \ddots &amp; H_{N,N}
+\end{bmatrix}
+$$</p>
+<p>使用块三对角矩阵分解算法，计算复杂度从 $O(N^3m^3)$ 降低到 $O(Nm^3)$。</p>
+<ol start="2">
+<li><strong>热启动</strong></li>
+</ol>
+<p>利用前一时刻的解构造当前时刻的初始猜测：</p>
+<p>$$
+\mathbf{U}^{init}_k = \begin{bmatrix} u^*_{k+1|k-1} \\ \vdots \\ u^*_{k+N-1|k-1} \\ u_{steady} \end{bmatrix}
+$$</p>
+<p>这种方法显著减少迭代次数，特别是在系统变化缓慢时。</p>
+<ol start="3">
+<li><strong>移动时域估计（Move Blocking）</strong></li>
+</ol>
+<p>减少优化变量数量，假设控制输入在某些时段内保持不变：</p>
+<p>$$
+u_{k+i|k} = u_{k+j|k}, \quad i,j \in \text{同一时段}
+$$</p>
+<p>这种方法在长预测时域情况下特别有效。</p>
+<h2 id="103">10.3 稳定性保证</h2>
+<h3 id="1031-mpc">10.3.1 无约束MPC的稳定性</h3>
+<p>对于无约束线性MPC，如果选择无限时域代价函数：</p>
+<p>$$
+J_\infty = \sum_{i=0}^{\infty} \left( |x_{k+i|k}|_Q^2 + |u_{k+i|k}|_R^2 \right)
+$$</p>
+<p>则闭环系统是渐近稳定的。无限时域问题的解可以通过求解代数Riccati方程得到：</p>
+<p>$$
+P = Q + A^TPA - A^TPB(R + B^TPB)^{-1}B^TPA
+$$</p>
+<p>最优控制律为：
+$$
+u_k = -Kx_k, \quad K = (R + B^TPB)^{-1}B^TPA
+$$</p>
+<h3 id="1032">10.3.2 终端代价方法</h3>
+<p>有限时域MPC通过添加适当的终端代价来保证稳定性。终端代价 $V_f(x) = x^TPx$ 应满足：</p>
+<p><strong>Lyapunov递减条件：</strong>
+$$
+V_f(Ax + Bu^*) - V_f(x) \leq -|x|_Q^2 - |u^*|_R^2
+$$</p>
+<p>其中 $u^* = -Kx$ 是局部控制器。</p>
+<p>通常选择 $P$ 为对应无限时域LQR问题的解，这保证了上述条件成立。</p>
+<h3 id="1033">10.3.3 终端约束集方法</h3>
+<p>另一种保证稳定性的方法是引入终端约束集 $\mathcal{X}_f$：</p>
+<p>$$
+x_{k+N|k} \in \mathcal{X}_f
+$$</p>
+<p>终端集应满足：</p>
+<ol>
+<li><strong>正不变性：</strong> 如果 $x \in \mathcal{X}_f$，则 $Ax + Bu^*(x) \in \mathcal{X}_f$</li>
+<li><strong>约束可行性：</strong> 对所有 $x \in \mathcal{X}_f$，控制 $u^*(x)$ 满足输入约束</li>
+<li><strong>包含原点：</strong> $0 \in \mathcal{X}_f$</li>
+</ol>
+<p>最大正不变集可以通过迭代计算：</p>
+<p>$$
+\mathcal{X}_f = \{x : |Kx| \leq u_{max}, |C_ix| \leq y_{max}^{(i)}, i = 0,1,2,\ldots\}
+$$</p>
+<p>其中 $C_i = C(A-BK)^i$。</p>
+<h3 id="1034">10.3.4 递归可行性</h3>
+<p>递归可行性是MPC稳定性的关键。如果时刻 $k$ 的问题有可行解，则时刻 $k+1$ 的问题也应有可行解。</p>
+<p><strong>定理（递归可行性）：</strong> 如果MPC问题在时刻 $k$ 有可行解 $\mathbf{U}^*_k$，且终端约束集 $\mathcal{X}_f$ 是正不变的，则在时刻 $k+1$ 存在可行解：</p>
+<p>$$
+\mathbf{U}_{k+1}^{feas} = \begin{bmatrix} u^*_{k+1|k} \\ \vdots \\ u^*_{k+N-1|k} \\ K x^*_{k+N|k} \end{bmatrix}
+$$</p>
+<p>这个构造的可行解保证了MPC问题始终有解，从而保证了闭环稳定性。</p>
+<h2 id="104-mpc">10.4 鲁棒MPC</h2>
+<p>实际系统总是存在模型不确定性和外部扰动，鲁棒MPC旨在保证在这些不确定性存在的情况下仍能维持稳定性和性能。</p>
+<h3 id="1041">10.4.1 不确定性建模</h3>
+<p>考虑存在不确定性的系统：</p>
+<p>$$
+x_{k+1} = A(\theta)x_k + B(\theta)u_k + w_k
+$$</p>
+<p>其中：</p>
+<ul>
+<li>$\theta \in \Theta$ 是参数不确定性</li>
+<li>$w_k \in \mathcal{W}$ 是有界扰动</li>
+<li>$\mathcal{W} = \{w : |w|_\infty \leq w_{max}\}$</li>
+</ul>
+<p>常见的不确定性描述方式：</p>
+<ol>
+<li>
+<p><strong>多胞体不确定性</strong>
+$$
+[A(\theta), B(\theta)] \in \text{Co}\{[A_1, B_1], \ldots, [A_L, B_L]\}
+$$</p>
+</li>
+<li>
+<p><strong>范数有界不确定性</strong>
+$$
+A(\theta) = A_0 + \Delta A, \quad |\Delta A| \leq \delta_A
+$$</p>
+</li>
+</ol>
+<h3 id="1042-mpc">10.4.2 最小-最大MPC</h3>
+<p>最保守但最安全的方法是考虑最坏情况：</p>
+<p>$$
+\begin{aligned}
+\min_{u_{k|k}, \ldots} \max_{w, \theta} \quad &amp; J(x_k, \mathbf{U}, w, \theta) \\
+\text{s.t.} \quad &amp; \text{约束对所有} \, w \in \mathcal{W}, \theta \in \Theta \, \text{都满足}
+\end{aligned}
+$$</p>
+<p>这个问题通常很难求解，需要采用近似方法。</p>
+<h3 id="1043-mpctube-mpc">10.4.3 管道MPC（Tube MPC）</h3>
+<p>管道MPC通过分离名义轨迹和误差动态来处理不确定性：</p>
+<ol>
+<li>
+<p><strong>名义系统：</strong> 无扰动的确定性系统
+   $$
+\bar{x}_{k+1} = A\bar{x}_k + B\bar{u}_k
+$$</p>
+</li>
+<li>
+<p><strong>误差系统：</strong> 实际状态与名义状态的偏差
+   $$
+e_k = x_k - \bar{x}_k
+$$</p>
+</li>
+<li>
+<p><strong>鲁棒控制律：</strong>
+   $$
+u_k = \bar{u}_k + K(x_k - \bar{x}_k)
+$$</p>
+</li>
+</ol>
+<p>误差动态满足：
+$$
+e_{k+1} = (A + BK)e_k + w_k
+$$</p>
+<p>通过选择合适的反馈增益 $K$，可以保证误差始终在一个鲁棒正不变集 $\mathcal{E}$ 内：</p>
+<p>$$
+\mathcal{E} = \{e : e = \sum_{i=0}^{\infty} (A+BK)^i w_i, w_i \in \mathcal{W}\}
+$$</p>
+<p>约束需要收紧以考虑误差：
+$$
+\bar{x}_k \in \mathcal{X} \ominus \mathcal{E}, \quad \bar{u}_k \in \mathcal{U} \ominus K\mathcal{E}
+$$</p>
+<p>其中 $\ominus$ 表示Minkowski差。</p>
+<h3 id="1044-mpc">10.4.4 场景MPC</h3>
+<p>基于场景的方法通过采样多个不确定性实现来近似鲁棒性：</p>
+<p>$$
+\min_{\mathbf{U}} \sum_{s=1}^{S} p_s J_s(x_k, \mathbf{U}, \theta_s)
+$$</p>
+<p>其中 $S$ 是场景数量，$p_s$ 是场景概率。</p>
+<p>这种方法的优势是可以处理非凸不确定性集，且优化问题仍是凸的（如果原问题是凸的）。</p>
+<h3 id="1045-mpc">10.4.5 自适应MPC</h3>
+<p>结合参数估计的MPC方法：</p>
+<ol>
+<li>
+<p><strong>在线参数估计：</strong> 使用递归最小二乘或卡尔曼滤波
+   $$
+\hat{\theta}_{k+1} = \hat{\theta}_k + L_k(y_k - \hat{y}_k)
+$$</p>
+</li>
+<li>
+<p><strong>不确定性集更新：</strong> 基于估计误差协方差
+   $$
+\Theta_k = \{\theta : (\theta - \hat{\theta}_k)^T P_k^{-1} (\theta - \hat{\theta}_k) \leq \chi^2_\alpha\}
+$$</p>
+</li>
+<li>
+<p><strong>双模MPC：</strong> 在参数收敛后切换到确定性MPC</p>
+</li>
+</ol>
+<h2 id="105-mpc">10.5 显式MPC</h2>
+<p>显式MPC通过离线求解多参数规划问题，将MPC控制律表示为状态的分段仿射函数。</p>
+<h3 id="1051">10.5.1 多参数二次规划</h3>
+<p>将状态 $x_k$ 视为参数，MPC问题变为多参数QP：</p>
+<p>$$
+\begin{aligned}
+u^*(x) = \arg\min_{\mathbf{U}} \quad &amp; \frac{1}{2}\mathbf{U}^T H \mathbf{U} + x^T F \mathbf{U} \\
+\text{s.t.} \quad &amp; G\mathbf{U} \leq W + Ex
+\end{aligned}
+$$</p>
+<h3 id="1052">10.5.2 解的结构</h3>
+<p><strong>定理：</strong> 上述多参数QP的解是状态空间的分段仿射函数：</p>
+<p>$$
+u^*(x) = K_i x + g_i, \quad \text{if } x \in \mathcal{R}_i
+$$</p>
+<p>其中 $\mathcal{R}_i$ 是多面体区域，状态空间被划分为有限个这样的区域。</p>
+<h3 id="1053">10.5.3 离线计算</h3>
+<p>显式MPC的计算分为两步：</p>
+<ol>
+<li>
+<p><strong>离线阶段：</strong>
+- 枚举所有可能的活动约束集
+- 计算每个活动集对应的控制律和可行域
+- 构建查找表或搜索树</p>
+</li>
+<li>
+<p><strong>在线阶段：</strong>
+- 确定当前状态所在的区域
+- 应用对应的仿射控制律</p>
+</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>状态空间划分示例（2维）：
+
+     x₂ ↑
+        |  R₃: u = K₃x + g₃
+        |╱╲╱╲╱╲╱╲╱
+        |╲╱╲╱╲╱╲╱ R₂: u = K₂x + g₂
+        |────────
+        | R₁: u = K₁x + g₁
+    ────┼────────→ x₁
+        |
+</code></pre></div>
+
+<h3 id="1054">10.5.4 优势与局限</h3>
+<p><strong>优势：</strong></p>
+<ul>
+<li>在线计算量极小（只需查表和矩阵乘法）</li>
+<li>适合嵌入式系统和高频控制</li>
+<li>控制律透明，便于验证</li>
+</ul>
+<p><strong>局限：</strong></p>
+<ul>
+<li>离线计算复杂度随问题维数指数增长</li>
+<li>存储需求大（区域数量多）</li>
+<li>仅适用于线性系统和二次代价</li>
+<li>难以处理时变参考和约束</li>
+</ul>
+<h3 id="1055">10.5.5 复杂度降低技术</h3>
+<ol>
+<li><strong>近似显式MPC</strong></li>
+</ol>
+<p>通过合并相近的区域来减少分区数量：
+$$
+|K_i - K_j| &lt; \epsilon \Rightarrow \text{合并区域} \, \mathcal{R}_i \, \text{和} \, \mathcal{R}_j
+$$</p>
+<ol start="2">
+<li><strong>部分显式MPC</strong></li>
+</ol>
+<p>只对状态空间的关键区域进行显式化，其他区域在线求解。</p>
+<ol start="3">
+<li><strong>分层结构</strong></li>
+</ol>
+<p>使用二叉搜索树或哈希表加速区域定位：</p>
+<div class="codehilite"><pre><span></span><code><span class="err">根节点</span><span class="o">:</span><span class="w"> </span><span class="n">H₁ᵀx</span><span class="w"> </span><span class="err">≤</span><span class="w"> </span><span class="n">b₁</span><span class="o">?</span>
+<span class="err">├─</span><span class="w"> </span><span class="err">是</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="err">节点</span><span class="mi">2</span><span class="o">:</span><span class="w"> </span><span class="n">H₂ᵀx</span><span class="w"> </span><span class="err">≤</span><span class="w"> </span><span class="n">b₂</span><span class="o">?</span>
+<span class="err">│</span><span class="w">   </span><span class="err">├─</span><span class="w"> </span><span class="err">是</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="err">区域</span><span class="n">R₁</span>
+<span class="err">│</span><span class="w">   </span><span class="err">└─</span><span class="w"> </span><span class="err">否</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="err">区域</span><span class="n">R₂</span>
+<span class="err">└─</span><span class="w"> </span><span class="err">否</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="err">节点</span><span class="mi">3</span><span class="o">:</span><span class="w"> </span><span class="n">H₃ᵀx</span><span class="w"> </span><span class="err">≤</span><span class="w"> </span><span class="n">b₃</span><span class="o">?</span>
+<span class="w">    </span><span class="err">├─</span><span class="w"> </span><span class="err">是</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="err">区域</span><span class="n">R₃</span>
+<span class="w">    </span><span class="err">└─</span><span class="w"> </span><span class="err">否</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="err">区域</span><span class="n">R₄</span>
+</code></pre></div>
+
+<h2 id="106">10.6 案例研究：炼油厂催化裂化装置优化控制</h2>
+<h3 id="1061">10.6.1 背景介绍</h3>
+<p>流化催化裂化（FCC）是炼油工业的核心装置，将重质原油转化为汽油和其他轻质产品。一个典型的FCC装置价值数亿美元，每天处理数万桶原油，其运行效率直接影响炼厂的经济效益。</p>
+<p>FCC装置的控制挑战包括：</p>
+<ul>
+<li><strong>多变量强耦合：</strong> 反应器温度影响产品分布，再生器温度影响催化剂活性</li>
+<li><strong>严格约束：</strong> 设备物理限制、安全约束、环保排放要求</li>
+<li><strong>经济优化：</strong> 在满足产品质量的前提下最大化高价值产品产率</li>
+<li><strong>扰动频繁：</strong> 原料性质变化、催化剂失活、设备结垢</li>
+</ul>
+<h3 id="1062">10.6.2 过程建模</h3>
+<p>FCC装置的简化动态模型包含以下主要变量：</p>
+<p><strong>状态变量（6个）：</strong></p>
+<ul>
+<li>$x_1$: 反应器温度 (°C)</li>
+<li>$x_2$: 再生器温度 (°C)</li>
+<li>$x_3$: 反应器压力 (kPa)</li>
+<li>$x_4$: 再生器氧含量 (%)</li>
+<li>$x_5$: 催化剂藏量 (ton)</li>
+<li>$x_6$: 产品质量指标</li>
+</ul>
+<p><strong>控制变量（4个）：</strong></p>
+<ul>
+<li>$u_1$: 进料流率 (m³/h)</li>
+<li>$u_2$: 催化剂循环速率 (ton/h)</li>
+<li>$u_3$: 空气流率 (Nm³/h)</li>
+<li>$u_4$: 反应温度设定值 (°C)</li>
+</ul>
+<p><strong>输出变量（5个）：</strong></p>
+<ul>
+<li>$y_1$: 汽油产率 (%)</li>
+<li>$y_2$: 柴油产率 (%)</li>
+<li>$y_3$: 焦炭产率 (%)</li>
+<li>$y_4$: CO排放 (ppm)</li>
+<li>$y_5$: 反应苛刻度</li>
+</ul>
+<p>线性化模型（采样时间 T = 1分钟）：
+$$
+\begin{aligned}
+x_{k+1} &amp;= Ax_k + Bu_k + B_d d_k \\
+y_k &amp;= Cx_k
+\end{aligned}
+$$</p>
+<p>其中 $d_k$ 是可测扰动（原料性质）。</p>
+<h3 id="1063-mpc">10.6.3 MPC公式化</h3>
+<p><strong>优化目标：</strong></p>
+<p>经济目标函数考虑产品价值和操作成本：
+$$
+J_{econ} = -\sum_{i=0}^{N-1} \left( p_{gas} y_{1,k+i} + p_{diesel} y_{2,k+i} - p_{feed} u_{1,k+i} - p_{util} u_{3,k+i} \right)
+$$</p>
+<p>其中 $p_{gas}, p_{diesel}, p_{feed}, p_{util}$ 是价格系数。</p>
+<p>加入稳定性和平滑性要求：
+$$
+J = J_{econ} + \sum_{i=0}^{N-1} \left( |y_{k+i} - y_{ref}|_Q^2 + |\Delta u_{k+i}|_R^2 \right)
+$$</p>
+<p><strong>约束条件：</strong></p>
+<ol>
+<li>
+<p><strong>操作约束：</strong>
+   - 进料流率：$100 \leq u_1 \leq 150$ m³/h
+   - 催化剂循环：$200 \leq u_2 \leq 400$ ton/h
+   - 空气流率：$5000 \leq u_3 \leq 8000$ Nm³/h</p>
+</li>
+<li>
+<p><strong>安全约束：</strong>
+   - 反应器温度：$480 \leq x_1 \leq 530$ °C
+   - 再生器温度：$650 \leq x_2 \leq 720$ °C（防止催化剂烧结）
+   - 压力差：$|x_3 - p_{atm}| \leq 50$ kPa</p>
+</li>
+<li>
+<p><strong>环保约束：</strong>
+   - CO排放：$y_4 \leq 200$ ppm
+   - SOx排放：满足环保标准</p>
+</li>
+<li>
+<p><strong>质量约束：</strong>
+   - 汽油辛烷值：$y_6 \geq 92$
+   - 硫含量：$y_7 \leq 10$ ppm</p>
+</li>
+</ol>
+<h3 id="1064">10.6.4 实施策略</h3>
+<ol>
+<li><strong>分层控制结构</strong></li>
+</ol>
+<div class="codehilite"><pre><span></span><code>┌─────────────────────────┐
+│   实时优化器 (RTO)      │ ← 每小时更新
+│   (稳态优化目标)        │
+└───────────┬─────────────┘
+            ↓ 目标值
+┌─────────────────────────┐
+│     MPC控制器           │ ← 每分钟执行
+│   (动态优化+约束)       │
+└───────────┬─────────────┘
+            ↓ 设定值
+┌─────────────────────────┐
+│    基础控制层 (PID)     │ ← 每秒执行
+│   (阀门、泵控制)        │
+└─────────────────────────┘
+</code></pre></div>
+
+<ol start="2">
+<li><strong>扰动前馈</strong></li>
+</ol>
+<p>利用原料性质在线分析仪的测量值进行前馈补偿：
+$$
+u_k = u_{MPC,k} + K_{ff} (d_k - d_{nom})
+$$</p>
+<ol start="3">
+<li><strong>软约束处理</strong></li>
+</ol>
+<p>将产品质量约束设为软约束，安全约束保持为硬约束：
+$$
+\begin{aligned}
+\min \quad &amp; J + \rho_1 \epsilon_{quality} + \rho_2 \epsilon_{emission} \\
+\text{s.t.} \quad &amp; y_{quality} \geq y_{min} - \epsilon_{quality} \\
+&amp; y_{emission} \leq y_{max} + \epsilon_{emission} \\
+&amp; \epsilon_{quality}, \epsilon_{emission} \geq 0
+\end{aligned}
+$$</p>
+<h3 id="1065">10.6.5 实际效果</h3>
+<p>某炼厂实施MPC后的改进效果：</p>
+<ol>
+<li>
+<p><strong>经济效益</strong>
+- 汽油产率提高 2.3%
+- 能耗降低 5.1%
+- 年经济效益增加 800万美元</p>
+</li>
+<li>
+<p><strong>运行稳定性</strong>
+- 主要变量标准差降低 40%
+- 约束违反次数减少 75%
+- 非计划停车减少 60%</p>
+</li>
+<li>
+<p><strong>环保指标</strong>
+- CO排放降低 30%
+- SOx排放降低 25%
+- 满足日益严格的环保法规</p>
+</li>
+</ol>
+<h3 id="1066">10.6.6 实施挑战与解决方案</h3>
+<p><strong>挑战1：模型失配</strong></p>
+<ul>
+<li>问题：催化剂活性衰减导致模型偏差</li>
+<li>解决：实施自适应MPC，在线更新模型参数</li>
+</ul>
+<p><strong>挑战2：计算时间</strong></p>
+<ul>
+<li>问题：大规模优化问题求解时间超过采样周期</li>
+<li>解决：采用热启动和结构化求解器，计算时间从45秒降至8秒</li>
+</ul>
+<p><strong>挑战3：操作员接受度</strong></p>
+<ul>
+<li>问题：操作员不信任"黑箱"算法</li>
+<li>解决：开发可视化界面，显示预测轨迹和约束状态</li>
+</ul>
+<p><strong>挑战4：非线性行为</strong></p>
+<ul>
+<li>问题：在大范围操作时线性模型不准确</li>
+<li>解决：采用多模型MPC，根据操作点切换模型</li>
+</ul>
+<h3 id="1067">10.6.7 先进特性</h3>
+<ol>
+<li><strong>经济MPC（EMPC）</strong></li>
+</ol>
+<p>直接优化经济目标，而非跟踪稳态最优点：
+$$
+\min_{u} \sum_{k=0}^{N-1} L_{econ}(x_k, u_k)
+$$</p>
+<p>需要额外的稳定性约束或终端成分来保证闭环稳定性。</p>
+<ol start="2">
+<li><strong>随机MPC处理价格波动</strong></li>
+</ol>
+<p>考虑产品价格的随机性：
+$$
+\min_{u} \mathbb{E}\left[ \sum_{k=0}^{N-1} L(x_k, u_k, p_k) \right] + \beta \cdot \text{CVaR}
+$$</p>
+<p>其中CVaR（条件风险价值）用于风险管理。</p>
+<ol start="3">
+<li><strong>与机器学习结合</strong></li>
+</ol>
+<ul>
+<li>使用深度学习预测原料性质变化</li>
+<li>强化学习优化MPC参数调整策略</li>
+<li>异常检测预警潜在故障</li>
+</ul>
+<h2 id="107-mpcmpc">10.7 前沿专题：随机MPC与分布式MPC</h2>
+<h3 id="1071-mpc">10.7.1 随机MPC</h3>
+<p>处理随机不确定性的MPC方法，适用于需求不确定、价格波动等场景。</p>
+<p><strong>基本公式：</strong>
+$$
+\begin{aligned}
+\min_{u} \quad &amp; \mathbb{E}\left[ \sum_{k=0}^{N-1} l(x_k, u_k) + V_f(x_N) \right] \\
+\text{s.t.} \quad &amp; x_{k+1} = f(x_k, u_k, w_k) \\
+&amp; \mathbb{P}(g(x_k, u_k) \leq 0) \geq 1 - \epsilon
+\end{aligned}
+$$</p>
+<p><strong>求解方法：</strong></p>
+<ol>
+<li><strong>场景树方法：</strong> 构建随机过程的场景树</li>
+<li><strong>多项式混沌展开：</strong> 用正交多项式近似随机变量</li>
+<li><strong>采样平均近似：</strong> Monte Carlo采样</li>
+</ol>
+<h3 id="1072-mpc">10.7.2 分布式MPC</h3>
+<p>大规模系统分解为多个子系统，每个子系统有自己的MPC控制器。</p>
+<p><strong>系统分解：</strong>
+$$
+x_i^+ = A_{ii}x_i + B_{ii}u_i + \sum_{j \in \mathcal{N}_i} (A_{ij}x_j + B_{ij}u_j)
+$$</p>
+<p>其中 $\mathcal{N}_i$ 是子系统 $i$ 的邻居集合。</p>
+<p><strong>协调策略：</strong></p>
+<ol>
+<li><strong>非迭代方案：</strong> 每个子系统独立求解，考虑邻居的预测轨迹</li>
+<li><strong>迭代方案：</strong> 子系统间交换信息，迭代至收敛</li>
+<li><strong>基于ADMM的方案：</strong> 使用交替方向乘子法实现分布式优化</li>
+</ol>
+<p><strong>应用示例：</strong> </p>
+<ul>
+<li>智能电网的分布式能量管理</li>
+<li>交通网络的协调控制</li>
+<li>多机器人系统的编队控制</li>
+</ul>
+<h2 id="108-jacques-richalet">10.8 历史人物：Jacques Richalet</h2>
+<p>Jacques Richalet（1936-）是工业模型预测控制的先驱。1978年，他和同事在法国开发了第一个商业化的MPC算法——IDCOM（Identification and Command），并成功应用于炼油厂的催化裂化装置控制。</p>
+<p>Richalet的主要贡献：</p>
+<ul>
+<li><strong>工业化MPC：</strong> 将理论转化为实用技术，证明了MPC在工业过程控制中的可行性</li>
+<li><strong>脉冲响应模型：</strong> 使用有限脉冲响应（FIR）模型，避免了状态空间模型的复杂性</li>
+<li><strong>启发式方法：</strong> 开发了许多实用的调参规则和经验公式</li>
+</ul>
+<p>他的名言："在工业控制中，一个能工作的简单算法胜过一个完美但复杂的理论。"这一理念深刻影响了MPC的发展方向。</p>
+<p>同期，Shell公司的Cutler和Ramaker开发了动态矩阵控制（DMC），这两个算法共同奠定了工业MPC的基础。今天，MPC已成为过程工业的标准控制技术，每年创造数十亿美元的经济价值。</p>
+<h2 id="109">10.9 本章小结</h2>
+<p>模型预测控制是现代控制理论中最成功的高级控制策略，其核心优势在于：</p>
+<p><strong>关键概念：</strong></p>
+<ol>
+<li><strong>滚动时域优化：</strong> 在每个采样时刻求解有限时域优化问题</li>
+<li><strong>约束处理能力：</strong> 系统地处理输入、状态和输出约束</li>
+<li><strong>多目标优化：</strong> 平衡经济效益、控制性能和约束满足</li>
+</ol>
+<p><strong>核心公式：</strong></p>
+<ul>
+<li>
+<p>MPC优化问题：
+  $$\min_{\mathbf{U}} \sum_{i=0}^{N-1} l(x_{k+i|k}, u_{k+i|k}) + V_f(x_{k+N|k})$$</p>
+</li>
+<li>
+<p>预测模型：
+$$x_{k+i+1|k} = Ax_{k+i|k} + Bu_{k+i|k}$$</p>
+</li>
+<li>
+<p>稳定性条件：
+$$V(x_{k+1}) - V(x_k) \leq -l(x_k, u_k)$$
+<strong>实施要点：</strong></p>
+</li>
+<li>
+<p>选择合适的预测时域和控制时域</p>
+</li>
+<li>权重矩阵调整：Q影响跟踪性能，R影响控制平滑性</li>
+<li>约束软化策略：区分硬约束和软约束</li>
+<li>计算效率优化：利用问题结构和热启动</li>
+</ul>
+<p><strong>发展趋势：</strong></p>
+<ul>
+<li>经济MPC：直接优化经济目标</li>
+<li>学习型MPC：结合机器学习改进模型和性能</li>
+<li>分布式MPC：大规模系统的协调控制</li>
+<li>鲁棒自适应MPC：处理不确定性和时变系统</li>
+</ul>
+<h2 id="1010">10.10 练习题</h2>
+<h3 id="_1">基础题</h3>
+<p><strong>习题10.1</strong> 考虑二阶系统：
+$$
+x_{k+1} = \begin{bmatrix} 1.2 &amp; 0.1 \\ -0.2 &amp; 0.9 \end{bmatrix} x_k + \begin{bmatrix} 0.5 \\ 1 \end{bmatrix} u_k
+$$
+设计MPC控制器，预测时域N=3，权重Q=I, R=1。写出完整的优化问题公式。</p>
+<p><em>Hint: 首先构建预测方程，然后写出代价函数的矩阵形式。</em></p>
+<details>
+<summary>答案</summary>
+<p>构建预测矩阵：
+$$\mathbf{F} = \begin{bmatrix} A \\ A^2 \\ A^3 \end{bmatrix}, \quad \mathbf{G} = \begin{bmatrix} B &amp; 0 &amp; 0 \\ AB &amp; B &amp; 0 \\ A^2B &amp; AB &amp; B \end{bmatrix}$$
+优化问题：
+$$\min_{\mathbf{U}} \mathbf{U}^T(\mathbf{G}^T\bar{Q}\mathbf{G} + \bar{R})\mathbf{U} + 2(\mathbf{F}x_k)^T\bar{Q}\mathbf{G}\mathbf{U}$$
+其中 $\bar{Q} = \text{diag}(Q, Q, Q)$, $\bar{R} = \text{diag}(R, R, R)$。</p>
+</details>
+<p><strong>习题10.2</strong> 解释为什么MPC中的预测时域N不能太小也不能太大？典型的选择原则是什么？</p>
+<p><em>Hint: 考虑稳定性和计算复杂度。</em></p>
+<details>
+<summary>答案</summary>
+<p>预测时域N的影响：</p>
+<ul>
+<li><strong>N太小</strong>：无法捕捉系统的完整动态响应，可能导致短视行为和稳定性问题</li>
+<li><strong>N太大</strong>：计算负担增加（O(N³)），模型误差累积，远期预测不准确</li>
+</ul>
+<p>典型选择原则：</p>
+<ul>
+<li>N应覆盖系统的主要动态（约为上升时间的1.5-2倍）</li>
+<li>对于稳定系统：N = 10-30个采样周期</li>
+<li>对于不稳定系统：需要更长的预测时域或终端约束</li>
+<li>工业经验法则：N × Ts ≈ 系统建立时间</li>
+</ul>
+</details>
+<p><strong>习题10.3</strong> 某化工反应器的温度控制采用MPC，输入约束为0 ≤ u ≤ 100（冷却水流量），状态约束为20 ≤ x ≤ 80（反应温度）。如何将这些约束转化为QP问题的标准形式？</p>
+<p><em>Hint: 构建约束矩阵G和向量h。</em></p>
+<details>
+<summary>答案</summary>
+<p>标准形式：$G\mathbf{U} \leq h$</p>
+<p>对于输入约束：
+$$\begin{bmatrix} I \\ -I \end{bmatrix} \mathbf{U} \leq \begin{bmatrix} 100 \cdot \mathbf{1} \\ 0 \cdot \mathbf{1} \end{bmatrix}$$
+对于状态约束（利用预测方程 $\mathbf{X} = \mathbf{F}x_k + \mathbf{G}\mathbf{U}$）：
+$$\begin{bmatrix} \mathbf{G} \\ -\mathbf{G} \end{bmatrix} \mathbf{U} \leq \begin{bmatrix} 80 \cdot \mathbf{1} - \mathbf{F}x_k \\ -20 \cdot \mathbf{1} + \mathbf{F}x_k \end{bmatrix}$$
+合并得到完整约束矩阵。</p>
+</details>
+<h3 id="_2">挑战题</h3>
+<p><strong>习题10.4</strong> 推导管道MPC中鲁棒正不变集的计算方法。假设误差动态为 $e_{k+1} = Ae_k + w_k$，其中 $|w_k|_\infty \leq w_{max}$，A是稳定矩阵。</p>
+<p><em>Hint: 使用Minkowski和的性质。</em></p>
+<details>
+<summary>答案</summary>
+<p>鲁棒正不变集定义为：
+$$\mathcal{E} = \{e : e = \sum_{i=0}^{\infty} A^i w_i, |w_i|_\infty \leq w_{max}\}$$
+由于A稳定，可以近似为有限和：
+$$\mathcal{E}_N = \bigoplus_{i=0}^{N} A^i \mathcal{W}$$
+其中 $\mathcal{W} = \{w : |w|_\infty \leq w_{max}\}$，$\bigoplus$ 表示Minkowski和。</p>
+<p>迭代计算：</p>
+<ol>
+<li>$\mathcal{E}_0 = \mathcal{W}$</li>
+<li>$\mathcal{E}_{k+1} = A\mathcal{E}_k \oplus \mathcal{W}$</li>
+<li>当 $\mathcal{E}_{k+1} \subseteq \mathcal{E}_k$ 时停止</li>
+</ol>
+<p>最终 $\mathcal{E} = \mathcal{E}_k$ 是最小鲁棒正不变集。</p>
+</details>
+<p><strong>习题10.5</strong> 设计一个经济MPC控制器，最大化生产效益同时保证闭环稳定性。系统动态：$x_{k+1} = 0.9x_k + u_k$，经济目标：$l_e(x,u) = px - cu^2$（p是产品价格，c是能源成本）。</p>
+<p><em>Hint: 使用旋转代价函数方法或添加稳定性约束。</em></p>
+<details>
+<summary>答案</summary>
+<p>方法1：旋转代价函数
+$$l(x,u) = l_e(x,u) - l_e(x_s, u_s) + \lambda|x-x_s|^2$$
+其中 $(x_s, u_s)$ 是经济最优稳态点：
+$$x_s = \frac{p}{2c(1-0.9)^2}, \quad u_s = 0.1x_s$$
+方法2：添加平均约束
+$$\frac{1}{N}\sum_{i=0}^{N-1} x_{k+i|k} = x_s$$
+方法3：终端约束
+$$x_{k+N|k} \in \mathcal{X}_f$$
+其中 $\mathcal{X}_f$ 是包含 $x_s$ 的正不变集。</p>
+<p>这些方法都能保证经济最优性和闭环稳定性的平衡。</p>
+</details>
+<p><strong>习题10.6</strong> 分析显式MPC的复杂度。对于n维状态、m维输入、c个约束的系统，估计：(a) 区域数量的上界；(b) 在线计算复杂度；(c) 存储需求。</p>
+<p><em>Hint: 使用组合数学分析最坏情况。</em></p>
+<details>
+<summary>答案</summary>
+<p>(a) 区域数量上界：</p>
+<ul>
+<li>每个区域对应一个活动约束集</li>
+<li>最多有 $\binom{c}{n}$ 个可能的活动集</li>
+<li>实际区域数通常远小于此上界</li>
+</ul>
+<p>(b) 在线计算复杂度：</p>
+<ul>
+<li>点定位：O(log(N_r) × n)（使用二叉搜索树）</li>
+<li>控制计算：O(nm)（矩阵向量乘法）</li>
+<li>总复杂度：O(n log(N_r) + nm)</li>
+</ul>
+<p>(c) 存储需求：</p>
+<ul>
+<li>每个区域需存储：</li>
+<li>控制律：(m × n + m)个数</li>
+<li>区域描述：最多c个不等式，每个需(n+1)个数</li>
+<li>总存储：O(N_r × (mn + c(n+1)))</li>
+</ul>
+<p>典型值：n=4, m=2, c=20时，可能有数百到数千个区域，需要MB级存储。</p>
+</details>
+<p><strong>习题10.7</strong>（开放思考题）比较MPC与强化学习在控制问题中的优劣。什么情况下应该选择MPC？什么情况下RL更合适？能否有效结合两者的优势？</p>
+<details>
+<summary>参考思路</summary>
+<p><strong>MPC的优势：</strong></p>
+<ul>
+<li>显式处理约束</li>
+<li>基于模型，样本效率高</li>
+<li>可解释性强，稳定性可证明</li>
+<li>在线优化，适应性好</li>
+</ul>
+<p><strong>RL的优势：</strong></p>
+<ul>
+<li>无需精确模型</li>
+<li>可处理高维、非线性系统</li>
+<li>长期优化能力强</li>
+<li>可从经验中学习改进</li>
+</ul>
+<p><strong>选择原则：</strong></p>
+<ul>
+<li>有准确模型+安全要求高 → MPC</li>
+<li>模型未知+可以试错学习 → RL</li>
+<li>实时性要求高+约束多 → MPC</li>
+<li>复杂环境+难以建模 → RL</li>
+</ul>
+<p><strong>结合方法：</strong></p>
+<ol>
+<li>RL学习MPC的参数（权重、时域）</li>
+<li>MPC作为RL的安全层</li>
+<li>RL学习残差补偿MPC模型误差</li>
+<li>可微分MPC嵌入RL策略网络</li>
+</ol>
+</details>
+<h2 id="1011_1">10.11 常见陷阱与错误</h2>
+<h3 id="1">陷阱1：预测时域选择不当</h3>
+<p><strong>错误：</strong> 为了减少计算量，选择很短的预测时域（如N=2）
+<strong>后果：</strong> 控制器短视，可能导致振荡或不稳定
+<strong>正确做法：</strong> N应至少覆盖系统的主导动态，通常N×Ts ≥ 0.7×上升时间</p>
+<h3 id="2">陷阱2：忽略递归可行性</h3>
+<p><strong>错误：</strong> 设计MPC时只关注标称性能，不考虑扰动下的可行性
+<strong>后果：</strong> 实际运行时频繁出现无可行解，控制器失效
+<strong>正确做法：</strong> 使用终端约束集或软约束确保递归可行性</p>
+<h3 id="3">陷阱3：权重调试无章法</h3>
+<p><strong>错误：</strong> 随机调整Q和R矩阵，希望获得好的性能
+<strong>后果：</strong> 调试时间长，性能不理想
+<strong>正确做法：</strong> </p>
+<ul>
+<li>先归一化变量（使其数量级相当）</li>
+<li>Q的对角元素反比于容许误差的平方</li>
+<li>R的对角元素反比于控制范围的平方</li>
+</ul>
+<h3 id="4">陷阱4：模型更新不及时</h3>
+<p><strong>错误：</strong> 使用固定的线性模型，不考虑工作点变化
+<strong>后果：</strong> 在偏离设计工作点时性能严重下降
+<strong>正确做法：</strong> 实施增益调度或自适应MPC，定期更新模型</p>
+<h3 id="5">陷阱5：过度依赖积分作用</h3>
+<p><strong>错误：</strong> 在MPC外层添加积分器消除稳态误差
+<strong>后果：</strong> 可能导致积分饱和，约束处理复杂化
+<strong>正确做法：</strong> 使用增量式MPC或扰动模型，在MPC内部处理偏差</p>
+<h3 id="6">陷阱6：忽略计算延迟</h3>
+<p><strong>错误：</strong> 假设优化求解是瞬时的
+<strong>后果：</strong> 实际系统存在一个采样周期的延迟，影响稳定性
+<strong>正确做法：</strong> 在模型中包含计算延迟，或使用预测补偿</p>
+<h2 id="1012_1">10.12 最佳实践检查清单</h2>
+<h3 id="_3">设计阶段</h3>
+<ul>
+<li>[ ] <strong>模型验证：</strong> 通过开环测试验证预测模型精度</li>
+<li>[ ] <strong>采样时间：</strong> 选择合适的采样时间（过程时间常数的1/10到1/20）</li>
+<li>[ ] <strong>预测时域：</strong> 确保N覆盖主要动态（闭环上升时间的1.5-2倍）</li>
+<li>[ ] <strong>控制时域：</strong> 通常选择Nu = N/3到N/2</li>
+<li>[ ] <strong>约束设置：</strong> 区分硬约束（安全）和软约束（性能）</li>
+<li>[ ] <strong>稳定性保证：</strong> 添加终端代价或终端约束</li>
+<li>[ ] <strong>可行性分析：</strong> 验证初始可行域足够大</li>
+</ul>
+<h3 id="_4">实施阶段</h3>
+<ul>
+<li>[ ] <strong>求解器选择：</strong> 根据问题规模选择合适的QP求解器</li>
+<li>[ ] <strong>热启动策略：</strong> 利用前一时刻的解加速求解</li>
+<li>[ ] <strong>故障处理：</strong> 设计无可行解时的备份策略</li>
+<li>[ ] <strong>扰动处理：</strong> 实施扰动观测器或前馈补偿</li>
+<li>[ ] <strong>抗饱和措施：</strong> 处理执行器饱和情况</li>
+<li>[ ] <strong>模型自适应：</strong> 实施在线参数估计或多模型切换</li>
+</ul>
+<h3 id="_5">调试阶段</h3>
+<ul>
+<li>[ ] <strong>离线仿真：</strong> 在各种场景下测试控制器</li>
+<li>[ ] <strong>性能指标：</strong> 监控计算时间、约束违反、经济效益</li>
+<li>[ ] <strong>鲁棒性测试：</strong> 测试模型失配和扰动下的性能</li>
+<li>[ ] <strong>权重调整：</strong> 系统地调整权重矩阵</li>
+<li>[ ] <strong>约束软化：</strong> 必要时放松非关键约束</li>
+<li>[ ] <strong>备份方案：</strong> 准备MPC失效时的降级控制策略</li>
+</ul>
+<h3 id="_6">运行维护</h3>
+<ul>
+<li>[ ] <strong>性能监控：</strong> 跟踪KPI和控制质量指标</li>
+<li>[ ] <strong>模型维护：</strong> 定期重新辨识和更新模型</li>
+<li>[ ] <strong>约束审查：</strong> 根据运行经验调整约束限值</li>
+<li>[ ] <strong>优化器健康：</strong> 监控求解时间和迭代次数</li>
+<li>[ ] <strong>经济优化：</strong> 更新价格和成本系数</li>
+<li>[ ] <strong>知识积累：</strong> 记录异常情况和解决方案</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter9.html" class="nav-link prev">← 第9章：滑模控制</a><a href="CLAUDE.html" class="nav-link next">Untitled →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
