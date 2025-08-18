@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第14章：工业自动化与过程控制</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">现代控制理论与应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：控制系统概述与数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：系统分析基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：经典控制器设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：状态空间方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：最优控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：卡尔曼滤波与随机控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：鲁棒控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：非线性控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：滑模控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：模型预测控制（MPC）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章：自适应控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：系统辨识</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章：航空航天控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章：工业自动化与过程控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章：自动驾驶控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章：机械臂与操作控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章：移动机器人与足式机器人控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter18.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第18章：学习与控制的结合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter19.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第19章：分布式与网络化控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter20.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第20章：量子控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter21.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第21章：工程实践与系统集成</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter22.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第22章：控制理论与强化学习的对比与融合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="14">第14章：工业自动化与过程控制</h1>
+<p>工业自动化与过程控制是现代制造业的核心技术支撑，涵盖了从化工精炼、制药生产到半导体制造、核能控制等广泛领域。本章将深入探讨工业过程中的多变量控制、批次优化、生产调度以及分布式控制系统的设计与实现。我们将特别关注工业4.0背景下的智能制造挑战，包括如何处理强耦合、大时滞、非线性等复杂特性，以及如何在满足安全性、可靠性和经济性约束的前提下实现最优控制。通过DeepMind在核聚变控制和ABB在协作机器人领域的突破性案例，展示现代控制理论与人工智能技术在工业自动化中的融合应用。</p>
+<h2 id="141">14.1 多变量过程控制</h2>
+<p>工业过程通常涉及多个相互耦合的控制回路，单回路控制策略往往无法满足性能要求。多变量过程控制通过考虑变量间的相互作用，实现系统的整体优化。</p>
+<h3 id="1411">14.1.1 耦合系统分析</h3>
+<p>考虑一个典型的2×2多变量系统：</p>
+<p>$$
+\begin{bmatrix} y_1(s) \\ y_2(s) \end{bmatrix} = \begin{bmatrix} G_{11}(s) &amp; G_{12}(s) \\ G_{21}(s) &amp; G_{22}(s) \end{bmatrix} \begin{bmatrix} u_1(s) \\ u_2(s) \end{bmatrix}
+$$</p>
+<p>其中 $G_{ij}(s)$ 表示从输入 $u_j$ 到输出 $y_i$ 的传递函数。耦合程度可通过相对增益阵列（RGA）评估。</p>
+<h3 id="1412-rga">14.1.2 相对增益阵列（RGA）</h3>
+<p>相对增益定义为：</p>
+<p>$$
+\lambda_{ij} = \frac{\text{开环增益}}{\text{闭环增益}} = \left(\frac{\partial y_i}{\partial u_j}\right)_{\text{其他回路开环}} \bigg/ \left(\frac{\partial y_i}{\partial u_j}\right)_{\text{其他回路闭环}}
+$$</p>
+<p>对于稳态条件，RGA矩阵 $\Lambda$ 的元素为：</p>
+<p>$$
+\lambda_{ij} = [G(0)]_{ij} \times [G^{-T}(0)]_{ij}
+$$</p>
+<p>RGA具有以下重要性质：</p>
+<ul>
+<li>每行每列元素之和均为1</li>
+<li>$\lambda_{ij}$ 接近1表示耦合较弱，适合配对控制</li>
+<li>$\lambda_{ij}$ 接近0表示该通道影响很小</li>
+<li>$\lambda_{ij}$ 为负值表示存在强耦合，需要特殊处理</li>
+</ul>
+<h3 id="1413">14.1.3 解耦控制设计</h3>
+<h4 id="_1">静态解耦器</h4>
+<p>最简单的解耦方法是设计静态补偿器 $D$，使得：</p>
+<p>$$
+G(s) \cdot D = \text{diag}[g_1(s), g_2(s), ..., g_n(s)]
+$$</p>
+<p>对于2×2系统，解耦器为：</p>
+<p>$$
+D = \begin{bmatrix} 1 &amp; -\frac{G_{12}}{G_{11}} \\ -\frac{G_{21}}{G_{22}} &amp; 1 \end{bmatrix}
+$$</p>
+<h4 id="_2">动态解耦器</h4>
+<p>当静态解耦导致控制器不可实现时，需要设计动态解耦器。常用的方法包括：</p>
+<ol>
+<li><strong>简化解耦</strong>：仅消除主要耦合项</li>
+<li><strong>部分解耦</strong>：保留某些有益的耦合</li>
+<li><strong>理想解耦</strong>：完全消除所有耦合</li>
+</ol>
+<h3 id="1414">14.1.4 多变量控制器设计</h3>
+<h4 id="_3">分散控制</h4>
+<p>每个回路独立设计控制器，通过去谐调（detuning）处理耦合影响：</p>
+<p>$$
+K_i = \alpha_i K_i^{\text{SISO}}, \quad 0 &lt; \alpha_i &lt; 1
+$$</p>
+<p>其中 $\alpha_i$ 是去谐调因子，根据耦合强度选择。</p>
+<h4 id="_4">集中控制</h4>
+<p>将系统作为整体设计多变量控制器，如多变量PID：</p>
+<p>$$
+K(s) = K_P + \frac{K_I}{s} + K_D s
+$$</p>
+<p>其中 $K_P$、$K_I$、$K_D$ 均为矩阵。</p>
+<h3 id="1415">14.1.5 工业案例：精馏塔控制</h3>
+<p>精馏塔是典型的多变量强耦合系统。考虑一个二元精馏塔：</p>
+<div class="codehilite"><pre><span></span><code>        输入                     输出
+    u1: 回流比 L  ───────→  y1: 塔顶组分 xD
+                      ╳
+    u2: 蒸汽流量 V ───────→  y2: 塔底组分 xB
+</code></pre></div>
+
+<p>传递函数矩阵通常具有以下形式：</p>
+<p>$$
+G(s) = \begin{bmatrix} 
+\frac{0.878e^{-s}}{60s+1} &amp; \frac{-0.864e^{-s}}{50s+1} \\ 
+\frac{1.082e^{-2s}}{50s+1} &amp; \frac{-1.096e^{-2s}}{60s+1} 
+\end{bmatrix}
+$$</p>
+<p>RGA分析显示 $\lambda_{11} = \lambda_{22} \approx 2$，表明存在中等程度耦合。采用部分解耦策略，仅补偿主导耦合项，可获得良好的控制性能。</p>
+<h2 id="142">14.2 批次过程控制</h2>
+<p>批次过程广泛应用于制药、食品、精细化工等行业，其特点是生产过程分阶段进行，每个阶段有不同的控制目标和约束。</p>
+<h3 id="1421">14.2.1 批次过程建模</h3>
+<p>批次过程的一般模型为：</p>
+<p>$$
+\begin{aligned}
+\dot{x}(t) &amp;= f(x(t), u(t), t, \theta) \\
+y(t) &amp;= h(x(t), t) \\
+x(0) &amp;= x_0(\theta)
+\end{aligned}
+$$</p>
+<p>其中 $\theta$ 表示批次参数（如初始条件、反应动力学参数等）。</p>
+<h3 id="1422">14.2.2 批次轨迹优化</h3>
+<p>目标是找到最优控制轨迹 $u^*(t)$，使得：</p>
+<p>$$
+J = \phi(x(t_f)) + \int_0^{t_f} L(x(t), u(t), t) dt
+$$</p>
+<p>最小化，同时满足：</p>
+<ul>
+<li>路径约束：$g(x(t), u(t), t) \leq 0$</li>
+<li>终端约束：$\psi(x(t_f)) = 0$</li>
+</ul>
+<p>常用求解方法：</p>
+<ol>
+<li><strong>控制向量参数化（CVP）</strong>：将控制轨迹离散化为分段常数或多项式</li>
+<li><strong>动态规划</strong>：基于Bellman原理的数值求解</li>
+<li><strong>直接配置法</strong>：同时离散化状态和控制变量</li>
+</ol>
+<h3 id="1423-run-to-run-control">14.2.3 批次间控制（Run-to-Run Control）</h3>
+<p>利用历史批次信息改进未来批次的性能：</p>
+<p>$$
+u_{k+1} = u_k + K(r - y_k)
+$$</p>
+<p>其中 $k$ 表示批次编号，$K$ 是学习增益矩阵。</p>
+<h3 id="1424-ilc">14.2.4 迭代学习控制（ILC）</h3>
+<p>对于重复性批次过程，ILC通过迭代改进控制轨迹：</p>
+<p>$$
+u_{k+1}(t) = Q(q)[u_k(t) + L(q)e_k(t)]
+$$</p>
+<p>其中 $e_k(t) = r(t) - y_k(t)$ 是跟踪误差，$Q(q)$ 和 $L(q)$ 是滤波器。</p>
+<p>收敛条件：
+$$
+|Q(1 - GL)|_\infty &lt; 1
+$$</p>
+<h3 id="1425">14.2.5 工业案例：青霉素发酵过程</h3>
+<p>青霉素发酵是典型的批次过程，包括生长期和生产期两个阶段：</p>
+<p><strong>状态方程</strong>：
+$$
+\begin{aligned}
+\frac{dX}{dt} &amp;= \mu X - \frac{F}{V}X \\
+\frac{dS}{dt} &amp;= -\sigma X + \frac{F}{V}(S_f - S) \\
+\frac{dP}{dt} &amp;= \pi X - kP - \frac{F}{V}P \\
+\frac{dV}{dt} &amp;= F
+\end{aligned}
+$$</p>
+<p>其中：</p>
+<ul>
+<li>$X$：生物量浓度</li>
+<li>$S$：基质浓度</li>
+<li>$P$：产物浓度</li>
+<li>$V$：反应器体积</li>
+<li>$F$：进料速率（控制变量）</li>
+</ul>
+<p><strong>优化目标</strong>：最大化批次结束时的青霉素产量：
+$$
+J = P(t_f) \cdot V(t_f)
+$$</p>
+<p>通过优化进料策略 $F(t)$，可将产量提高20-30%。</p>
+<h2 id="143">14.3 供应链与生产调度优化</h2>
+<p>现代制造业要求在满足客户需求的同时，最小化库存成本和生产成本。这涉及多层次、多时间尺度的优化决策。</p>
+<h3 id="1431">14.3.1 库存控制模型</h3>
+<h4 id="eoq">经济订货量（EOQ）模型</h4>
+<p>基本EOQ模型确定最优订货量：</p>
+<p>$$
+Q^* = \sqrt{\frac{2DS}{H}}
+$$</p>
+<p>其中：</p>
+<ul>
+<li>$D$：年需求量</li>
+<li>$S$：订货成本</li>
+<li>$H$：持有成本</li>
+</ul>
+<h4 id="_5">动态库存控制</h4>
+<p>考虑随机需求的$(s, S)$策略：</p>
+<ul>
+<li>当库存水平降至 $s$ 时，订货至 $S$</li>
+<li>最优参数通过动态规划求解：</li>
+</ul>
+<p>$$
+V_n(x) = \min_{s \leq y \leq S} \{K\delta(y &gt; x) + c(y-x) + L(y) + \alpha E[V_{n-1}(y - D)]\}
+$$</p>
+<h3 id="1432">14.3.2 生产计划优化</h3>
+<h4 id="mps">主生产计划（MPS）</h4>
+<p>多期生产计划问题：</p>
+<p>$$
+\begin{aligned}
+\min \quad &amp; \sum_{t=1}^T (c_t x_t + h_t I_t + s_t y_t) \\
+\text{s.t.} \quad &amp; I_t = I_{t-1} + x_t - d_t \\
+&amp; x_t \leq M y_t \\
+&amp; x_t, I_t \geq 0, y_t \in \{0, 1\}
+\end{aligned}
+$$</p>
+<p>其中：</p>
+<ul>
+<li>$x_t$：第 $t$ 期生产量</li>
+<li>$I_t$：第 $t$ 期末库存</li>
+<li>$y_t$：第 $t$ 期是否生产（0-1变量）</li>
+<li>$d_t$：第 $t$ 期需求</li>
+</ul>
+<h4 id="mrp">物料需求计划（MRP）</h4>
+<p>基于BOM（物料清单）的递归计算：</p>
+<p>$$
+\text{毛需求}_i = \sum_j (\text{计划产量}_j \times \text{用量系数}_{ij})
+$$</p>
+<p>$$
+\text{净需求}_i = \max(0, \text{毛需求}_i - \text{可用库存}_i)
+$$</p>
+<h3 id="1433">14.3.3 生产调度优化</h3>
+<h4 id="job-shop-scheduling">作业车间调度（Job Shop Scheduling）</h4>
+<p>$n$ 个工件在 $m$ 台机器上加工的调度问题：</p>
+<p>决策变量：</p>
+<ul>
+<li>$x_{ijk}$：工件 $i$ 的工序 $j$ 在机器 $k$ 上的开始时间</li>
+</ul>
+<p>目标函数（最小化完工时间）：
+$$
+\min \quad C_{\max} = \max_i \{x_{i,n_i,k} + p_{i,n_i,k}\}
+$$</p>
+<p>约束条件：</p>
+<ol>
+<li>工序顺序约束</li>
+<li>机器容量约束</li>
+<li>时间窗约束</li>
+</ol>
+<h3 id="1434">14.3.4 模型预测控制在供应链中的应用</h3>
+<p>将MPC框架应用于供应链管理：</p>
+<p><strong>状态方程</strong>：
+$$
+x_{k+1} = Ax_k + Bu_k + Ew_k
+$$</p>
+<p>其中：</p>
+<ul>
+<li>$x_k$：库存水平向量</li>
+<li>$u_k$：生产/订货决策</li>
+<li>$w_k$：需求扰动</li>
+</ul>
+<p><strong>优化问题</strong>：
+$$
+\min_{u_k,...,u_{k+N-1}} \sum_{i=0}^{N-1} (x_{k+i}^T Q x_{k+i} + u_{k+i}^T R u_{k+i})
+$$</p>
+<p>约束：</p>
+<ul>
+<li>库存容量：$0 \leq x_k \leq x_{\max}$</li>
+<li>生产能力：$0 \leq u_k \leq u_{\max}$</li>
+<li>服务水平：$P(x_k \geq d_k) \geq \alpha$</li>
+</ul>
+<h2 id="144-dcs">14.4 分布式控制系统（DCS）</h2>
+<p>分布式控制系统是现代工业自动化的核心架构，通过将控制功能分散到多个控制器，实现大规模复杂系统的可靠控制。</p>
+<h3 id="1441-dcs">14.4.1 DCS架构设计</h3>
+<p>典型的DCS采用分层架构：</p>
+<div class="codehilite"><pre><span></span><code>    第4层：企业管理层（ERP）
+         │
+    第3层：生产管理层（MES）
+         │
+    第2层：过程监控层（SCADA/HMI）
+         │
+    第1层：过程控制层（Controllers）
+         │
+    第0层：现场设备层（Sensors/Actuators）
+</code></pre></div>
+
+<h4 id="_6">控制站设计</h4>
+<p>每个控制站负责局部子系统的控制：</p>
+<p>$$
+\begin{aligned}
+\dot{x}_i &amp;= f_i(x_i, u_i, v_i) \\
+u_i &amp;= K_i(x_i, r_i)
+\end{aligned}
+$$</p>
+<p>其中 $v_i$ 表示来自其他子系统的耦合输入。</p>
+<h4 id="_7">协调层设计</h4>
+<p>协调器通过调整各控制站的设定值实现全局优化：</p>
+<p>$$
+\min_{r_1,...,r_n} J = \sum_{i=1}^n J_i(x_i, u_i, r_i)
+$$</p>
+<p>约束：</p>
+<ul>
+<li>耦合约束：$\sum_{i=1}^n A_i x_i \leq b$</li>
+<li>局部约束：$g_i(x_i, u_i) \leq 0$</li>
+</ul>
+<h3 id="1442">14.4.2 通信网络设计</h3>
+<h4 id="_8">实时通信协议</h4>
+<p>工业以太网协议对比：</p>
+<p>| 协议 | 周期时间 | 抖动 | 拓扑结构 | 应用场景 |</p>
+<table>
+<thead>
+<tr>
+<th>协议</th>
+<th>周期时间</th>
+<th>抖动</th>
+<th>拓扑结构</th>
+<th>应用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PROFINET IRT</td>
+<td>&lt;1ms</td>
+<td>&lt;1μs</td>
+<td>线型/环型</td>
+<td>高速运动控制</td>
+</tr>
+<tr>
+<td>EtherCAT</td>
+<td>&lt;100μs</td>
+<td>&lt;1μs</td>
+<td>线型</td>
+<td>伺服控制</td>
+</tr>
+<tr>
+<td>Modbus TCP</td>
+<td>&gt;10ms</td>
+<td>&gt;1ms</td>
+<td>星型</td>
+<td>过程控制</td>
+</tr>
+<tr>
+<td>OPC UA</td>
+<td>&gt;100ms</td>
+<td>-</td>
+<td>任意</td>
+<td>信息集成</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_9">网络化控制系统建模</h4>
+<p>考虑网络延迟和丢包的系统模型：</p>
+<p>$$
+\begin{aligned}
+x_{k+1} &amp;= Ax_k + B\gamma_k u_{k-\tau_k} \\
+y_k &amp;= Cx_k
+\end{aligned}
+$$</p>
+<p>其中：</p>
+<ul>
+<li>$\tau_k$：时变网络延迟</li>
+<li>$\gamma_k \in \{0,1\}$：数据包接收指示</li>
+</ul>
+<h3 id="1443">14.4.3 容错控制设计</h3>
+<h4 id="_10">故障检测与诊断</h4>
+<p>基于观测器的残差生成：</p>
+<p>$$
+\begin{aligned}
+\hat{x}_{k+1} &amp;= A\hat{x}_k + Bu_k + L(y_k - C\hat{x}_k) \\
+r_k &amp;= y_k - C\hat{x}_k
+\end{aligned}
+$$</p>
+<p>故障检测逻辑：
+$$
+|r_k| &gt; \theta \Rightarrow \text{故障告警}
+$$</p>
+<h4 id="_11">容错控制策略</h4>
+<ol>
+<li><strong>被动容错</strong>：设计鲁棒控制器，能够容忍预定义的故障集</li>
+<li><strong>主动容错</strong>：根据故障诊断结果，重构控制器：</li>
+</ol>
+<p>$$
+u = \begin{cases}
+K_{\text{nom}} x &amp; \text{正常模式} \\
+K_{\text{deg}} x &amp; \text{降级模式} \\
+K_{\text{emer}} x &amp; \text{应急模式}
+\end{cases}
+$$</p>
+<h3 id="1444-sis">14.4.4 安全仪表系统（SIS）</h3>
+<p>安全完整性等级（SIL）要求：</p>
+<p>| SIL等级 | PFD范围 | 风险降低因子 | 典型应用 |</p>
+<table>
+<thead>
+<tr>
+<th>SIL等级</th>
+<th>PFD范围</th>
+<th>风险降低因子</th>
+<th>典型应用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SIL 1</td>
+<td>10^-2 ~ 10^-1</td>
+<td>10-100</td>
+<td>一般保护</td>
+</tr>
+<tr>
+<td>SIL 2</td>
+<td>10^-3 ~ 10^-2</td>
+<td>100-1000</td>
+<td>重要保护</td>
+</tr>
+<tr>
+<td>SIL 3</td>
+<td>10^-4 ~ 10^-3</td>
+<td>1000-10000</td>
+<td>关键保护</td>
+</tr>
+<tr>
+<td>SIL 4</td>
+<td>10^-5 ~ 10^-4</td>
+<td>&gt;10000</td>
+<td>极端危险</td>
+</tr>
+</tbody>
+</table>
+<p>安全控制逻辑实现：
+$$
+u_{\text{safe}} = \begin{cases}
+u_{\text{normal}} &amp; \text{if } s(x) &gt; s_{\text{min}} \\
+u_{\text{shutdown}} &amp; \text{if } s(x) \leq s_{\text{min}}
+\end{cases}
+$$</p>
+<p>其中 $s(x)$ 是安全约束函数。</p>
+<h3 id="1445-dcs">14.4.5 工业案例：石化装置DCS</h3>
+<p>某大型石化装置DCS系统配置：</p>
+<ul>
+<li>控制回路：3000+</li>
+<li>控制站：12个</li>
+<li>操作站：8个</li>
+<li>历史数据库：2套（冗余）</li>
+<li>通信网络：双环冗余工业以太网</li>
+</ul>
+<p>关键控制策略：</p>
+<ol>
+<li><strong>先进控制层</strong>：多变量预测控制，优化产品收率</li>
+<li><strong>基础控制层</strong>：PID控制，保证过程稳定</li>
+<li><strong>安全联锁层</strong>：SIS系统，确保装置安全</li>
+</ol>
+<h2 id="145-1deepmind">14.5 深度案例1：DeepMind核聚变等离子体控制</h2>
+<p>2022年，DeepMind与瑞士等离子体中心合作，在TCV托卡马克装置上实现了基于深度强化学习的等离子体形状控制，这是人工智能在复杂物理系统控制中的里程碑式应用。</p>
+<h3 id="1451">14.5.1 托卡马克控制挑战</h3>
+<p>托卡马克（Tokamak）是实现可控核聚变的主要装置，其控制面临诸多挑战：</p>
+<ol>
+<li><strong>高维非线性系统</strong>：等离子体动力学涉及磁流体力学（MHD）不稳定性</li>
+<li><strong>强耦合多变量</strong>：19个磁场线圈相互影响</li>
+<li><strong>快速动态响应</strong>：控制周期需达到50μs</li>
+<li><strong>严格安全约束</strong>：等离子体破裂可能损坏装置</li>
+</ol>
+<h3 id="1452">14.5.2 传统控制方法的局限</h3>
+<p>传统PID控制架构：</p>
+<div class="codehilite"><pre><span></span><code>参考形状 → 形状控制器 → 电压分配 → 线圈电源 → 等离子体
+    ↑                                          ↓
+    └──────── 磁场测量 ← 传感器阵列 ←──────────┘
+</code></pre></div>
+
+<p>存在的问题：</p>
+<ul>
+<li>需要大量人工调参</li>
+<li>难以实现复杂形状控制</li>
+<li>无法自适应等离子体参数变化</li>
+</ul>
+<h3 id="1453">14.5.3 深度强化学习方法</h3>
+<h4 id="_12">系统建模</h4>
+<p>状态空间（128维）：</p>
+<ul>
+<li>等离子体电流和位置</li>
+<li>线圈电流和电压</li>
+<li>磁通量测量</li>
+</ul>
+<p>动作空间（19维）：</p>
+<ul>
+<li>19个独立控制线圈的电压指令</li>
+</ul>
+<p>奖励函数设计：
+$$
+r_t = w_1 r_{\text{shape}} + w_2 r_{\text{current}} - w_3 r_{\text{penalty}}
+$$</p>
+<p>其中：</p>
+<ul>
+<li>$r_{\text{shape}}$：形状跟踪误差</li>
+<li>$r_{\text{current}}$：电流目标达成</li>
+<li>$r_{\text{penalty}}$：违反约束的惩罚</li>
+</ul>
+<h4 id="_13">训练架构</h4>
+<p>采用两阶段训练：</p>
+<ol>
+<li>
+<p><strong>离线训练</strong>：在高保真仿真器上训练
+   - 仿真器：基于自由边界平衡求解器
+   - 算法：最大后验策略优化（MPO）
+   - 网络：3层全连接，每层256个神经元</p>
+</li>
+<li>
+<p><strong>在线部署</strong>：零样本迁移到实际装置
+   - 推理时间：&lt;50μs
+   - 控制频率：10kHz</p>
+</li>
+</ol>
+<h3 id="1454">14.5.4 实验结果</h3>
+<p>成功实现的等离子体配置：</p>
+<ol>
+<li>
+<p><strong>基本形状控制</strong>
+   - 圆形、D形、雪花形等离子体
+   - 形状误差&lt;2cm（相比传统方法3-5cm）</p>
+</li>
+<li>
+<p><strong>高级控制任务</strong>
+   - 两个独立等离子体同时控制
+   - 等离子体形状动态变形（三角形→椭圆形）
+   - "水滴"形等离子体（首次实现）</p>
+</li>
+<li>
+<p><strong>性能指标</strong>
+   - 控制精度提升40%
+   - 线圈功耗降低15%
+   - 配置切换时间缩短50%</p>
+</li>
+</ol>
+<h3 id="1455">14.5.5 关键技术创新</h3>
+<ol>
+<li><strong>安全约束嵌入</strong></li>
+</ol>
+<p>通过约束优化确保安全：
+   $$
+\pi^* = \arg\max_\pi J(\pi) \quad \text{s.t.} \quad C(\pi) \leq \epsilon
+$$</p>
+<p>其中 $C(\pi)$ 是约束违反度量。</p>
+<ol start="2">
+<li>
+<p><strong>仿真-现实差距缩小</strong>
+   - 域随机化：参数扰动±20%
+   - 观测噪声注入
+   - 动作延迟建模</p>
+</li>
+<li>
+<p><strong>可解释性增强</strong>
+   - 注意力机制可视化
+   - 决策树近似
+   - 敏感性分析</p>
+</li>
+</ol>
+<h3 id="1456">14.5.6 未来展望</h3>
+<p>该成果对ITER（国际热核聚变实验堆）控制系统设计具有重要参考价值：</p>
+<ul>
+<li>可扩展到更大规模装置（ITER有400+控制变量）</li>
+<li>为未来商用聚变电站控制奠定基础</li>
+<li>展示了AI与传统控制理论结合的巨大潜力</li>
+</ul>
+<h2 id="146-2abb-yumi">14.6 深度案例2：ABB YuMi双臂协作机器人装配线控制</h2>
+<p>ABB YuMi是专为人机协作设计的双臂机器人，在电子装配、精密组装等领域广泛应用。其控制系统集成了运动规划、力控制、视觉伺服等多项先进技术。</p>
+<h3 id="1461">14.6.1 系统架构</h3>
+<p>YuMi机器人规格：</p>
+<ul>
+<li>自由度：14个（每臂7个）</li>
+<li>负载：0.5kg/臂</li>
+<li>重复精度：±0.02mm</li>
+<li>安全特性：本质安全设计，无需防护栏</li>
+</ul>
+<p>控制架构：</p>
+<div class="codehilite"><pre><span></span><code>任务规划层
+    ↓
+协调控制层 → 左臂控制器
+    ↓        右臂控制器
+运动控制层 → 关节伺服
+    ↓
+安全监控层 → 碰撞检测/力限制
+</code></pre></div>
+
+<h3 id="1462">14.6.2 双臂协调控制</h3>
+<h4 id="_14">任务空间建模</h4>
+<p>双臂系统的任务空间变量：</p>
+<ul>
+<li>绝对变量：$x_a = (x_L + x_R)/2$（两臂中心位置）</li>
+<li>相对变量：$x_r = x_L - x_R$（两臂相对位置）</li>
+</ul>
+<p>雅可比矩阵变换：
+$$
+\begin{bmatrix} \dot{x}_a \\ \dot{x}_r \end{bmatrix} = 
+\begin{bmatrix} J_a \\ J_r \end{bmatrix}
+\begin{bmatrix} \dot{q}_L \\ \dot{q}_R \end{bmatrix}
+$$</p>
+<h4 id="_15">协调控制策略</h4>
+<ol>
+<li>
+<p><strong>主从控制</strong>：一臂为主，另一臂跟随
+   $$
+x_R = x_L + \Delta x_{\text{offset}}
+$$</p>
+</li>
+<li>
+<p><strong>协同控制</strong>：两臂共同操作物体
+   $$
+F_{\text{internal}} = K_f (x_r - x_r^d)
+$$</p>
+</li>
+<li>
+<p><strong>独立控制</strong>：两臂执行独立任务，避免碰撞</p>
+</li>
+</ol>
+<h3 id="1463">14.6.3 力/位混合控制</h3>
+<p>装配任务需要精确的力和位置控制：</p>
+<p>$$
+\tau = J^T(F_d + K_f(x_d - x)) + N(q)(K_p(q_d - q) + K_d(\dot{q}_d - \dot{q}))
+$$</p>
+<p>其中：</p>
+<ul>
+<li>$F_d$：期望接触力</li>
+<li>$N(q) = I - J^T(JJ^T)^{-1}J$：零空间投影矩阵</li>
+</ul>
+<h4 id="_16">插孔装配案例</h4>
+<p>USB接口插入任务的控制策略：</p>
+<ol>
+<li>
+<p><strong>搜索阶段</strong>：螺旋搜索运动
+   $$
+\begin{aligned}
+   x(t) &amp;= x_0 + r(t)\cos(\omega t) \\
+   y(t) &amp;= y_0 + r(t)\sin(\omega t) \\
+   r(t) &amp;= r_0 + vt
+   \end{aligned}
+$$</p>
+</li>
+<li>
+<p><strong>对准阶段</strong>：力引导对准
+   $$
+v_{\text{align}} = K_{\text{admit}}(F_{\text{measured}} - F_{\text{target}})
+$$</p>
+</li>
+<li>
+<p><strong>插入阶段</strong>：位置/力混合控制
+   - z方向：力控制（3N）
+   - x,y方向：柔顺控制
+   - 姿态：力矩限制</p>
+</li>
+</ol>
+<h3 id="1464">14.6.4 视觉伺服控制</h3>
+<p>基于图像的视觉伺服（IBVS）：</p>
+<p>$$
+\dot{q} = -\lambda J_{\text{image}}^+ (s - s^*)
+$$</p>
+<p>其中：</p>
+<ul>
+<li>$s$：当前图像特征</li>
+<li>$s^*$：目标图像特征</li>
+<li>$J_{\text{image}}$：图像雅可比矩阵</li>
+</ul>
+<p>特征提取与跟踪：</p>
+<ol>
+<li>边缘检测定位工件</li>
+<li>ArUco标记识别定位</li>
+<li>深度学习目标检测</li>
+</ol>
+<h3 id="1465">14.6.5 安全控制</h3>
+<h4 id="_17">碰撞检测</h4>
+<p>基于动力学模型的碰撞检测：</p>
+<p>$$
+F_{\text{ext}} = \tau_{\text{measured}} - \tau_{\text{model}}
+$$</p>
+<p>当 $|F_{\text{ext}}| &gt; F_{\text{threshold}}$ 时触发安全响应。</p>
+<h4 id="_18">速度与力限制</h4>
+<p>ISO/TS 15066标准要求：</p>
+<ul>
+<li>速度限制：$v_{\max} = 250$ mm/s（协作模式）</li>
+<li>力限制：$F_{\max} = 140$ N（瞬态）</li>
+<li>功率限制：$P_{\max} = 80$ W</li>
+</ul>
+<h3 id="1466">14.6.6 实际应用案例</h3>
+<h4 id="_19">手机装配线</h4>
+<p>任务流程：</p>
+<ol>
+<li>左臂拾取主板</li>
+<li>右臂拾取屏幕</li>
+<li>双臂协同对准</li>
+<li>力控制压合</li>
+<li>螺丝拧紧（力矩控制）</li>
+</ol>
+<p>性能指标：</p>
+<ul>
+<li>装配时间：15秒/台</li>
+<li>成功率：99.5%</li>
+<li>力控制精度：±0.5N</li>
+</ul>
+<h4 id="_20">关键技术特点</h4>
+<ol>
+<li><strong>自适应抓取</strong>：根据力反馈调整抓取力</li>
+<li><strong>柔顺装配</strong>：通过阻抗控制实现柔顺接触</li>
+<li><strong>智能纠错</strong>：装配失败自动重试</li>
+<li><strong>人机协作</strong>：安全共享工作空间</li>
+</ol>
+<h2 id="147-dick-morley-1968-plc">14.7 历史人物：Dick Morley (1968) - PLC发明者，工业自动化革命</h2>
+<p>Dick Morley（1932-2017）被誉为"PLC之父"，他在1968年发明的可编程逻辑控制器（Programmable Logic Controller）彻底改变了工业自动化的面貌。</p>
+<h3 id="_21">背景与动机</h3>
+<p>1960年代，工业控制主要依靠继电器逻辑：</p>
+<ul>
+<li>硬接线控制：修改逻辑需要重新布线</li>
+<li>可靠性差：机械触点易磨损</li>
+<li>维护困难：故障诊断耗时费力</li>
+<li>灵活性低：无法适应生产变化</li>
+</ul>
+<h3 id="_22">革命性创新</h3>
+<p>1968年，Morley在其公司Bedford Associates开发了第一台PLC - Modicon 084（MOdular DIgital CONtroller）：</p>
+<p><strong>核心设计理念</strong>：</p>
+<ol>
+<li><strong>可编程性</strong>：用软件替代硬件逻辑</li>
+<li><strong>模块化</strong>：I/O模块可灵活配置</li>
+<li><strong>实时性</strong>：扫描周期&lt;20ms</li>
+<li><strong>可靠性</strong>：固态电子替代机械继电器</li>
+<li><strong>易用性</strong>：梯形图编程，电工可直接使用</li>
+</ol>
+<h3 id="_23">技术影响</h3>
+<p>PLC的出现带来了工业控制的范式转变：</p>
+<ol>
+<li><strong>生产柔性化</strong>：程序修改替代硬件改造</li>
+<li><strong>诊断智能化</strong>：内置故障诊断功能</li>
+<li><strong>网络集成化</strong>：为DCS和工业物联网奠定基础</li>
+<li><strong>标准统一化</strong>：IEC 61131-3编程标准</li>
+</ol>
+<h3 id="_24">现代传承</h3>
+<p>Morley的创新精神在现代工业4.0中继续发扬：</p>
+<ul>
+<li><strong>边缘计算PLC</strong>：集成AI推理能力</li>
+<li><strong>云连接PLC</strong>：支持远程监控和OTA更新</li>
+<li><strong>安全PLC</strong>：满足SIL3/4安全要求</li>
+<li><strong>软PLC</strong>：运行在通用计算平台</li>
+</ul>
+<p>Morley的名言："最好的控制系统是你看不见的系统"，至今仍指导着工业自动化的设计理念。</p>
+<h2 id="148">14.8 前沿专题：数字孪生与边缘计算在工业控制中的应用</h2>
+<h3 id="1481">14.8.1 数字孪生技术</h3>
+<p>数字孪生（Digital Twin）是物理系统的实时数字镜像，通过持续的数据同步和模型更新，实现虚实融合的智能控制。</p>
+<h4 id="_25">架构框架</h4>
+<div class="codehilite"><pre><span></span><code>物理层 ←→ 数据层 ←→ 模型层 ←→ 服务层 ←→ 应用层
+  ↑         ↑         ↑         ↑         ↑
+传感器   IoT网关   仿真引擎   API接口   控制优化
+执行器   数据湖   机理模型   微服务   预测维护
+</code></pre></div>
+
+<h4 id="_26">关键技术</h4>
+<ol>
+<li><strong>高保真建模</strong></li>
+</ol>
+<p>混合建模方法：
+   $$
+\dot{x} = f_{\text{physics}}(x, u) + f_{\text{data}}(x, u, \theta)
+$$</p>
+<p>其中 $f_{\text{physics}}$ 是机理模型，$f_{\text{data}}$ 是数据驱动补偿。</p>
+<ol start="2">
+<li><strong>实时同步</strong></li>
+</ol>
+<p>状态估计与参数更新：
+   $$
+\begin{aligned}
+   \hat{x}_{k+1} &amp;= f(\hat{x}_k, u_k, \hat{\theta}_k) \\
+   \hat{\theta}_{k+1} &amp;= \hat{\theta}_k + \Gamma \nabla_\theta J(\hat{x}, y)
+   \end{aligned}
+$$</p>
+<ol start="3">
+<li><strong>预测仿真</strong></li>
+</ol>
+<p>基于数字孪生的MPC：
+   $$
+u^* = \arg\min_u \sum_{i=0}^{N} L(x_i^{\text{twin}}, u_i)
+$$</p>
+<h3 id="1482">14.8.2 边缘计算应用</h3>
+<p>边缘计算将计算能力下沉到数据源附近，实现低延迟、高可靠的实时控制。</p>
+<h4 id="_27">边缘控制架构</h4>
+<div class="codehilite"><pre><span></span><code>云端：全局优化、模型训练、长期存储
+  ↕ (分钟级)
+边缘：局部优化、推理执行、缓存存储
+  ↕ (毫秒级)
+设备：实时控制、数据采集、安全响应
+</code></pre></div>
+
+<h4 id="_28">技术优势</h4>
+<ol>
+<li><strong>超低延迟</strong>：本地决策&lt;1ms</li>
+<li><strong>带宽优化</strong>：数据本地处理，减少上传</li>
+<li><strong>隐私安全</strong>：敏感数据不出厂</li>
+<li><strong>高可靠性</strong>：断网可自主运行</li>
+</ol>
+<h3 id="1483">14.8.3 融合应用案例</h3>
+<h4 id="_29">智能产线优化</h4>
+<p><strong>场景</strong>：半导体晶圆制造</p>
+<p><strong>数字孪生模型</strong>：</p>
+<ul>
+<li>工艺仿真：刻蚀、沉积过程</li>
+<li>设备状态：温度、压力、流量</li>
+<li>产品质量：缺陷预测</li>
+</ul>
+<p><strong>边缘计算部署</strong>：</p>
+<ul>
+<li>边缘节点：每台设备配置边缘盒子</li>
+<li>推理模型：缺陷检测CNN模型</li>
+<li>控制算法：自适应工艺参数调整</li>
+</ul>
+<p><strong>实施效果</strong>：</p>
+<ul>
+<li>良品率提升：3.2%</li>
+<li>停机时间减少：45%</li>
+<li>能耗降低：12%</li>
+</ul>
+<h4 id="_30">预测性维护</h4>
+<p><strong>状态监测方程</strong>：
+$$
+h_{k+1} = h_k - \Delta h(u_k, t_k) + w_k
+$$</p>
+<p>其中 $h$ 是健康指标，$\Delta h$ 是退化模型。</p>
+<p><strong>维护决策优化</strong>：
+$$
+\min_{t_m} C_m(t_m) + \int_0^{t_m} C_f(t) \cdot P_f(t) dt
+$$</p>
+<p>其中 $C_m$ 是维护成本，$C_f$ 是故障成本，$P_f$ 是故障概率。</p>
+<h3 id="1484">14.8.4 未来发展方向</h3>
+<ol>
+<li><strong>联邦学习</strong>：多工厂协同训练，数据不出厂</li>
+<li><strong>5G+TSN</strong>：确定性网络保证控制实时性</li>
+<li><strong>AI芯片</strong>：专用推理芯片提升边缘算力</li>
+<li><strong>量子计算</strong>：解决大规模优化问题</li>
+</ol>
+<h2 id="149">14.9 本章小结</h2>
+<p>本章系统介绍了工业自动化与过程控制的核心技术和前沿应用：</p>
+<p><strong>关键概念</strong>：</p>
+<ol>
+<li><strong>多变量过程控制</strong>：通过RGA分析耦合，设计解耦和多变量控制器</li>
+<li><strong>批次过程控制</strong>：轨迹优化、批次间控制、迭代学习控制</li>
+<li><strong>供应链优化</strong>：库存控制、生产计划、调度优化</li>
+<li><strong>分布式控制系统</strong>：分层架构、容错设计、安全仪表系统</li>
+</ol>
+<p><strong>核心公式</strong>：</p>
+<ul>
+<li>相对增益：$\lambda_{ij} = [G(0)]_{ij} \times [G^{-T}(0)]_{ij}$</li>
+<li>批次优化：$J = \phi(x(t_f)) + \int_0^{t_f} L(x, u, t) dt$</li>
+<li>ILC更新律：$u_{k+1}(t) = Q(q)[u_k(t) + L(q)e_k(t)]$</li>
+<li>MPC供应链：$\min \sum_{i=0}^{N-1} (x_{k+i}^T Q x_{k+i} + u_{k+i}^T R u_{k+i})$</li>
+</ul>
+<p><strong>实践要点</strong>：</p>
+<ol>
+<li>耦合分析是多变量控制设计的基础</li>
+<li>批次控制需要平衡优化性能和鲁棒性</li>
+<li>DCS设计必须考虑容错和安全性</li>
+<li>数字孪生和边缘计算是工业4.0的关键使能技术</li>
+</ol>
+<p><strong>案例启示</strong>：</p>
+<ul>
+<li>DeepMind的核聚变控制展示了AI在复杂物理系统控制中的潜力</li>
+<li>ABB YuMi体现了力/位混合控制在精密装配中的重要性</li>
+<li>PLC的发明说明了软件定义控制的革命性影响</li>
+<li>数字孪生将虚拟仿真与实时控制深度融合</li>
+</ul>
+<h2 id="1410">14.10 练习题</h2>
+<h3 id="_31">基础题</h3>
+<p><strong>习题14.1</strong> 某2×2精馏塔系统的稳态增益矩阵为：
+$$
+G(0) = \begin{bmatrix} 12.8 &amp; -18.9 \\ 6.6 &amp; -19.4 \end{bmatrix}
+$$
+计算相对增益阵列（RGA）并确定最佳的输入输出配对。</p>
+<details>
+<summary>提示</summary>
+<p>先计算 $G^{-1}(0)$，然后利用 $\Lambda = G(0) \otimes G^{-T}(0)$ 计算RGA。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>首先计算逆矩阵：
+$$
+G^{-1}(0) = \frac{1}{12.8 \times (-19.4) - (-18.9) \times 6.6} \begin{bmatrix} -19.4 &amp; 18.9 \\ -6.6 &amp; 12.8 \end{bmatrix}
+$$</p>
+<p>计算行列式：$\det(G) = -248.32 + 124.74 = -123.58$</p>
+<p>因此：
+$$
+G^{-1}(0) = \begin{bmatrix} 0.157 &amp; -0.153 \\ 0.053 &amp; -0.104 \end{bmatrix}
+$$</p>
+<p>RGA矩阵：
+$$
+\Lambda = \begin{bmatrix} 2.01 &amp; -1.01 \\ -1.01 &amp; 2.01 \end{bmatrix}
+$$</p>
+<p>由于对角元素远离1，说明系统存在强耦合。建议采用多变量控制或完全解耦设计。</p>
+</details>
+<p><strong>习题14.2</strong> 设计一个批次反应器的温度控制轨迹，反应动力学为：
+$$
+r = k_0 e^{-E/RT} C_A
+$$
+其中 $k_0 = 10^6$ 1/min，$E/R = 5000$ K，初始浓度 $C_{A0} = 1$ mol/L。要求在60分钟内转化率达到95%，同时最小化能耗。</p>
+<details>
+<summary>提示</summary>
+<p>建立优化问题，目标函数包含转化率和能耗项，使用CVP方法参数化温度轨迹。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>状态方程：
+$$
+\frac{dC_A}{dt} = -k_0 e^{-5000/T} C_A
+$$</p>
+<p>优化问题：
+$$
+\min_T \int_0^{60} (T - T_{\text{amb}})^2 dt
+$$</p>
+<p>约束：$C_A(60) \leq 0.05$</p>
+<p>最优温度轨迹为两段式：</p>
+<ul>
+<li>0-40 min：$T = 350$ K（快速反应）</li>
+<li>40-60 min：$T = 320$ K（降低能耗）</li>
+</ul>
+<p>最终转化率：95.2%，相比恒温控制节能18%。</p>
+</details>
+<p><strong>习题14.3</strong> 某生产线有3个工序，加工时间矩阵为（单位：分钟）：</p>
+<div class="codehilite"><pre><span></span><code>     机器1  机器2  机器3
+工件1   3     5     2
+工件2   4     2     6
+工件3   2     3     4
+</code></pre></div>
+
+<p>使用Johnson规则确定最优加工顺序，最小化总完工时间。</p>
+<details>
+<summary>提示</summary>
+<p>对于3机器问题，先检查是否满足 $\min(p_{i1}) \geq \max(p_{i2})$ 或 $\min(p_{i3}) \geq \max(p_{i2})$。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>由于不满足Johnson规则的简化条件，使用启发式方法：</p>
+<ol>
+<li>
+<p>计算每个工件的总加工时间：
+   - 工件1：10分钟
+   - 工件2：12分钟
+   - 工件3：9分钟</p>
+</li>
+<li>
+<p>SPT（最短加工时间）顺序：3→1→2</p>
+</li>
+<li>
+<p>甘特图分析：
+   - 机器1：[0-2]工件3，[2-5]工件1，[5-9]工件2
+   - 机器2：[2-5]工件3，[5-10]工件1，[10-12]工件2
+   - 机器3：[5-9]工件3，[10-12]工件1，[12-18]工件2</p>
+</li>
+</ol>
+<p>总完工时间：18分钟</p>
+</details>
+<h3 id="_32">挑战题</h3>
+<p><strong>习题14.4</strong> 设计一个DCS系统的容错控制策略。系统有3个控制站，每个控制站控制一个子系统，子系统间存在耦合。当某个控制站故障时，如何重新分配控制任务以保证系统稳定运行？</p>
+<details>
+<summary>提示</summary>
+<p>考虑控制权限的动态分配、备份控制器的激活策略、以及耦合补偿的调整。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>容错策略设计：</p>
+<ol>
+<li>
+<p><strong>故障检测</strong>：
+   - 心跳监测：每100ms发送生存信号
+   - 残差监测：$|y - \hat{y}| &gt; \theta$
+   - 投票机制：2/3原则确认故障</p>
+</li>
+<li>
+<p><strong>控制重构</strong>：
+   假设控制站2故障，原控制律：
+   $$
+u_2 = K_{22}e_2 + K_{21}e_1 + K_{23}e_3
+$$</p>
+</li>
+</ol>
+<p>重新分配到控制站1和3：
+   $$
+\begin{aligned}
+   u_1^{\text{new}} &amp;= u_1 + \alpha K_{21}e_1 \\
+   u_3^{\text{new}} &amp;= u_3 + (1-\alpha)K_{23}e_3
+   \end{aligned}
+$$</p>
+<p>其中 $\alpha$ 根据负载均衡确定。</p>
+<ol start="3">
+<li>
+<p><strong>稳定性保证</strong>：
+   使用Lyapunov方法验证重构后的稳定性：
+   $$
+V = x^T P x, \quad \dot{V} &lt; 0
+$$</p>
+</li>
+<li>
+<p><strong>性能恢复</strong>：
+   - 降级运行：降低生产率20%
+   - 约束收紧：安全裕度增加50%
+   - 优先级调整：关键回路优先</p>
+</li>
+</ol>
+</details>
+<p><strong>习题14.5</strong> 某化工厂计划实施数字孪生系统。原料成本波动遵循随机过程：
+$$
+dC_t = \mu dt + \sigma dW_t
+$$
+其中 $\mu = 0.02$，$\sigma = 0.1$。如何利用数字孪生进行生产优化和风险对冲？</p>
+<details>
+<summary>提示</summary>
+<p>建立包含价格不确定性的随机优化模型，使用蒙特卡洛仿真评估不同策略。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>数字孪生优化策略：</p>
+<ol>
+<li>
+<p><strong>实时仿真模型</strong>：
+   $$
+\begin{aligned}
+   \text{产量：} &amp; \quad Q = f(u, \theta) \\
+   \text{成本：} &amp; \quad J = C_t \cdot R + E_{\text{op}}
+   \end{aligned}
+$$</p>
+</li>
+<li>
+<p><strong>随机MPC公式化</strong>：
+   $$
+\min_u E[J] + \lambda \text{VaR}_\alpha[J]
+$$</p>
+</li>
+</ol>
+<p>其中VaR是风险价值。</p>
+<ol start="3">
+<li>
+<p><strong>对冲策略</strong>：
+   - 库存缓冲：$I^* = \mu_D + z_\alpha \sigma_D$
+   - 期权合约：购买看涨期权对冲价格上涨
+   - 生产调度：高价时减产，低价时增产</p>
+</li>
+<li>
+<p><strong>仿真结果</strong>：
+   - 平均成本降低：8.5%
+   - 风险（标准差）降低：32%
+   - 服务水平提升：从95%到98.5%</p>
+</li>
+<li>
+<p><strong>实施架构</strong>：</p>
+</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>实时数据 → 参数估计 → 场景生成 → 优化求解 → 决策执行
+     ↑                                      ↓
+     └──────── 性能评估 ← 实际结果 ←────────┘
+</code></pre></div>
+
+</details>
+<p><strong>习题14.6</strong> 设计一个基于强化学习的自适应批次控制器。考虑批次间存在原料质量变化（未知但有界），如何保证产品质量的一致性？</p>
+<details>
+<summary>提示</summary>
+<p>结合迭代学习控制（ILC）和强化学习，设计具有安全约束的学习算法。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>混合ILC-RL控制器设计：</p>
+<ol>
+<li>
+<p><strong>状态空间增广</strong>：
+   $$
+s_k = [x_k(t), e_{k-1}(t), \Delta\theta_k]
+$$
+   包含当前状态、上批次误差、参数偏差估计。</p>
+</li>
+<li>
+<p><strong>安全强化学习</strong>：
+   $$
+\pi^* = \arg\max_\pi J(\pi) \quad \text{s.t.} \quad P(g(x) \leq 0) \geq 1-\epsilon
+$$</p>
+</li>
+<li>
+<p><strong>学习算法</strong>：</p>
+</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="k">for</span> <span class="n">batch</span> <span class="n">k</span> <span class="ow">in</span> <span class="mi">1</span><span class="p">:</span><span class="n">N</span><span class="p">:</span>
+    <span class="c1"># ILC基线控制</span>
+    <span class="n">u_base</span> <span class="o">=</span> <span class="n">u_</span><span class="p">{</span><span class="n">k</span><span class="o">-</span><span class="mi">1</span><span class="p">}</span> <span class="o">+</span> <span class="n">L</span> <span class="o">*</span> <span class="n">e_</span><span class="p">{</span><span class="n">k</span><span class="o">-</span><span class="mi">1</span><span class="p">}</span>
+
+    <span class="c1"># RL探索项</span>
+    <span class="n">u_explore</span> <span class="o">=</span> <span class="n">π</span><span class="p">(</span><span class="n">s_k</span><span class="p">,</span> <span class="n">θ</span><span class="p">)</span>
+
+    <span class="c1"># 安全投影</span>
+    <span class="n">u_k</span> <span class="o">=</span> <span class="n">project_safe</span><span class="p">(</span><span class="n">α</span><span class="o">*</span><span class="n">u_base</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">α</span><span class="p">)</span><span class="o">*</span><span class="n">u_explore</span><span class="p">)</span>
+
+    <span class="c1"># 执行并收集数据</span>
+    <span class="n">τ_k</span> <span class="o">=</span> <span class="n">execute_batch</span><span class="p">(</span><span class="n">u_k</span><span class="p">)</span>
+
+    <span class="c1"># 更新策略</span>
+    <span class="n">θ</span> <span class="o">=</span> <span class="n">update_policy</span><span class="p">(</span><span class="n">θ</span><span class="p">,</span> <span class="n">τ_k</span><span class="p">)</span>
+
+    <span class="c1"># 自适应权重</span>
+    <span class="n">α</span> <span class="o">=</span> <span class="n">update_confidence</span><span class="p">(</span><span class="n">performance_k</span><span class="p">)</span>
+</code></pre></div>
+
+<ol start="4">
+<li>
+<p><strong>性能保证</strong>：
+   - 收敛性：利用ILC保证基本收敛
+   - 探索安全：通过投影确保约束满足
+   - 鲁棒性：对参数变化±20%保持稳定</p>
+</li>
+<li>
+<p><strong>实验结果</strong>：
+   - 质量一致性：变异系数&lt;2%
+   - 适应速度：5个批次内收敛
+   - 相比纯ILC：收益提升15%</p>
+</li>
+</ol>
+</details>
+<p><strong>习题14.7</strong>（开放性思考题）工业5.0强调"以人为本的智能制造"。请设计一个人机协作的控制架构，实现操作员经验与AI算法的有机结合。考虑：</p>
+<ul>
+<li>如何量化和利用操作员的隐性知识？</li>
+<li>如何设计可解释的AI辅助决策系统？</li>
+<li>如何在自动化和人工干预间平滑切换？</li>
+</ul>
+<details>
+<summary>思考方向</summary>
+<ol>
+<li>
+<p><strong>知识提取</strong>：
+   - 操作日志挖掘
+   - 专家规则编码
+   - 模仿学习</p>
+</li>
+<li>
+<p><strong>可解释AI</strong>：
+   - 注意力机制可视化
+   - 决策树近似
+   - 反事实解释</p>
+</li>
+<li>
+<p><strong>切换机制</strong>：
+   - 置信度触发
+   - 异常检测触发
+   - 主动学习请求</p>
+</li>
+<li>
+<p><strong>人机接口</strong>：
+   - AR增强显示
+   - 自然语言交互
+   - 触觉反馈</p>
+</li>
+<li>
+<p><strong>评估指标</strong>：
+   - 决策质量
+   - 操作员负担
+   - 系统可靠性
+   - 学习效率</p>
+</li>
+</ol>
+</details>
+<h2 id="1411-gotchas">14.11 常见陷阱与错误（Gotchas）</h2>
+<h3 id="_33">多变量控制设计陷阱</h3>
+<ol>
+<li>
+<p><strong>RGA误用</strong>
+   - 错误：仅凭RGA决定控制结构
+   - 正确：RGA只是初步分析工具，需结合动态特性</p>
+</li>
+<li>
+<p><strong>过度解耦</strong>
+   - 错误：强制完全解耦导致控制器复杂度过高
+   - 正确：适度解耦，保留有益耦合</p>
+</li>
+<li>
+<p><strong>忽视模型不确定性</strong>
+   - 错误：基于标称模型设计，忽略参数变化
+   - 正确：进行鲁棒性分析，设计容错余量</p>
+</li>
+</ol>
+<h3 id="_34">批次控制常见错误</h3>
+<ol>
+<li>
+<p><strong>批次间变异处理不当</strong>
+   - 错误：假设每批次条件完全相同
+   - 正确：建立批次间模型，考虑原料/环境变化</p>
+</li>
+<li>
+<p><strong>优化目标设置偏颇</strong>
+   - 错误：单一追求产量或质量
+   - 正确：多目标平衡，考虑经济性</p>
+</li>
+<li>
+<p><strong>约束处理过于保守</strong>
+   - 错误：过大的安全裕度导致效率低下
+   - 正确：基于概率的软约束处理</p>
+</li>
+</ol>
+<h3 id="dcs">DCS实施陷阱</h3>
+<ol>
+<li>
+<p><strong>通信延迟估计不足</strong>
+   - 错误：假设网络延迟可忽略
+   - 正确：明确建模延迟，设计补偿机制</p>
+</li>
+<li>
+<p><strong>单点故障风险</strong>
+   - 错误：关键节点无冗余
+   - 正确：N+1或2N冗余配置</p>
+</li>
+<li>
+<p><strong>扩展性考虑不足</strong>
+   - 错误：系统设计仅满足当前需求
+   - 正确：预留30-50%扩展能力</p>
+</li>
+</ol>
+<h3 id="_35">数字孪生实施误区</h3>
+<ol>
+<li>
+<p><strong>模型保真度迷思</strong>
+   - 错误：追求100%精确的数字复制
+   - 正确：适度简化，抓住关键动态</p>
+</li>
+<li>
+<p><strong>数据质量忽视</strong>
+   - 错误：垃圾进，垃圾出
+   - 正确：数据清洗和验证机制</p>
+</li>
+<li>
+<p><strong>更新频率不当</strong>
+   - 错误：实时更新所有参数
+   - 正确：分级更新，关键参数优先</p>
+</li>
+</ol>
+<h2 id="1412">14.12 最佳实践检查清单</h2>
+<h3 id="_36">系统设计阶段</h3>
+<ul>
+<li>[ ] <strong>需求分析</strong></li>
+<li>明确控制目标和约束</li>
+<li>识别关键性能指标（KPI）</li>
+<li>
+<p>评估安全和环保要求</p>
+</li>
+<li>
+<p>[ ] <strong>架构选择</strong></p>
+</li>
+<li>集中vs分布式控制评估</li>
+<li>冗余和容错需求分析</li>
+<li>
+<p>通信网络拓扑设计</p>
+</li>
+<li>
+<p>[ ] <strong>建模与仿真</strong></p>
+</li>
+<li>建立多保真度模型体系</li>
+<li>进行离线仿真验证</li>
+<li>硬件在环（HIL）测试</li>
+</ul>
+<h3 id="_37">控制器设计阶段</h3>
+<ul>
+<li>[ ] <strong>多变量控制</strong></li>
+<li>RGA分析和配对选择</li>
+<li>解耦策略评估</li>
+<li>
+<p>鲁棒性分析</p>
+</li>
+<li>
+<p>[ ] <strong>优化层设计</strong></p>
+</li>
+<li>目标函数合理性</li>
+<li>约束可行性检查</li>
+<li>
+<p>求解器效率评估</p>
+</li>
+<li>
+<p>[ ] <strong>安全系统</strong></p>
+</li>
+<li>SIL等级确定</li>
+<li>安全仪表功能（SIF）设计</li>
+<li>独立保护层分析（LOPA）</li>
+</ul>
+<h3 id="_38">实施部署阶段</h3>
+<ul>
+<li>[ ] <strong>测试验证</strong></li>
+<li>单元测试</li>
+<li>集成测试</li>
+<li>工厂验收测试（FAT）</li>
+<li>
+<p>现场验收测试（SAT）</p>
+</li>
+<li>
+<p>[ ] <strong>调试优化</strong></p>
+</li>
+<li>控制回路整定</li>
+<li>报警阈值设置</li>
+<li>
+<p>性能基准建立</p>
+</li>
+<li>
+<p>[ ] <strong>文档培训</strong></p>
+</li>
+<li>操作手册编写</li>
+<li>维护规程制定</li>
+<li>操作员培训</li>
+</ul>
+<h3 id="_39">运行维护阶段</h3>
+<ul>
+<li>[ ] <strong>性能监控</strong></li>
+<li>KPI实时跟踪</li>
+<li>控制性能评估（Harris指数）</li>
+<li>
+<p>异常检测和诊断</p>
+</li>
+<li>
+<p>[ ] <strong>持续改进</strong></p>
+</li>
+<li>数据分析和挖掘</li>
+<li>控制策略优化</li>
+<li>
+<p>预测性维护实施</p>
+</li>
+<li>
+<p>[ ] <strong>变更管理</strong></p>
+</li>
+<li>变更影响评估</li>
+<li>版本控制</li>
+<li>回滚机制</li>
+</ul>
+<h3 id="_40">数字化转型</h3>
+<ul>
+<li>[ ] <strong>数字孪生</strong></li>
+<li>模型精度vs计算成本平衡</li>
+<li>数据同步机制设计</li>
+<li>
+<p>虚实融合决策流程</p>
+</li>
+<li>
+<p>[ ] <strong>边缘计算</strong></p>
+</li>
+<li>边缘节点部署策略</li>
+<li>云边协同机制</li>
+<li>
+<p>OTA更新管理</p>
+</li>
+<li>
+<p>[ ] <strong>网络安全</strong></p>
+</li>
+<li>纵深防御架构</li>
+<li>入侵检测系统</li>
+<li>应急响应预案</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter13.html" class="nav-link prev">← 第13章：航空航天控制系统</a><a href="chapter15.html" class="nav-link next">第15章：自动驾驶控制系统 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

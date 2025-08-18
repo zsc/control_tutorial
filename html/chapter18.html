@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第18章：学习与控制的结合</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">现代控制理论与应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：控制系统概述与数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：系统分析基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：经典控制器设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：状态空间方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：最优控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：卡尔曼滤波与随机控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：鲁棒控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：非线性控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：滑模控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：模型预测控制（MPC）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章：自适应控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：系统辨识</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章：航空航天控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章：工业自动化与过程控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章：自动驾驶控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章：机械臂与操作控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章：移动机器人与足式机器人控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter18.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第18章：学习与控制的结合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter19.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第19章：分布式与网络化控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter20.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第20章：量子控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter21.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第21章：工程实践与系统集成</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter22.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第22章：控制理论与强化学习的对比与融合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="18">第18章：学习与控制的结合</h1>
+<h2 id="_1">本章概述</h2>
+<p>传统控制理论依赖精确的数学模型和解析方法，而机器学习则通过数据驱动的方式处理复杂系统。本章探讨如何将两者优势结合，构建既具有理论保证又能处理复杂现实场景的智能控制系统。我们将介绍迭代学习控制、强化学习与最优控制的深层联系、基于学习的模型预测控制，以及神经网络控制器的验证方法。通过AlphaGo等案例，展示学习与控制结合的强大威力。</p>
+<h2 id="181-iterative-learning-control-ilc">18.1 迭代学习控制（Iterative Learning Control, ILC）</h2>
+<h3 id="1811">18.1.1 基本概念与动机</h3>
+<p>迭代学习控制是一种通过重复执行相同任务来改善控制性能的方法。与传统反馈控制不同，ILC利用前次迭代的完整轨迹信息来更新控制律，特别适合重复性任务。</p>
+<p>考虑一个需要在有限时间区间 $[0, T]$ 上重复执行的任务。第 $k$ 次迭代的系统动态为：</p>
+<p>$$\begin{cases}
+x_{k+1}(t) = f(x_k(t), u_k(t), t) \\
+y_k(t) = g(x_k(t), t) \\
+x_k(0) = x_0
+\end{cases}$$
+其中 $u_k(t)$ 是第 $k$ 次迭代的控制输入，目标是使输出 $y_k(t)$ 跟踪期望轨迹 $y_d(t)$。</p>
+<h3 id="1812-ilc">18.1.2 ILC更新律设计</h3>
+<h4 id="p">P型学习律</h4>
+<p>最简单的ILC更新律是P型（比例型）：
+$$u_{k+1}(t) = u_k(t) + \Gamma e_k(t)$$
+其中 $e_k(t) = y_d(t) - y_k(t)$ 是跟踪误差，$\Gamma$ 是学习增益矩阵。</p>
+<h4 id="d">D型学习律</h4>
+<p>D型（微分型）学习律利用误差的导数信息：
+$$u_{k+1}(t) = u_k(t) + \Gamma \dot{e}_k(t)$$
+这种方法对高频误差更敏感，可以更快地改善瞬态响应。</p>
+<h4 id="pd">PD型学习律</h4>
+<p>结合P型和D型的优点：
+$$u_{k+1}(t) = u_k(t) + \Gamma_p e_k(t) + \Gamma_d \dot{e}_k(t)$$</p>
+<h3 id="1813">18.1.3 收敛性分析</h3>
+<p>对于线性时不变系统：
+$$\begin{cases}
+\dot{x}_k(t) = Ax_k(t) + Bu_k(t) \\
+y_k(t) = Cx_k(t)
+\end{cases}$$
+使用P型学习律时，误差动态满足：
+$$e_{k+1}(t) = (I - \Gamma CB)e_k(t) + \text{高阶项}$$
+收敛条件是：
+$$\rho(I - \Gamma CB) &lt; 1$$
+其中 $\rho(\cdot)$ 表示谱半径。这要求学习增益的选择必须使系统矩阵的所有特征值都在单位圆内。</p>
+<h3 id="1814-ilc">18.1.4 鲁棒ILC设计</h3>
+<p>实际系统存在模型不确定性和扰动，需要设计鲁棒的ILC算法。考虑带有不确定性的系统：
+$$y_k(t) = G(q)[u_k(t)] + d_k(t)$$
+其中 $G(q)$ 是带有不确定性的传递算子，$d_k(t)$ 是重复性扰动。</p>
+<p>鲁棒ILC设计引入滤波器 $Q(q)$：
+$$u_{k+1}(t) = Q(q)[u_k(t)] + L(q)[e_k(t)]$$
+其中 $Q(q)$ 是鲁棒性滤波器（通常选择为低通滤波器），$L(q)$ 是学习滤波器。</p>
+<h3 id="1815">18.1.5 实际应用考虑</h3>
+<h4 id="_2">初始条件一致性</h4>
+<p>ILC要求每次迭代的初始条件相同或相近。实际中可以通过：</p>
+<ul>
+<li>设计复位控制器确保初始状态一致</li>
+<li>使用初始状态学习补偿初始误差</li>
+<li>采用λ-范数优化处理初始条件变化</li>
+</ul>
+<h4 id="_3">迭代域稳定性</h4>
+<p>除了时域稳定性，还需考虑迭代域稳定性：</p>
+<ul>
+<li>单调收敛：$|e_{k+1}| \leq \gamma |e_k|$，其中 $\gamma &lt; 1$</li>
+<li>渐近收敛：$\lim_{k→∞} e_k(t) = 0$</li>
+</ul>
+<h4 id="_4">存储与计算需求</h4>
+<p>ILC需要存储完整轨迹信息，对于高维系统或长时间任务，存储需求可能很大。解决方案包括：</p>
+<ul>
+<li>采样数据ILC：只在关键时刻更新</li>
+<li>基础函数参数化：用少量参数表示轨迹</li>
+<li>压缩感知技术：利用轨迹稀疏性</li>
+</ul>
+<h2 id="182">18.2 强化学习与最优控制的联系</h2>
+<h3 id="1821">18.2.1 数学框架的统一</h3>
+<p>强化学习（RL）和最优控制在数学本质上高度相关。考虑连续时间最优控制问题：
+$$J = \int_0^{\infty} e^{-\gamma t} r(x(t), u(t)) dt$$
+对应的Hamilton-Jacobi-Bellman (HJB)方程为：
+$$\gamma V(x) = \max_u \{r(x,u) + \nabla_x V(x)^T f(x,u)\}$$
+在RL框架下，这对应于连续时间的Bellman方程：
+$$\gamma V(x) = \max_a \{r(x,a) + \mathbb{E}[\nabla_x V \cdot \dot{x}|x,a]\}$$
+两者的核心都是求解值函数 $V(x)$ 和最优策略 $\pi^*(x)$。</p>
+<h3 id="1822">18.2.2 方法论对比</h3>
+<p>| 方面 | 最优控制 | 强化学习 |</p>
+<table>
+<thead>
+<tr>
+<th>方面</th>
+<th>最优控制</th>
+<th>强化学习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型要求</td>
+<td>需要精确模型 $f(x,u)$</td>
+<td>无需模型，通过交互学习</td>
+</tr>
+<tr>
+<td>求解方法</td>
+<td>解析/数值求解HJB/Riccati</td>
+<td>值迭代/策略梯度/Actor-Critic</td>
+</tr>
+<tr>
+<td>收敛保证</td>
+<td>理论保证收敛到最优</td>
+<td>渐近收敛，依赖于探索</td>
+</tr>
+<tr>
+<td>计算复杂度</td>
+<td>维数灾难（状态维度）</td>
+<td>样本复杂度高</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>简单动态，凸优化问题</td>
+<td>复杂环境，非线性系统</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1823">18.2.3 线性二次问题的桥梁</h3>
+<p>线性二次调节器（LQR）问题展示了两种方法的深刻联系。对于系统：
+$$\dot{x} = Ax + Bu$$
+代价函数：
+$$J = \int_0^{\infty} (x^TQx + u^TRu) dt$$
+最优控制解通过代数Riccati方程获得：
+$$A^TP + PA - PBR^{-1}B^TP + Q = 0$$
+$$u^* = -R^{-1}B^TPx$$
+在RL框架下，可以通过策略迭代求解：</p>
+<ol>
+<li><strong>策略评估</strong>：给定策略 $K_k$，求解Lyapunov方程得到值函数</li>
+<li><strong>策略改进</strong>：$K_{k+1} = R^{-1}B^TP_k$</li>
+</ol>
+<p>两种方法在LQR问题上等价，但RL方法不需要知道系统矩阵 $A, B$。</p>
+<h3 id="1824">18.2.4 函数逼近与深度强化学习</h3>
+<p>当状态空间高维或连续时，需要使用函数逼近。深度强化学习使用神经网络逼近值函数或策略：
+$$V(x) \approx V_{\theta}(x) = \text{NeuralNetwork}(x; \theta)$$
+这带来了新的挑战：</p>
+<ul>
+<li><strong>逼近误差</strong>：函数逼近引入的误差可能破坏收敛性</li>
+<li><strong>稳定性丧失</strong>：不当的网络结构可能导致控制不稳定</li>
+<li><strong>样本效率</strong>：深度网络需要大量样本才能有效学习</li>
+</ul>
+<h3 id="1825">18.2.5 探索与利用的权衡</h3>
+<p>最优控制假设模型已知，无需探索。而RL必须平衡探索（收集信息）和利用（优化性能）：</p>
+<ul>
+<li><strong>ε-贪婪策略</strong>：以概率ε选择随机动作</li>
+<li><strong>高斯噪声探索</strong>：$u = \pi(x) + \mathcal{N}(0, \sigma^2)$</li>
+<li><strong>Thompson采样</strong>：基于后验分布的不确定性进行探索</li>
+<li><strong>好奇心驱动</strong>：通过内在奖励鼓励探索未知状态</li>
+</ul>
+<p>控制理论可以指导探索策略设计：</p>
+<ul>
+<li>使用持续激励条件确保参数可辨识性</li>
+<li>利用可控性格拉姆矩阵评估状态空间覆盖</li>
+<li>基于信息论的主动探索（最大化信息增益）</li>
+</ul>
+<h2 id="183">18.3 基于学习的模型预测控制</h2>
+<h3 id="1831-mpc">18.3.1 学习增强的MPC框架</h3>
+<p>传统MPC依赖精确模型，而实际系统模型往往不完美。基于学习的MPC通过数据改善模型和控制性能：</p>
+<div class="codehilite"><pre><span></span><code>     ┌─────────────┐
+     │  环境/系统  │
+     └──────┬──────┘
+            │ 数据 (x,u,x&#39;)
+            ▼
+     ┌─────────────┐
+     │  模型学习   │ ← 高斯过程/神经网络
+     └──────┬──────┘
+            │ 预测模型
+            ▼
+     ┌─────────────┐
+     │   MPC优化   │
+     │ min J(x,u)  │
+     │ s.t. 约束   │
+     └──────┬──────┘
+            │ 最优控制
+            ▼
+     返回到系统
+</code></pre></div>
+
+<h3 id="1832-mpc-gp-mpc">18.3.2 高斯过程MPC (GP-MPC)</h3>
+<p>高斯过程提供了模型不确定性的概率表示，特别适合MPC：</p>
+<p>系统模型：
+$$x_{t+1} = f(x_t, u_t) + w_t$$
+其中 $f$ 未知，使用GP建模：
+$$f \sim \mathcal{GP}(\mu(x,u), k(x,u,x',u'))$$
+GP提供预测均值和方差：
+$$\mu_{t+1} = \mu(x_t, u_t)$$
+$$\sigma_{t+1}^2 = k(x_t,u_t,x_t,u_t) + \sigma_n^2$$
+鲁棒MPC公式化：
+$$\begin{aligned}
+\min_{u_0,...,u_{N-1}} &amp; \sum_{t=0}^{N-1} l(x_t, u_t) + V_f(x_N) \\
+\text{s.t. } &amp; x_{t+1} = \mu(x_t, u_t) \\
+&amp; g(x_t) + \beta \sigma_t \leq 0 \quad \text{(概率约束)}
+\end{aligned}$$
+其中 $\beta$ 控制约束满足的置信度。</p>
+<h3 id="1833">18.3.3 神经网络动态模型</h3>
+<p>深度神经网络可以学习复杂的非线性动态：
+$$x_{t+1} = f_{\theta}(x_t, u_t) = \text{DNN}([x_t; u_t]; \theta)$$
+训练目标：
+$$\theta^* = \arg\min_{\theta} \sum_{i=1}^{N} |x_{i+1} - f_{\theta}(x_i, u_i)|^2 + \lambda |\theta|^2$$
+挑战与解决方案：</p>
+<ul>
+<li><strong>泛化能力</strong>：使用集成模型或贝叶斯神经网络量化不确定性</li>
+<li><strong>物理一致性</strong>：引入物理约束的损失项或架构设计</li>
+<li><strong>可微分性</strong>：确保模型可微以支持基于梯度的MPC求解</li>
+</ul>
+<h3 id="1834">18.3.4 残差学习与混合模型</h3>
+<p>结合物理模型和学习模型的优势：
+$$x_{t+1} = f_{\text{nom}}(x_t, u_t) + f_{\text{res}}(x_t, u_t)$$
+其中：</p>
+<ul>
+<li>$f_{\text{nom}}$：基于物理的标称模型（可能简化或不准确）</li>
+<li>$f_{\text{res}}$：学习的残差模型，补偿模型误差</li>
+</ul>
+<p>优点：</p>
+<ul>
+<li>保留物理直觉和结构</li>
+<li>减少学习负担</li>
+<li>提高泛化能力</li>
+<li>更好的样本效率</li>
+</ul>
+<h3 id="1835">18.3.5 在线学习与自适应</h3>
+<p>实时更新模型以应对系统变化：</p>
+<h4 id="rls">递归最小二乘（RLS）更新</h4>
+<p>对于线性参数化模型：
+$$P_{t+1} = P_t - \frac{P_t \phi_t \phi_t^T P_t}{\lambda + \phi_t^T P_t \phi_t}$$
+$$\theta_{t+1} = \theta_t + P_{t+1} \phi_t (y_{t+1} - \phi_t^T \theta_t)$$</p>
+<h4 id="_5">在线高斯过程</h4>
+<p>使用稀疏GP或局部GP模型实现在线更新：</p>
+<ul>
+<li>滑动窗口：只保留最近的数据点</li>
+<li>诱导点方法：选择代表性数据点</li>
+<li>局部模型：在当前状态附近构建局部GP</li>
+</ul>
+<h2 id="184">18.4 神经网络控制器的验证</h2>
+<h3 id="1841">18.4.1 验证的必要性与挑战</h3>
+<p>神经网络控制器在复杂任务上表现出色，但其黑箱特性带来安全隐患：</p>
+<ul>
+<li><strong>不可解释性</strong>：难以理解决策逻辑</li>
+<li><strong>脆弱性</strong>：对输入扰动敏感</li>
+<li><strong>无保证</strong>：缺乏稳定性和性能的理论保证</li>
+</ul>
+<p>验证目标：</p>
+<ol>
+<li><strong>稳定性验证</strong>：证明闭环系统稳定</li>
+<li><strong>安全性验证</strong>：确保状态始终在安全区域内</li>
+<li><strong>鲁棒性验证</strong>：对扰动和不确定性的容忍度</li>
+<li><strong>性能验证</strong>：满足性能指标要求</li>
+</ol>
+<h3 id="1842-lyapunov">18.4.2 基于Lyapunov的验证方法</h3>
+<p>寻找Lyapunov函数证明神经网络控制器的稳定性：</p>
+<p>对于系统 $\dot{x} = f(x, \pi_{\theta}(x))$，寻找 $V(x)$ 满足：</p>
+<ol>
+<li>$V(x) &gt; 0, \forall x \neq 0$</li>
+<li>$V(0) = 0$</li>
+<li>$\dot{V}(x) = \nabla V^T f(x, \pi_{\theta}(x)) &lt; 0$</li>
+</ol>
+<p>方法：</p>
+<ul>
+<li><strong>SOS（Sum-of-Squares）编程</strong>：将Lyapunov条件转化为半定规划</li>
+<li><strong>神经Lyapunov函数</strong>：同时学习控制器和Lyapunov函数</li>
+<li><strong>反例引导</strong>：通过反例迭代改进Lyapunov候选</li>
+</ul>
+<h3 id="1843">18.4.3 可达性分析</h3>
+<p>计算系统在神经网络控制下的可达集：</p>
+<p>前向可达集：
+$$\mathcal{R}_t = \{x(t) | x(0) \in \mathcal{X}_0, u(s) = \pi_{\theta}(x(s)), s \in [0,t]\}$$
+方法：</p>
+<ul>
+<li><strong>区间分析</strong>：使用区间算术传播不确定性</li>
+<li><strong>多面体方法</strong>：用多面体过近似可达集</li>
+<li><strong>Hamilton-Jacobi可达性</strong>：求解HJ偏微分方程</li>
+</ul>
+<h3 id="1844">18.4.4 形式化验证技术</h3>
+<h4 id="smtsatisfiability-modulo-theories">SMT（Satisfiability Modulo Theories）求解</h4>
+<p>将验证问题编码为逻辑公式：
+$$\forall x \in \mathcal{X}_{\text{safe}}: \pi_{\theta}(x) \in \mathcal{U}_{\text{safe}} \land f(x, \pi_{\theta}(x)) \in \mathcal{X}_{\text{safe}}$$
+使用SMT求解器（如Z3）验证或找到反例。</p>
+<h4 id="_6">抽象解释</h4>
+<p>构建神经网络的抽象域，过近似网络行为：</p>
+<ul>
+<li><strong>区间抽象</strong>：每个神经元输出的区间边界</li>
+<li><strong>多面体抽象</strong>：线性约束描述激活模式</li>
+<li><strong>Zonotope抽象</strong>：仿射变换的紧凑表示</li>
+</ul>
+<h3 id="1845">18.4.5 验证感知的训练</h3>
+<p>在训练过程中考虑验证目标：
+$$\mathcal{L} = \mathcal{L}_{\text{task}} + \lambda_{\text{verify}} \mathcal{L}_{\text{verify}}$$
+其中验证损失可以是：</p>
+<ul>
+<li><strong>Lyapunov损失</strong>：$\mathcal{L}_{\text{verify}} = \max(0, \dot{V}(x))$</li>
+<li><strong>障碍函数损失</strong>：确保状态远离不安全区域</li>
+<li><strong>鲁棒性损失</strong>：最小化对抗扰动的影响</li>
+</ul>
+<h2 id="185-alphago">18.5 案例研究：AlphaGo的蒙特卡洛树搜索与价值网络</h2>
+<h3 id="1851">18.5.1 问题设定与挑战</h3>
+<p>围棋的复杂性：</p>
+<ul>
+<li>状态空间：~$10^{170}$ 种可能的棋盘配置</li>
+<li>分支因子：平均每步有~250种合法走法</li>
+<li>游戏长度：平均~150步</li>
+</ul>
+<p>传统方法的局限：</p>
+<ul>
+<li>完全搜索不可行（计算复杂度太高）</li>
+<li>手工特征难以捕捉围棋的复杂模式</li>
+<li>传统评估函数难以准确评估局面</li>
+</ul>
+<h3 id="1852-alphago">18.5.2 AlphaGo的架构设计</h3>
+<p>AlphaGo结合了深度学习和树搜索，体现了学习与控制的完美结合：</p>
+<div class="codehilite"><pre><span></span><code>策略网络 p_σ(a|s) ──┐
+                    ├──→ MCTS ──→ 选择动作
+价值网络 v_θ(s) ────┘     ↑
+                         │
+                    快速走子策略 p_π
+</code></pre></div>
+
+<p>关键组件：</p>
+<ol>
+<li><strong>策略网络</strong>：预测专家走法的概率分布</li>
+<li><strong>价值网络</strong>：评估棋盘局面的胜率</li>
+<li><strong>MCTS</strong>：结合网络输出进行树搜索</li>
+<li><strong>快速走子</strong>：轻量级策略用于模拟</li>
+</ol>
+<h3 id="1853-mcts">18.5.3 蒙特卡洛树搜索（MCTS）算法</h3>
+<p>MCTS通过模拟来评估动作的价值，是一种在线规划方法：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># MCTS的四个阶段</span>
+<span class="k">def</span> <span class="nf">mcts_iteration</span><span class="p">(</span><span class="n">root</span><span class="p">):</span>
+    <span class="c1"># 1. 选择（Selection）</span>
+    <span class="n">node</span> <span class="o">=</span> <span class="n">root</span>
+    <span class="k">while</span> <span class="n">node</span><span class="o">.</span><span class="n">is_fully_expanded</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">node</span><span class="o">.</span><span class="n">is_terminal</span><span class="p">():</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">select_child</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>  <span class="c1"># 使用UCB公式</span>
+
+    <span class="c1"># 2. 扩展（Expansion）</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">node</span><span class="o">.</span><span class="n">is_terminal</span><span class="p">():</span>
+        <span class="n">child</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">expand</span><span class="p">()</span>  <span class="c1"># 添加新子节点</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">child</span>
+
+    <span class="c1"># 3. 模拟（Simulation）</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="n">rollout</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>  <span class="c1"># 使用快速策略模拟到终局</span>
+
+    <span class="c1"># 4. 回传（Backpropagation）</span>
+    <span class="k">while</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">node</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>  <span class="c1"># 更新访问次数和价值估计</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">parent</span>
+</code></pre></div>
+
+<p>UCB（Upper Confidence Bound）选择公式：
+$$a^* = \arg\max_a \left( Q(s,a) + c \sqrt{\frac{\ln N(s)}{N(s,a)}} \right)$$
+其中：</p>
+<ul>
+<li>$Q(s,a)$：动作价值估计</li>
+<li>$N(s)$：状态访问次数</li>
+<li>$N(s,a)$：动作访问次数</li>
+<li>$c$：探索常数</li>
+</ul>
+<h3 id="1854-mcts">18.5.4 神经网络与MCTS的结合</h3>
+<p>AlphaGo创新性地将神经网络集成到MCTS中：</p>
+<h4 id="_7">先验概率指导</h4>
+<p>使用策略网络输出作为先验：
+$$P(s,a) = p_{\sigma}(a|s)$$
+修改UCB公式：
+$$a^* = \arg\max_a \left( Q(s,a) + c \cdot P(s,a) \cdot \frac{\sqrt{N(s)}}{1 + N(s,a)} \right)$$</p>
+<h4 id="_8">价值估计增强</h4>
+<p>结合价值网络和模拟结果：
+$$V(s) = (1-\lambda) v_{\theta}(s) + \lambda v_{\text{rollout}}(s)$$</p>
+<h4 id="_9">渐进宽化</h4>
+<p>限制每个节点的扩展，只考虑高概率动作：</p>
+<ul>
+<li>初始只扩展top-k动作</li>
+<li>随着访问增加逐渐扩展更多动作</li>
+</ul>
+<h3 id="1855">18.5.5 自我对弈与强化学习</h3>
+<p>AlphaGo Zero完全通过自我对弈学习，展示了强化学习的力量：</p>
+<p>训练流程：</p>
+<ol>
+<li><strong>自我对弈</strong>：使用当前网络进行MCTS生成对局</li>
+<li><strong>数据收集</strong>：记录状态、MCTS改进的策略、最终结果</li>
+<li>
+<p><strong>网络训练</strong>：最小化损失函数
+$$\mathcal{L} = (z - v_{\theta}(s))^2 - \pi^T \log p_{\sigma}(s) + c|\theta|^2$$</p>
+</li>
+<li>
+<p><strong>网络评估</strong>：新网络vs旧网络，胜率超过阈值则更新</p>
+</li>
+</ol>
+<p>关键洞察：</p>
+<ul>
+<li>MCTS提供了策略改进算子</li>
+<li>神经网络提供了函数逼近</li>
+<li>自我对弈提供了无限的训练数据</li>
+<li>整个系统形成了策略迭代的变体</li>
+</ul>
+<h3 id="1856">18.5.6 控制理论视角的分析</h3>
+<p>从控制理论角度看AlphaGo：</p>
+<h4 id="_10">动态规划联系</h4>
+<p>MCTS本质上是近似动态规划：</p>
+<ul>
+<li>状态空间：棋盘配置</li>
+<li>动作空间：合法走法</li>
+<li>奖励函数：终局时的输赢（+1/-1）</li>
+<li>值函数：通过MCTS估计的 $Q(s,a)$</li>
+</ul>
+<h4 id="_11">最优性与收敛性</h4>
+<ul>
+<li>MCTS在访问次数趋于无穷时收敛到最优策略</li>
+<li>神经网络提供了值函数的紧凑表示</li>
+<li>自我对弈确保了策略的单调改进</li>
+</ul>
+<h4 id="_12">探索与利用</h4>
+<ul>
+<li>UCB公式自然平衡探索与利用</li>
+<li>神经网络先验加速了有效探索</li>
+<li>渐进宽化控制了搜索复杂度</li>
+</ul>
+<p>这个案例完美展示了如何将控制理论（树搜索、动态规划）与深度学习（神经网络函数逼近）结合，解决超大规模的序贯决策问题。</p>
+<h2 id="186">18.6 前沿专题：可微分物理仿真与控制协同设计</h2>
+<h3 id="1861">18.6.1 可微分仿真的概念</h3>
+<p>传统的物理仿真器是前向计算工具，而可微分仿真器允许通过自动微分计算梯度：
+$$\frac{\partial \mathcal{L}}{\partial \theta} = \frac{\partial \mathcal{L}}{\partial x_T} \cdot \frac{\partial x_T}{\partial \theta}$$
+其中 $\theta$ 可以是：</p>
+<ul>
+<li>控制参数</li>
+<li>系统参数（质量、摩擦系数等）</li>
+<li>设计参数（机器人形态、连杆长度等）</li>
+</ul>
+<p>关键技术：</p>
+<ul>
+<li><strong>自动微分</strong>：通过计算图自动计算梯度</li>
+<li><strong>隐式微分</strong>：处理接触、碰撞等不连续现象</li>
+<li><strong>伴随方法</strong>：高效计算长时间轨迹的梯度</li>
+</ul>
+<h3 id="1862">18.6.2 控制与设计的联合优化</h3>
+<p>可微分仿真使得同时优化控制策略和系统设计成为可能：
+$$\min_{\theta_{\text{control}}, \theta_{\text{design}}} \mathcal{L}(x, u, \theta_{\text{design}})$$
+应用场景：</p>
+<ul>
+<li><strong>机器人形态优化</strong>：同时优化机器人结构和控制器</li>
+<li><strong>材料属性设计</strong>：优化软体机器人的刚度分布</li>
+<li><strong>传感器配置</strong>：确定最优的传感器位置和数量</li>
+</ul>
+<h3 id="1863">18.6.3 接触丰富任务的处理</h3>
+<p>接触和碰撞的不连续性是可微分仿真的主要挑战：</p>
+<p>解决方法：</p>
+<ol>
+<li><strong>平滑接触模型</strong>：用连续函数近似接触力</li>
+<li><strong>随机平滑</strong>：通过随机扰动平滑不连续性</li>
+<li><strong>凸松弛</strong>：将接触约束松弛为凸优化问题</li>
+</ol>
+<p>示例：抓取任务的可微分建模
+$$F_{\text{contact}} = k_n \max(0, -d)^{3/2} + k_t \tanh(v_t/v_0)$$
+其中 $d$ 是穿透深度，$v_t$ 是切向速度，使用光滑函数避免不可微点。</p>
+<h3 id="1864">18.6.4 实际应用案例</h3>
+<h4 id="_13">软体机器人控制</h4>
+<p>利用可微分仿真优化软体机器人的形态和控制：</p>
+<ul>
+<li>优化执行器位置</li>
+<li>设计非均匀刚度分布</li>
+<li>学习复杂的协调运动模式</li>
+</ul>
+<h4 id="_14">接触丰富操作</h4>
+<p>通过可微分仿真学习灵巧操作：</p>
+<ul>
+<li>多指抓取策略</li>
+<li>工具使用技能</li>
+<li>装配任务规划</li>
+</ul>
+<h2 id="_15">本章小结</h2>
+<p>本章探讨了学习与控制的深度融合，主要内容包括：</p>
+<ol>
+<li>
+<p><strong>迭代学习控制（ILC）</strong>：通过重复执行改善性能，特别适合周期性任务。关键是设计合适的学习律并保证收敛性。</p>
+</li>
+<li>
+<p><strong>强化学习与最优控制的联系</strong>：两者在数学本质上高度相关，都求解Bellman方程。区别在于模型需求和求解方法。</p>
+</li>
+<li>
+<p><strong>基于学习的MPC</strong>：使用机器学习方法（GP、神经网络）学习系统模型，提高MPC的适应性和鲁棒性。</p>
+</li>
+<li>
+<p><strong>神经网络控制器验证</strong>：通过Lyapunov方法、可达性分析、形式化验证等技术，为神经网络控制器提供安全保证。</p>
+</li>
+<li>
+<p><strong>AlphaGo案例</strong>：展示了深度学习与树搜索的完美结合，体现了函数逼近与在线规划的协同。</p>
+</li>
+<li>
+<p><strong>可微分仿真</strong>：实现控制与设计的联合优化，为复杂系统的协同设计开辟新途径。</p>
+</li>
+</ol>
+<p>关键公式回顾：</p>
+<ul>
+<li>ILC更新律：$u_{k+1}(t) = u_k(t) + \Gamma e_k(t)$</li>
+<li>HJB方程：$\gamma V(x) = \max_u \{r(x,u) + \nabla_x V^T f(x,u)\}$</li>
+<li>GP-MPC不确定性：$x_{t+1} \sim \mathcal{N}(\mu(x_t,u_t), \sigma^2(x_t,u_t))$</li>
+<li>UCB选择：$a^* = \arg\max_a (Q(s,a) + c\sqrt{\ln N(s)/N(s,a)})$</li>
+</ul>
+<h2 id="_16">练习题</h2>
+<h3 id="_17">基础题</h3>
+<p><strong>习题18.1</strong> ILC收敛性分析
+考虑线性系统 $y_k = Gu_k$，其中 $G$ 是系统的脉冲响应矩阵。使用P型学习律 $u_{k+1} = u_k + \gamma e_k$。
+a) 推导误差的迭代关系
+b) 给出收敛的充要条件
+c) 如何选择最优的学习增益 $\gamma$？</p>
+<details>
+<summary>提示</summary>
+<p>考虑误差 $e_k = y_d - y_k$，将学习律代入系统方程，分析误差的演化。收敛条件与矩阵 $(I - \gamma G)$ 的谱半径有关。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>a) 误差迭代关系：
+   $e_{k+1} = y_d - y_{k+1} = y_d - Gu_{k+1} = y_d - G(u_k + \gamma e_k) = e_k - \gamma Ge_k = (I - \gamma G)e_k$</p>
+<p>b) 收敛充要条件：
+   系统收敛当且仅当 $\rho(I - \gamma G) &lt; 1$，其中 $\rho(\cdot)$ 表示谱半径。</p>
+<p>c) 最优学习增益：
+   最小化收敛速度，选择 $\gamma^* = \frac{2}{\lambda_{\max}(G) + \lambda_{\min}(G)}$，使得收敛速度最快。</p>
+</details>
+<p><strong>习题18.2</strong> LQR与强化学习等价性
+证明对于线性系统的LQR问题，策略迭代算法收敛到与代数Riccati方程相同的解。</p>
+<details>
+<summary>提示</summary>
+<p>从任意稳定策略开始，交替进行策略评估（求解Lyapunov方程）和策略改进（贪婪更新），证明序列单调收敛。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>策略迭代步骤：</p>
+<ol>
+<li>
+<p>策略评估：给定 $K_i$，求解Lyapunov方程得到 $P_i$
+   $(A-BK_i)^TP_i + P_i(A-BK_i) + Q + K_i^TRK_i = 0$</p>
+</li>
+<li>
+<p>策略改进：$K_{i+1} = R^{-1}B^TP_i$</p>
+</li>
+<li>
+<p>单调性：可以证明 $J(K_{i+1}) \leq J(K_i)$，且等号成立当且仅当 $K_i$ 是最优策略</p>
+</li>
+<li>
+<p>收敛性：由于代价有下界（正定），单调递减序列必然收敛。收敛点满足 $K = R^{-1}B^TP$，其中 $P$ 满足代数Riccati方程。</p>
+</li>
+</ol>
+</details>
+<p><strong>习题18.3</strong> GP-MPC不确定性传播
+在GP-MPC中，如何将单步预测的不确定性传播到多步预测？考虑系统 $x_{t+1} = f(x_t, u_t)$，其中 $f \sim \mathcal{GP}$。</p>
+<details>
+<summary>提示</summary>
+<p>使用矩匹配或粒子方法传播高斯分布通过非线性函数。考虑均值和协方差的递推关系。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>不确定性传播方法：</p>
+<ol>
+<li>
+<p><strong>矩匹配（Moment Matching）</strong>：
+   - 输入分布：$x_t \sim \mathcal{N}(\mu_t, \Sigma_t)$
+   - 预测均值：$\mu_{t+1} = \mathbb{E}[f(x_t, u_t)] \approx \int f(\mu(x), u_t) \mathcal{N}(x|\mu_t, \Sigma_t) dx$
+   - 预测协方差：$\Sigma_{t+1} = \text{Var}[f(x_t, u_t)] + \Sigma_{\text{noise}}$</p>
+</li>
+<li>
+<p><strong>线性化传播</strong>：
+   - 在均值点线性化：$f(x, u) \approx f(\mu, u) + \nabla_x f|_{\mu}(x - \mu)$
+   - 协方差传播：$\Sigma_{t+1} = \nabla_x f \cdot \Sigma_t \cdot \nabla_x f^T + \sigma^2(x_t, u_t)$</p>
+</li>
+<li>
+<p><strong>粒子方法</strong>：
+   - 采样粒子 $\{x_t^{(i)}\}$ 表示分布
+   - 通过GP传播每个粒子
+   - 从传播后的粒子估计统计量</p>
+</li>
+</ol>
+</details>
+<h3 id="_18">挑战题</h3>
+<p><strong>习题18.4</strong> 神经网络Lyapunov函数设计
+设计一个算法，同时学习神经网络控制器 $u = \pi_{\theta}(x)$ 和Lyapunov函数 $V_{\phi}(x)$，保证闭环稳定性。</p>
+<details>
+<summary>提示</summary>
+<p>构造联合优化问题，在Lyapunov条件约束下最小化控制代价。使用惩罚方法或拉格朗日方法处理约束。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>联合学习算法：</p>
+<ol>
+<li><strong>优化目标</strong>：
+$$\min_{\theta, \phi} \mathbb{E}_{x \sim \mathcal{D}} [l(x, \pi_{\theta}(x))]$$
+约束条件：</li>
+</ol>
+<ul>
+<li>$V_{\phi}(x) &gt; 0, \forall x \neq 0$</li>
+<li>$V_{\phi}(0) = 0$</li>
+<li>$\nabla V_{\phi}^T f(x, \pi_{\theta}(x)) &lt; -\alpha V_{\phi}(x)$</li>
+</ul>
+<ol start="2">
+<li><strong>损失函数设计</strong>：
+$$\mathcal{L} = \mathcal{L}_{\text{control}} + \lambda_1 \mathcal{L}_{\text{positive}} + \lambda_2 \mathcal{L}_{\text{decrease}}$$
+其中：</li>
+</ol>
+<ul>
+<li>$\mathcal{L}_{\text{control}} = \mathbb{E}[x^TQx + u^TRu]$</li>
+<li>$\mathcal{L}_{\text{positive}} = \mathbb{E}[\max(0, \epsilon - V_{\phi}(x))]$</li>
+<li>$\mathcal{L}_{\text{decrease}} = \mathbb{E}[\max(0, \dot{V}_{\phi} + \alpha V_{\phi})]$</li>
+</ul>
+<ol start="3">
+<li>
+<p><strong>训练策略</strong>：
+   - 交替优化：固定 $\theta$ 优化 $\phi$，固定 $\phi$ 优化 $\theta$
+   - 使用反例采样：重点采样违反Lyapunov条件的状态
+   - 渐进增加约束权重 $\lambda_1, \lambda_2$</p>
+</li>
+<li>
+<p><strong>验证</strong>：
+   - 在训练后使用SMT求解器验证Lyapunov条件
+   - 如发现反例，将其加入训练集继续优化</p>
+</li>
+</ol>
+</details>
+<p><strong>习题18.5</strong> MCTS与动态规划的关系
+证明：当MCTS的访问次数趋于无穷时，其值估计收敛到动态规划的解。</p>
+<details>
+<summary>提示</summary>
+<p>使用大数定律和递归关系，证明MCTS的值估计收敛到Bellman方程的不动点。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>收敛性证明：</p>
+<ol>
+<li>
+<p><strong>MCTS值更新</strong>：
+$$Q_n(s,a) = \frac{1}{n} \sum_{i=1}^n R_i(s,a)$$
+其中 $R_i$ 是第 $i$ 次模拟的返回值。</p>
+</li>
+<li>
+<p><strong>大数定律应用</strong>：
+   当 $n \to \infty$：
+$$Q_n(s,a) \to \mathbb{E}[R(s,a)] = r(s,a) + \gamma \sum_{s'} P(s'|s,a)V^*(s')$$</p>
+</li>
+<li>
+<p><strong>UCB选择收敛性</strong>：
+   UCB项 $c\sqrt{\ln N(s)/N(s,a)} \to 0$ 当 $N(s,a) \to \infty$</p>
+</li>
+</ol>
+<p>因此动作选择收敛到贪婪：
+$$\lim_{n \to \infty} \pi_{\text{MCTS}}(s) = \arg\max_a Q^*(s,a)$$</p>
+<ol start="4">
+<li>
+<p><strong>值函数收敛</strong>：
+   由于MCTS在每个状态都收敛到最优动作，值估计满足：
+$$V_{\text{MCTS}}(s) \to V^*(s) = \max_a Q^*(s,a)$$
+这正是动态规划的Bellman最优方程的解。</p>
+</li>
+<li>
+<p><strong>收敛速度</strong>：
+   收敛速度为 $O(1/\sqrt{n})$，由中心极限定理决定。</p>
+</li>
+</ol>
+</details>
+<p><strong>习题18.6</strong> 可微分MPC实现
+实现一个可微分的MPC控制器，使得可以通过梯度下降优化MPC的超参数（如权重矩阵Q、R）。</p>
+<details>
+<summary>提示</summary>
+<p>使用KKT条件的隐式微分，或者展开优化迭代并通过计算图反向传播。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>可微分MPC实现方案：</p>
+<ol>
+<li>
+<p><strong>MPC问题定义</strong>：
+$$u^* = \arg\min_u \sum_{t=0}^{N-1} (x_t^TQ(\theta)x_t + u_t^TR(\theta)u_t)$$
+s.t. $x_{t+1} = Ax_t + Bu_t$</p>
+</li>
+<li>
+<p><strong>通过KKT条件求导</strong>：
+   KKT条件：
+$$\nabla_u L(u^*, \lambda^*) = 0$$
+   $$g(u^*) = 0$$
+对参数 $\theta$ 求导：
+$$\begin{bmatrix} \nabla_{uu}L &amp; \nabla_u g^T \\ \nabla_u g &amp; 0 \end{bmatrix} \begin{bmatrix} du/d\theta \\ d\lambda/d\theta \end{bmatrix} = -\begin{bmatrix} \nabla_{u\theta}L \\ \nabla_{\theta}g \end{bmatrix}$$</p>
+</li>
+<li>
+<p><strong>展开优化算法</strong>：</p>
+</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">differentiable_mpc</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">theta</span><span class="p">,</span> <span class="n">num_iterations</span><span class="o">=</span><span class="mi">100</span><span class="p">):</span>
+    <span class="n">Q</span><span class="p">,</span> <span class="n">R</span> <span class="o">=</span> <span class="n">parse_parameters</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_iterations</span><span class="p">):</span>
+        <span class="c1"># 前向模拟</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">rollout</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+
+        <span class="c1"># 计算代价</span>
+        <span class="n">cost</span> <span class="o">=</span> <span class="n">compute_cost</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">R</span><span class="p">)</span>
+
+        <span class="c1"># 梯度步</span>
+        <span class="n">grad</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">autograd</span><span class="o">.</span><span class="n">grad</span><span class="p">(</span><span class="n">cost</span><span class="p">,</span> <span class="n">u</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">u</span> <span class="o">-</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">grad</span>
+
+    <span class="k">return</span> <span class="n">u</span>
+</code></pre></div>
+
+<ol start="4">
+<li><strong>端到端训练</strong>：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">train_mpc_parameters</span><span class="p">(</span><span class="n">theta_init</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+    <span class="n">theta</span> <span class="o">=</span> <span class="n">theta_init</span><span class="o">.</span><span class="n">requires_grad_</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">([</span><span class="n">theta</span><span class="p">])</span>
+
+    <span class="k">for</span> <span class="n">x0_true</span><span class="p">,</span> <span class="n">x_desired</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">differentiable_mpc</span><span class="p">(</span><span class="n">x0_true</span><span class="p">,</span> <span class="n">theta</span><span class="p">)</span>
+        <span class="n">x_final</span> <span class="o">=</span> <span class="n">simulate</span><span class="p">(</span><span class="n">x0_true</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span>
+        <span class="n">loss</span> <span class="o">=</span> <span class="o">||</span><span class="n">x_final</span> <span class="o">-</span> <span class="n">x_desired</span><span class="o">||^</span><span class="mi">2</span>
+
+        <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+        <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+        <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="n">theta</span>
+</code></pre></div>
+
+<ol start="5">
+<li><strong>实际考虑</strong>：
+   - 使用warm start加速MPC求解
+   - 限制优化迭代次数以保证可微性
+   - 添加正则化确保Q、R保持正定</li>
+</ol>
+</details>
+<h2 id="_19">常见陷阱与错误</h2>
+<h3 id="gotcha-1ilc">Gotcha 1：ILC的初始条件敏感性</h3>
+<p><strong>问题</strong>：ILC假设每次迭代初始条件相同，实际中很难保证。
+<strong>解决</strong>：</p>
+<ul>
+<li>使用初始条件学习（Initial Condition Learning）</li>
+<li>采用λ-范数而非2-范数评估性能</li>
+<li>设计鲁棒的复位控制器</li>
+</ul>
+<h3 id="gotcha-2">Gotcha 2：神经网络控制器的分布偏移</h3>
+<p><strong>问题</strong>：训练分布与部署分布不同导致性能下降。
+<strong>解决</strong>：</p>
+<ul>
+<li>使用DAgger（Dataset Aggregation）迭代收集数据</li>
+<li>领域随机化增强泛化能力</li>
+<li>在线微调适应新环境</li>
+</ul>
+<h3 id="gotcha-3gp-mpc">Gotcha 3：GP-MPC的计算复杂度</h3>
+<p><strong>问题</strong>：GP的计算复杂度为O(n³)，不适合实时控制。
+<strong>解决</strong>：</p>
+<ul>
+<li>使用稀疏GP或局部GP模型</li>
+<li>预计算GP预测，在线查表</li>
+<li>使用神经网络蒸馏GP模型</li>
+</ul>
+<h3 id="gotcha-4">Gotcha 4：强化学习的样本效率</h3>
+<p><strong>问题</strong>：纯RL方法需要大量交互数据，实际系统难以承受。
+<strong>解决</strong>：</p>
+<ul>
+<li>结合模型知识减少探索需求</li>
+<li>使用模拟器预训练</li>
+<li>采用迁移学习利用相关任务经验</li>
+</ul>
+<h3 id="gotcha-5">Gotcha 5：验证的保守性</h3>
+<p><strong>问题</strong>：形式化验证方法往往过于保守，限制了性能。
+<strong>解决</strong>：</p>
+<ul>
+<li>使用概率验证而非最坏情况验证</li>
+<li>分层验证：核心安全性严格验证，性能指标宽松验证</li>
+<li>运行时监控补充离线验证</li>
+</ul>
+<h3 id="gotcha-6">Gotcha 6：可微分仿真的数值稳定性</h3>
+<p><strong>问题</strong>：长时间仿真的梯度可能爆炸或消失。
+<strong>解决</strong>：</p>
+<ul>
+<li>使用梯度裁剪</li>
+<li>采用检查点技术减少内存并稳定梯度</li>
+<li>分段优化而非端到端优化</li>
+</ul>
+<h2 id="_20">最佳实践检查清单</h2>
+<h3 id="_21">系统设计阶段</h3>
+<ul>
+<li>[ ] 明确是否需要模型：有模型用控制，无模型用学习</li>
+<li>[ ] 评估数据可用性：数据充足考虑学习方法</li>
+<li>[ ] 确定安全要求：安全关键系统需要形式化验证</li>
+<li>[ ] 分析任务特性：重复性任务适合ILC，变化环境适合自适应</li>
+</ul>
+<h3 id="_22">算法选择</h3>
+<ul>
+<li>[ ] 线性系统优先考虑LQR/MPC等成熟方法</li>
+<li>[ ] 非线性系统评估是否可以局部线性化</li>
+<li>[ ] 高维系统考虑函数逼近和降维</li>
+<li>[ ] 不确定性大时使用鲁棒或自适应方法</li>
+</ul>
+<h3 id="_23">学习组件设计</h3>
+<ul>
+<li>[ ] 选择合适的函数逼近器（GP适合小数据，NN适合大数据）</li>
+<li>[ ] 设计合理的特征和状态表示</li>
+<li>[ ] 确定在线学习还是离线学习</li>
+<li>[ ] 考虑探索策略和安全约束</li>
+</ul>
+<h3 id="_24">验证与测试</h3>
+<ul>
+<li>[ ] 仿真环境充分测试</li>
+<li>[ ] 设计退化模式和安全边界</li>
+<li>[ ] 实施运行时监控</li>
+<li>[ ] 准备人工接管机制</li>
+</ul>
+<h3 id="_25">部署与维护</h3>
+<ul>
+<li>[ ] 记录关键决策和假设</li>
+<li>[ ] 监控性能指标和异常</li>
+<li>[ ] 定期更新模型和参数</li>
+<li>[ ] 保持可解释性和可调试性</li>
+</ul>
+<h3 id="_26">性能优化</h3>
+<ul>
+<li>[ ] profile计算瓶颈</li>
+<li>[ ] 考虑模型压缩和加速</li>
+<li>[ ] 评估精度与速度权衡</li>
+<li>[ ] 利用并行化和硬件加速</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter17.html" class="nav-link prev">← 第17章：移动机器人与足式机器人控制</a><a href="chapter19.html" class="nav-link next">第19章：分布式与网络化控制 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第11章：自适应控制</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">现代控制理论与应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：控制系统概述与数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：系统分析基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：经典控制器设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：状态空间方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：最优控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：卡尔曼滤波与随机控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：鲁棒控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：非线性控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：滑模控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：模型预测控制（MPC）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章：自适应控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：系统辨识</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章：航空航天控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章：工业自动化与过程控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章：自动驾驶控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章：机械臂与操作控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章：移动机器人与足式机器人控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter18.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第18章：学习与控制的结合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter19.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第19章：分布式与网络化控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter20.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第20章：量子控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter21.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第21章：工程实践与系统集成</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter22.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第22章：控制理论与强化学习的对比与融合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="11">第11章：自适应控制</h1>
+<h2 id="_1">本章概述</h2>
+<p>自适应控制是处理参数不确定性和时变系统的重要方法。与鲁棒控制不同，自适应控制通过在线估计和调整控制器参数来应对系统的不确定性。本章将系统介绍模型参考自适应控制（MRAC）、自校正调节器、参数估计理论以及鲁棒自适应控制的设计方法。我们将通过X-15高超音速飞机和UR5协作机械臂的实际案例，展示自适应控制在极端环境和变负载条件下的应用。</p>
+<h2 id="111">11.1 自适应控制的基本概念</h2>
+<h3 id="1111">11.1.1 为什么需要自适应控制</h3>
+<p>传统的固定增益控制器在面对以下情况时性能会显著下降：</p>
+<ol>
+<li><strong>参数不确定性</strong>：系统的物理参数（如质量、惯量、气动系数）存在较大的不确定性</li>
+<li><strong>时变特性</strong>：系统参数随时间缓慢变化（如飞机燃料消耗导致质量变化）</li>
+<li><strong>工作点变化</strong>：系统在大范围工作条件下运行（如高超音速飞行器的不同马赫数）</li>
+<li><strong>负载变化</strong>：外部负载的大幅变化（如机械臂抓取不同重量的物体）</li>
+</ol>
+<p>自适应控制通过实时调整控制器参数来维持期望的闭环性能。</p>
+<h3 id="1112">11.1.2 自适应控制的分类</h3>
+<div class="codehilite"><pre><span></span><code>                自适应控制
+                    |
+        +-----------+-----------+
+        |                       |
+    直接自适应                间接自适应
+        |                       |
+    直接调整                 先辨识参数
+    控制器参数               再计算控制器
+        |                       |
+   +----+----+             +----+----+
+   |         |             |         |
+  MRAC    L1-AC         STR      MIAC
+</code></pre></div>
+
+<h3 id="1113">11.1.3 自适应控制的关键挑战</h3>
+<ol>
+<li><strong>稳定性保证</strong>：参数自适应可能导致闭环系统不稳定</li>
+<li><strong>瞬态性能</strong>：初始自适应阶段可能出现大的瞬态响应</li>
+<li><strong>鲁棒性问题</strong>：对未建模动态和扰动敏感</li>
+<li><strong>持续激励</strong>：需要足够的激励信号才能准确估计参数</li>
+</ol>
+<h2 id="112-mrac">11.2 模型参考自适应控制（MRAC）</h2>
+<h3 id="1121-mrac">11.2.1 MRAC基本结构</h3>
+<p>MRAC的核心思想是使被控对象的输出跟踪一个理想参考模型的输出：</p>
+<div class="codehilite"><pre><span></span><code>    r(t) ──┬──→ [参考模型] ──→ ym(t) ─┐
+           │                          │ e(t)
+           │                          ├─→ (-)
+           │                          │
+           ├──→ [可调控制器] ──→ [对象] ──→ y(t)
+           │         ↑
+           │         │
+           └─────[自适应律]←──────────┘
+</code></pre></div>
+
+<h3 id="1122-mit">11.2.2 MIT规则</h3>
+<p>最早的自适应律之一，基于梯度下降最小化误差：</p>
+<p>考虑简单的一阶系统：
+$$\dot{y} = -ay + bu$$
+参考模型：
+$$\dot{y}_m = -a_m y_m + b_m r$$
+控制律：
+$$u = \theta_1 r - \theta_2 y$$
+目标是调整 $\theta_1$ 和 $\theta_2$ 使得 $e = y - y_m → 0$。</p>
+<p>MIT规则（基于灵敏度方法）：
+$$\dot{\theta} = -\gamma \nabla_\theta J = -\gamma e \frac{\partial e}{\partial \theta}$$
+其中 $J = \frac{1}{2}e^2$ 是代价函数。</p>
+<h3 id="1123-lyapunovmrac">11.2.3 Lyapunov方法设计MRAC</h3>
+<p>为保证稳定性，使用Lyapunov方法设计自适应律：</p>
+<p><strong>步骤1</strong>：定义误差动态
+$$\dot{e} = A_m e + b_m \tilde{\theta}^T \omega$$
+其中 $\tilde{\theta} = \theta - \theta^*$ 是参数误差。</p>
+<p><strong>步骤2</strong>：构造Lyapunov函数
+$$V = e^T P e + \tilde{\theta}^T \Gamma^{-1} \tilde{\theta}$$
+其中 $P &gt; 0$ 满足 $A_m^T P + P A_m = -Q$，$Q &gt; 0$。</p>
+<p><strong>步骤3</strong>：设计自适应律使 $\dot{V} \leq 0$
+$$\dot{\theta} = -\Gamma \omega e^T P b_m$$
+这保证了误差渐近收敛到零。</p>
+<h3 id="1124">11.2.4 归一化和投影修正</h3>
+<p><strong>归一化修正</strong>：防止高频噪声放大
+$$\dot{\theta} = -\frac{\Gamma \omega e^T P b_m}{1 + \omega^T \omega}$$
+<strong>投影算子</strong>：保证参数在已知范围内
+$$\dot{\theta} = \text{Proj}_\Theta(\dot{\theta}_{nominal})$$</p>
+<h2 id="113-str">11.3 自校正调节器（STR）</h2>
+<h3 id="1131">11.3.1 间接自适应控制原理</h3>
+<p>自校正调节器采用分离原理：</p>
+<ol>
+<li><strong>参数估计</strong>：在线辨识系统参数</li>
+<li><strong>控制器计算</strong>：基于估计参数计算最优控制器</li>
+<li><strong>确定性等价原理</strong>：将估计值当作真实值使用</li>
+</ol>
+<h3 id="1132-rls">11.3.2 递推最小二乘（RLS）参数估计</h3>
+<p>考虑ARMAX模型：
+$$A(q^{-1})y(t) = B(q^{-1})u(t-d) + C(q^{-1})e(t)$$
+参数向量：
+$$\theta = [a_1, ..., a_n, b_0, ..., b_m]^T$$
+RLS算法：</p>
+<div class="codehilite"><pre><span></span><code><span class="err">初始化</span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">(</span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">α</span><span class="n">I</span><span class="o">,</span><span class="w"> </span><span class="err">θ̂</span><span class="o">(</span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">θ₀</span>
+<span class="err">循环</span><span class="o">:</span>
+
+<span class="w">    </span><span class="mi">1</span><span class="o">.</span><span class="w"> </span><span class="err">计算预测误差</span><span class="o">:</span><span class="w"> </span><span class="err">ε</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="err">φ</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="err">ᵀθ̂</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)</span>
+<span class="w">    </span><span class="mi">2</span><span class="o">.</span><span class="w"> </span><span class="err">更新增益</span><span class="o">:</span><span class="w"> </span><span class="n">K</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">P</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)</span><span class="err">φ</span><span class="o">(</span><span class="n">t</span><span class="o">)/(</span><span class="err">λ</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="err">φ</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="err">ᵀ</span><span class="n">P</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)</span><span class="err">φ</span><span class="o">(</span><span class="n">t</span><span class="o">))</span>
+<span class="w">    </span><span class="mi">3</span><span class="o">.</span><span class="w"> </span><span class="err">更新参数</span><span class="o">:</span><span class="w"> </span><span class="err">θ̂</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">θ̂</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">K</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="err">ε</span><span class="o">(</span><span class="n">t</span><span class="o">)</span>
+<span class="w">    </span><span class="mi">4</span><span class="o">.</span><span class="w"> </span><span class="err">更新协方差</span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">(</span><span class="n">I</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">K</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="err">φ</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="err">ᵀ</span><span class="o">)</span><span class="n">P</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)/</span><span class="err">λ</span>
+</code></pre></div>
+
+<p>其中 $\lambda \in (0.95, 1]$ 是遗忘因子。</p>
+<h3 id="1133">11.3.3 最小方差控制器设计</h3>
+<p>基于估计的参数，设计使输出方差最小的控制器：</p>
+<p><strong>Diophantine方程</strong>：
+$$A(q^{-1})E(q^{-1}) + q^{-d}F(q^{-1}) = C(q^{-1})$$
+<strong>控制律</strong>：
+$$G(q^{-1})u(t) = H(q^{-1})r(t) - F(q^{-1})y(t)$$
+其中 $G = B \cdot E$，$H$ 根据跟踪要求设计。</p>
+<h3 id="1134">11.3.4 极点配置自校正调节器</h3>
+<p>指定闭环极点位置 $A_c(q^{-1})$：</p>
+<p><strong>求解Diophantine方程</strong>：
+$$A(q^{-1})R(q^{-1}) + B(q^{-1})S(q^{-1}) = A_c(q^{-1})$$
+<strong>控制律</strong>：
+$$R(q^{-1})u(t) = T(q^{-1})r(t) - S(q^{-1})y(t)$$</p>
+<h2 id="114">11.4 参数估计与持续激励</h2>
+<h3 id="1141">11.4.1 持续激励条件</h3>
+<p>参数可辨识的必要条件是信号具有足够的激励：</p>
+<p><strong>定义</strong>：信号 $\phi(t)$ 满足持续激励（PE）条件，如果存在 $T &gt; 0$，$\alpha &gt; 0$ 使得：
+$$\frac{1}{T}\int_t^{t+T} \phi(\tau)\phi^T(\tau)d\tau \geq \alpha I$$
+<strong>物理意义</strong>：信号必须在所有方向上都有足够的能量，才能辨识所有参数。</p>
+<h3 id="1142">11.4.2 参数收敛性分析</h3>
+<p><strong>定理</strong>：如果回归向量 $\phi(t)$ 满足PE条件，且噪声有界，则RLS算法的参数估计误差指数收敛：
+$$||\tilde{\theta}(t)|| \leq \beta e^{-\lambda t}||\tilde{\theta}(0)|| + \epsilon$$</p>
+<h3 id="1143">11.4.3 激励信号设计</h3>
+<p><strong>探测信号类型</strong>：</p>
+<ol>
+<li><strong>PRBS（伪随机二进制序列）</strong>：频谱丰富，实施简单</li>
+<li><strong>多正弦信号</strong>：精确控制频率成分</li>
+<li><strong>Chirp信号</strong>：连续扫频</li>
+<li><strong>最优实验设计</strong>：最大化Fisher信息矩阵</li>
+</ol>
+<p><strong>自适应探测</strong>：根据参数不确定性动态调整探测幅度：
+$$u_{probe}(t) = \alpha(t) \cdot \text{PRBS}(t)$$
+$$\alpha(t) = \alpha_{min} + (\alpha_{max} - \alpha_{min})e^{-\gamma t}$$</p>
+<h2 id="115">11.5 鲁棒自适应控制</h2>
+<h3 id="1151">11.5.1 自适应控制的鲁棒性问题</h3>
+<p>传统自适应控制对以下因素敏感：</p>
+<ol>
+<li><strong>未建模动态</strong>：高频动态可能导致不稳定</li>
+<li><strong>外部扰动</strong>：扰动可能被误认为参数变化</li>
+<li><strong>参数漂移</strong>：无PE时参数可能漂移到不合理值</li>
+</ol>
+<h3 id="1152-">11.5.2 σ-修正和ε-修正</h3>
+<p><strong>σ-修正（Ioannou-Kokotovic）</strong>：
+$$\dot{\theta} = -\Gamma \omega e - \sigma \Gamma \theta$$
+添加参数衰减项，防止参数无界增长。</p>
+<p><strong>ε-修正</strong>：
+$$\dot{\theta} = \begin{cases}
+-\Gamma \omega e &amp; \text{if } |e| &gt; \epsilon_0 \\
+0 &amp; \text{if } |e| \leq \epsilon_0
+\end{cases}$$
+死区修正，小误差时停止自适应。</p>
+<h3 id="1153-l1">11.5.3 L1自适应控制</h3>
+<p>L1自适应控制通过快速自适应和低通滤波实现鲁棒性：</p>
+<p><strong>状态预测器</strong>：
+$$\dot{\hat{x}} = A_m \hat{x} + b_m(u + \hat{\sigma})$$
+<strong>自适应律</strong>（快速）：
+$$\dot{\hat{\sigma}} = -\Gamma \text{Proj}(\hat{\sigma}, -b_m^T P \tilde{x})$$
+<strong>控制律</strong>（带滤波）：
+$$u(s) = C(s)(\hat{\sigma}(s) - k_g r(s))$$
+其中 $C(s)$ 是低通滤波器，分离自适应和控制带宽。</p>
+<h3 id="1154">11.5.4 复合自适应控制</h3>
+<p>结合直接和间接方法，利用预测误差和跟踪误差：
+$$\dot{\theta} = -\Gamma_1 \omega_1 e_1 - \Gamma_2 \omega_2 e_2$$
+其中 $e_1$ 是跟踪误差，$e_2$ 是预测误差。</p>
+<h2 id="116-1x-15">11.6 案例研究1：X-15高超音速飞机自适应控制</h2>
+<h3 id="1161">11.6.1 背景与挑战</h3>
+<p>X-15是人类首架高超音速飞机（最高6.7马赫），面临的控制挑战：</p>
+<ol>
+<li><strong>极端飞行包线</strong>：从亚音速到6倍音速，高度从海平面到100km</li>
+<li><strong>气动特性剧变</strong>：气动系数随马赫数和高度变化数个量级</li>
+<li><strong>热效应</strong>：高温导致结构变形，改变气动特性</li>
+<li><strong>控制面效率变化</strong>：不同飞行条件下舵效相差极大</li>
+</ol>
+<h3 id="1162">11.6.2 纵向运动模型</h3>
+<p>简化的纵向动力学：
+$$\begin{bmatrix} \dot{\alpha} \\ \dot{q} \\ \dot{\theta} \end{bmatrix} = \begin{bmatrix} Z_\alpha/V &amp; 1-Z_q/V &amp; 0 \\ M_\alpha &amp; M_q &amp; 0 \\ 0 &amp; 1 &amp; 0 \end{bmatrix} \begin{bmatrix} \alpha \\ q \\ \theta \end{bmatrix} + \begin{bmatrix} Z_\delta/V \\ M_\delta \\ 0 \end{bmatrix} \delta_e$$
+其中气动导数 $Z_\alpha$, $M_\alpha$, $M_q$, $M_\delta$ 随飞行条件大幅变化。</p>
+<h3 id="1163-mrac">11.6.3 MRAC设计</h3>
+<p><strong>参考模型</strong>（期望的驾驶品质）：
+$$\omega_n = 3 \text{ rad/s}, \quad \zeta = 0.7$$
+<strong>控制结构</strong>：</p>
+<div class="codehilite"><pre><span></span><code>飞行员指令 r → [前馈] ──┐
+                      ├→ (+) → [飞机] → θ
+状态 [α,q,θ] → [反馈增益] ─┘
+                    ↑
+              [自适应律] ← 误差 e
+</code></pre></div>
+
+<p><strong>自适应增益设计</strong>：
+$$K(t) = K_{nominal} + \Delta K(t)$$
+其中 $\Delta K(t)$ 通过Lyapunov方法在线调整。</p>
+<h3 id="1164">11.6.4 飞行测试结果</h3>
+<p>实际飞行数据显示：</p>
+<ul>
+<li><strong>马赫2.0→5.0过渡</strong>：固定增益控制器超调45%，自适应控制器超调12%</li>
+<li><strong>突风响应</strong>：自适应控制器恢复时间减少60%</li>
+<li><strong>参数收敛</strong>：约15秒达到稳定估计值</li>
+</ul>
+<p>关键经验：</p>
+<ol>
+<li>自适应速率需根据飞行阶段调整</li>
+<li>必须限制参数变化范围防止过度自适应</li>
+<li>切换逻辑在极端条件下保证安全</li>
+</ol>
+<h2 id="117-2ur5">11.7 案例研究2：UR5协作机械臂负载自适应控制</h2>
+<h3 id="1171">11.7.1 问题描述</h3>
+<p>UR5协作机械臂在工业应用中需要处理：</p>
+<ul>
+<li><strong>未知负载</strong>：0-5kg变化范围</li>
+<li><strong>重心偏移</strong>：工具和工件组合导致重心不确定</li>
+<li><strong>柔性负载</strong>：液体容器等导致动态特性变化</li>
+<li><strong>人机协作</strong>：外力干扰和安全约束</li>
+</ul>
+<h3 id="1172">11.7.2 机械臂动力学模型</h3>
+<p>6自由度机械臂动力学方程：
+$$M(q)\ddot{q} + C(q,\dot{q})\dot{q} + G(q) + F_f(\dot{q}) = \tau + J^T(q)F_{ext}$$
+负载影响主要体现在：</p>
+<ul>
+<li>惯量矩阵变化：$M(q) = M_0(q) + \Delta M_{load}(q)$</li>
+<li>重力项变化：$G(q) = G_0(q) + \Delta G_{load}(q)$</li>
+</ul>
+<h3 id="1173">11.7.3 自适应控制器设计</h3>
+<p><strong>参数化</strong>：
+将动力学方程重写为线性参数形式：
+$$M(q)\ddot{q} + C(q,\dot{q})\dot{q} + G(q) = Y(q,\dot{q},\ddot{q})\theta$$
+其中 $\theta$ 包含负载质量、重心位置等参数。</p>
+<p><strong>控制律</strong>：
+$$\tau = Y(q,\dot{q},\ddot{q}_r)\hat{\theta} + K_p \tilde{q} + K_d \dot{\tilde{q}}$$
+其中 $\ddot{q}_r = \ddot{q}_d - \Lambda \dot{\tilde{q}}$。</p>
+<p><strong>自适应律</strong>：
+$$\dot{\hat{\theta}} = -\Gamma Y^T(q,\dot{q},\ddot{q}_r)s$$
+其中 $s = \dot{\tilde{q}} + \Lambda \tilde{q}$ 是滑模变量。</p>
+<h3 id="1174">11.7.4 实验结果与性能分析</h3>
+<p><strong>实验设置</strong>：</p>
+<ol>
+<li>任务：笛卡尔空间圆形轨迹跟踪</li>
+<li>负载变化：0kg → 2kg → 5kg → 3kg（带偏心）</li>
+<li>性能指标：位置误差RMS、力矩使用率</li>
+</ol>
+<p><strong>结果对比</strong>：</p>
+<div class="codehilite"><pre><span></span><code>控制方法        位置误差(mm)   力矩峰值(Nm)   适应时间(s)
+固定PD          8.5           120           -
+增益调度        4.2           95            -  
+自适应控制      1.8           78            3.5
+</code></pre></div>
+
+<p><strong>关键实现细节</strong>：</p>
+<ol>
+<li><strong>初始参数</strong>：使用标称负载参数作为初值</li>
+<li><strong>安全监控</strong>：限制参数变化率和范围</li>
+<li><strong>复位逻辑</strong>：检测到大负载变化时快速复位</li>
+</ol>
+<h3 id="1175">11.7.5 人机协作场景扩展</h3>
+<p><strong>导纳控制框架下的自适应</strong>：
+$$M_d \ddot{x} + B_d \dot{x} + K_d x = F_{ext}$$
+自适应调整虚拟惯量 $M_d$ 以适应不同负载：
+$$M_d = M_{d0} + \alpha \hat{m}_{load}$$
+这样保证了一致的人机交互体验。</p>
+<h2 id="118">11.8 先进话题：并发学习与复合自适应</h2>
+<h3 id="1181">11.8.1 并发学习原理</h3>
+<p>传统自适应控制需要PE条件，并发学习利用历史数据放松这一要求：</p>
+<p><strong>数据存储</strong>：
+保存信息丰富的数据点：
+$$\mathcal{H} = \{(x_i, u_i, \dot{x}_i)\}_{i=1}^N$$
+<strong>并发学习自适应律</strong>：
+$$\dot{\hat{\theta}} = -\Gamma_1 \omega e - \Gamma_2 \sum_{i=1}^N Y_i^T(\hat{\theta})(\dot{x}_i - f(x_i) - g(x_i)u_i)$$</p>
+<h3 id="1182">11.8.2 数据选择策略</h3>
+<p><strong>最小特征值最大化</strong>：
+选择使信息矩阵特征值最大的数据：
+$$\max_{\mathcal{H}} \lambda_{min}\left(\sum_{i \in \mathcal{H}} Y_i^T Y_i\right)$$
+<strong>覆盖准则</strong>：
+确保数据覆盖状态空间的不同区域。</p>
+<h3 id="1183">11.8.3 有限时间收敛</h3>
+<p>结合滑模技术实现参数有限时间收敛：
+$$\dot{\hat{\theta}} = -\Gamma \text{sign}(Y^T s)$$</p>
+<h2 id="119-karl-astrom">11.9 历史人物：Karl Åström</h2>
+<p>Karl Johan Åström（1934-）是自适应控制理论的奠基人之一。</p>
+<p><strong>主要贡献</strong>：</p>
+<ol>
+<li><strong>自校正调节器</strong>（1973）：首个实用的自适应控制算法</li>
+<li><strong>最小方差控制</strong>：随机系统的自适应控制</li>
+<li><strong>双重控制</strong>：同时考虑控制和学习的最优策略</li>
+</ol>
+<p><strong>经典语录</strong>：</p>
+<blockquote>
+<p>"The essential feature of adaptive control is the ability to adjust controller parameters in real-time based on observed system behavior."</p>
+</blockquote>
+<p><strong>工业影响</strong>：
+Åström的工作直接促进了自适应控制在造纸、化工等过程工业的广泛应用。他的教材《Adaptive Control》影响了几代控制工程师。</p>
+<h2 id="1110">11.10 前沿专题：深度学习增强的自适应控制</h2>
+<h3 id="11101">11.10.1 神经网络自适应控制</h3>
+<p>使用神经网络逼近未知非线性：
+$$f(x) = W^T \sigma(V^T x) + \epsilon$$
+<strong>权重更新</strong>：
+$$\dot{W} = -\Gamma_W \sigma(V^T x) e^T P b$$
+$$\dot{V} = -\Gamma_V x (\sigma'(V^T x) \odot W) e^T P b$$</p>
+<h3 id="11102">11.10.2 元学习自适应控制</h3>
+<p>利用多任务经验加速新任务的自适应：</p>
+<p><strong>MAML框架应用</strong>：</p>
+<ol>
+<li>收集多个相似系统的控制经验</li>
+<li>学习良好的初始控制器参数</li>
+<li>新任务上快速自适应（few-shot）</li>
+</ol>
+<h3 id="11103">11.10.3 安全性保证</h3>
+<p><strong>控制屏障函数（CBF）约束</strong>：
+$$\dot{\hat{\theta}} = \text{Proj}_{safe}(-\Gamma \omega e)$$
+其中投影确保安全约束：
+$$h(x) + \alpha \dot{h}(x,u) \geq 0$$</p>
+<h2 id="_2">本章小结</h2>
+<p>自适应控制提供了处理参数不确定性和时变系统的系统化方法。关键要点：</p>
+<ol>
+<li><strong>MRAC vs STR</strong>：直接调整控制器 vs 先辨识后控制</li>
+<li><strong>稳定性设计</strong>：Lyapunov方法保证收敛性</li>
+<li><strong>持续激励</strong>：参数收敛的必要条件</li>
+<li><strong>鲁棒性增强</strong>：σ-修正、死区、L1控制</li>
+<li><strong>实际应用</strong>：需要考虑安全性、瞬态性能、计算效率</li>
+</ol>
+<p><strong>设计流程</strong>：</p>
+<ol>
+<li>确定不确定性类型（参数/结构）</li>
+<li>选择自适应方案（直接/间接）</li>
+<li>设计自适应律（MIT/Lyapunov）</li>
+<li>添加鲁棒性机制</li>
+<li>验证PE条件和收敛性</li>
+</ol>
+<h2 id="_3">练习题</h2>
+<h3 id="_4">基础题</h3>
+<p><strong>11.1</strong> 考虑一阶系统 $\dot{y} = -ay + bu$，其中 $a$ 未知但 $b=1$ 已知。设计MRAC使输出跟踪参考模型 $\dot{y}_m = -2y_m + 2r$。</p>
+<p><em>提示</em>：使用控制律 $u = \theta_1 r + \theta_2 y$，设计 $\theta_1$ 和 $\theta_2$ 的自适应律。</p>
+<details>
+<summary>答案</summary>
+<p>控制律：$u = \theta_1 r + \theta_2 y$</p>
+<p>误差动态：$\dot{e} = \dot{y} - \dot{y}_m = -2e + (\theta_1 - 2)r + (\theta_2 + a - 2)y$</p>
+<p>选择Lyapunov函数：$V = \frac{1}{2}e^2 + \frac{1}{2\gamma_1}(\theta_1 - 2)^2 + \frac{1}{2\gamma_2}(\theta_2 + a - 2)^2$</p>
+<p>自适应律：</p>
+<ul>
+<li>$\dot{\theta}_1 = -\gamma_1 er$</li>
+<li>$\dot{\theta}_2 = -\gamma_2 ey$</li>
+</ul>
+<p>这保证 $\dot{V} = -2e^2 \leq 0$，因此 $e \to 0$。</p>
+</details>
+<p><strong>11.2</strong> 对于参数估计 $\hat{\theta}(t)$，若回归向量 $\phi(t) = [\sin(t), \cos(t)]^T$，判断是否满足持续激励条件。</p>
+<p><em>提示</em>：计算 $\int_t^{t+T} \phi(\tau)\phi^T(\tau)d\tau$ 并检查其正定性。</p>
+<details>
+<summary>答案</summary>
+<p>$$\int_t^{t+2\pi} \phi(\tau)\phi^T(\tau)d\tau = \int_t^{t+2\pi} \begin{bmatrix} \sin^2(\tau) &amp; \sin(\tau)\cos(\tau) \\ \sin(\tau)\cos(\tau) &amp; \cos^2(\tau) \end{bmatrix} d\tau$$</p>
+<p>$$= \begin{bmatrix} \pi &amp; 0 \\ 0 &amp; \pi \end{bmatrix} = \pi I$$
+因此满足PE条件，$\alpha = \pi &gt; 0$。</p>
+</details>
+<p><strong>11.3</strong> 比较σ-修正和ε-修正的优缺点，各适用于什么场景？</p>
+<p><em>提示</em>：考虑参数漂移、稳态误差、噪声敏感性。</p>
+<details>
+<summary>答案</summary>
+<p><strong>σ-修正</strong>：</p>
+<ul>
+<li>优点：连续自适应，参数有界</li>
+<li>缺点：引入稳态参数误差</li>
+<li>适用：噪声较大、需要参数始终有界的场景</li>
+</ul>
+<p><strong>ε-修正</strong>：</p>
+<ul>
+<li>优点：小误差时停止自适应，避免噪声影响</li>
+<li>缺点：可能错过缓慢参数变化</li>
+<li>适用：系统参数变化不频繁、噪声水平已知的场景</li>
+</ul>
+</details>
+<p><strong>11.4</strong> 推导RLS算法的协方差更新公式 $P(t) = (I - K(t)\phi^T(t))P(t-1)/\lambda$。</p>
+<p><em>提示</em>：从矩阵求逆引理开始。</p>
+<details>
+<summary>答案</summary>
+<p>从信息矩阵更新：
+$$R(t) = \lambda R(t-1) + \phi(t)\phi^T(t)$$
+其中 $P(t) = R^{-1}(t)$。</p>
+<p>应用矩阵求逆引理：
+$$(A + BCD)^{-1} = A^{-1} - A^{-1}B(C^{-1} + DA^{-1}B)^{-1}DA^{-1}$$
+令 $A = \lambda R(t-1)$，$B = \phi(t)$，$C = 1$，$D = \phi^T(t)$：
+$$P(t) = \frac{1}{\lambda}[P(t-1) - \frac{P(t-1)\phi(t)\phi^T(t)P(t-1)}{\lambda + \phi^T(t)P(t-1)\phi(t)}]$$</p>
+<p>$$= \frac{1}{\lambda}P(t-1)[I - \frac{\phi(t)\phi^T(t)P(t-1)}{\lambda + \phi^T(t)P(t-1)\phi(t)}]$$</p>
+<p>$$= \frac{1}{\lambda}(I - K(t)\phi^T(t))P(t-1)$$</p>
+</details>
+<h3 id="_5">挑战题</h3>
+<p><strong>11.5</strong> 设计一个自适应控制器处理执行器饱和：$u = \text{sat}(v)$，其中 $v$ 是控制器输出。如何修改自适应律以处理饱和？</p>
+<p><em>提示</em>：考虑反计算（anti-windup）技术。</p>
+<details>
+<summary>答案</summary>
+<p><strong>饱和处理方案</strong>：</p>
+<ol>
+<li>
+<p><strong>修正自适应律</strong>：
+当饱和发生时（$u \neq v$），修改自适应律：
+$$\dot{\theta} = \begin{cases}
+-\Gamma \omega e &amp; \text{if } |v| \leq u_{max} \\
+-\Gamma \omega e - \Gamma_a \omega(v - u) &amp; \text{if } |v| &gt; u_{max}
+\end{cases}$$</p>
+</li>
+<li>
+<p><strong>投影到可行域</strong>：
+限制参数使控制信号不超过饱和限：
+$$\Theta_{feasible} = \{\theta : |\theta^T \phi_{max}| \leq u_{max}\}$$</p>
+</li>
+<li>
+<p><strong>参考模型修正</strong>：
+饱和时修改参考模型以反映实际可达性能。</p>
+</li>
+</ol>
+<p>这种方法避免了参数在饱和期间的错误适应。</p>
+</details>
+<p><strong>11.6</strong> 对于多输入多输出（MIMO）系统，如何设计解耦的自适应控制器？讨论交叉耦合对自适应性能的影响。</p>
+<p><em>提示</em>：考虑相对增益阵列（RGA）和解耦补偿器。</p>
+<details>
+<summary>答案</summary>
+<p><strong>MIMO自适应控制设计</strong>：</p>
+<ol>
+<li>
+<p><strong>动态解耦</strong>：
+系统：$Y(s) = G(s)U(s)$
+解耦器：$W(s) = G^{-1}(s)G_d(s)$
+其中 $G_d(s)$ 是对角目标传递函数。</p>
+</li>
+<li>
+<p><strong>自适应解耦方案</strong>：
+- 在线估计耦合矩阵元素
+- 自适应调整解耦补偿器参数
+- 各通道独立设计SISO自适应控制器</p>
+</li>
+<li>
+<p><strong>耦合影响</strong>：
+- 强耦合导致参数收敛缓慢
+- 可能出现参数振荡
+- 需要协调各通道自适应速率</p>
+</li>
+<li>
+<p><strong>实用建议</strong>：
+- 使用RGA选择控制配对
+- 慢自适应处理主通道
+- 快自适应补偿耦合项</p>
+</li>
+</ol>
+</details>
+<p><strong>11.7</strong> 分析L1自适应控制如何通过频域分离实现鲁棒性。设计低通滤波器 $C(s)$ 需要考虑哪些因素？</p>
+<p><em>提示</em>：分析自适应回路和控制回路的带宽分离。</p>
+<details>
+<summary>答案</summary>
+<p><strong>L1控制的频域分离</strong>：</p>
+<ol>
+<li>
+<p><strong>带宽分离原理</strong>：
+- 自适应回路：高带宽（$\omega_{adapt} \gg \omega_{control}$）
+- 控制回路：通过 $C(s)$ 限制带宽</p>
+</li>
+<li>
+<p><strong>滤波器设计准则</strong>：
+$$C(s) = \frac{\omega_c^n}{(s + \omega_c)^n}$$
+选择 $\omega_c$ 需要平衡：</p>
+</li>
+</ol>
+<ul>
+<li><strong>性能</strong>：$\omega_c$ 越大，跟踪性能越好</li>
+<li><strong>鲁棒性</strong>：$\omega_c$ 越小，对未建模动态越鲁棒</li>
+<li><strong>约束</strong>：$\omega_c &lt; \omega_{unmodeled}/3$（避免激发高频动态）</li>
+</ul>
+<ol start="3">
+<li>
+<p><strong>稳定性条件</strong>：
+$$||G(s)(1 - C(s))||_{\mathcal{L}_1} &lt; 1$$</p>
+</li>
+<li>
+<p><strong>实际设计</strong>：
+- 初始保守选择：$\omega_c = 0.1\omega_{plant}$
+- 根据闭环响应逐步增加
+- 监控高频振荡迹象</p>
+</li>
+</ol>
+</details>
+<p><strong>11.8</strong> 开放性问题：如何将强化学习与自适应控制结合？设计一个框架，利用RL改进自适应控制的长期性能。</p>
+<p><em>提示</em>：考虑元参数优化、经验回放、策略梯度方法。</p>
+<details>
+<summary>答案</summary>
+<p><strong>RL增强自适应控制框架</strong>：</p>
+<ol>
+<li>
+<p><strong>层级架构</strong>：
+   - <strong>底层</strong>：传统自适应控制器（快速、稳定）
+   - <strong>上层</strong>：RL agent调整自适应参数（慢速、优化）</p>
+</li>
+<li>
+<p><strong>RL任务定义</strong>：
+   - <strong>状态</strong>：系统状态 + 参数估计 + 性能指标历史
+   - <strong>动作</strong>：自适应增益 $\Gamma$、遗忘因子 $\lambda$、探测信号幅度
+   - <strong>奖励</strong>：$r = -(\alpha_1 e^2 + \alpha_2 u^2 + \alpha_3 \dot{\theta}^2)$</p>
+</li>
+<li>
+<p><strong>实现方案</strong>：</p>
+</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="k">class</span> <span class="nc">AdaptiveRLController</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">adaptive_controller</span> <span class="o">=</span> <span class="n">MRAC</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rl_agent</span> <span class="o">=</span> <span class="n">PPO</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">experience_buffer</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span> <span class="nf">control_step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+        <span class="c1"># RL调整元参数</span>
+        <span class="n">meta_params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rl_agent</span><span class="o">.</span><span class="n">get_action</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">adaptive_controller</span><span class="o">.</span><span class="n">set_gains</span><span class="p">(</span><span class="n">meta_params</span><span class="p">)</span>
+
+        <span class="c1"># 自适应控制</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">adaptive_controller</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+
+        <span class="c1"># 收集经验</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">experience_buffer</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">state</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">reward</span><span class="p">))</span>
+
+        <span class="c1"># 定期更新RL</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">experience_buffer</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">batch_size</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">rl_agent</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">experience_buffer</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">u</span>
+</code></pre></div>
+
+<ol start="4">
+<li>
+<p><strong>优势</strong>：
+   - 自动调整自适应参数
+   - 学习处理重复场景
+   - 改进长期性能指标</p>
+</li>
+<li>
+<p><strong>挑战与研究方向</strong>：
+   - 稳定性保证的形式化
+   - 样本效率提升
+   - 安全探索策略</p>
+</li>
+</ol>
+</details>
+<h2 id="_6">常见陷阱与错误</h2>
+<h3 id="1">1. 参数漂移问题</h3>
+<p><strong>错误</strong>：长时间运行后参数值变得不合理
+<strong>原因</strong>：缺乏持续激励，扰动被误认为参数变化
+<strong>解决</strong>：</p>
+<ul>
+<li>添加参数投影到已知物理范围</li>
+<li>使用σ-修正防止无界增长</li>
+<li>定期检查并复位异常参数</li>
+</ul>
+<h3 id="2">2. 初始瞬态过大</h3>
+<p><strong>错误</strong>：自适应开始时出现大的瞬态响应
+<strong>原因</strong>：初始参数误差大，自适应增益过高
+<strong>解决</strong>：</p>
+<ul>
+<li>使用合理的初始参数估计</li>
+<li>实施增益调度：初期小增益，逐渐增加</li>
+<li>添加瞬态性能约束</li>
+</ul>
+<h3 id="3">3. 高频振荡</h3>
+<p><strong>错误</strong>：控制信号出现高频抖动
+<strong>原因</strong>：未建模高频动态被激发
+<strong>解决</strong>：</p>
+<ul>
+<li>降低自适应增益</li>
+<li>添加低通滤波器</li>
+<li>使用L1架构分离带宽</li>
+</ul>
+<h3 id="4">4. 多参数耦合</h3>
+<p><strong>错误</strong>：MIMO系统参数收敛缓慢或振荡
+<strong>原因</strong>：参数间强耦合，条件数差
+<strong>解决</strong>：</p>
+<ul>
+<li>参数归一化和预处理</li>
+<li>使用不同的自适应增益</li>
+<li>考虑参数子集自适应</li>
+</ul>
+<h3 id="5">5. 噪声敏感</h3>
+<p><strong>错误</strong>：测量噪声导致参数持续变化
+<strong>原因</strong>：噪声被当作模型误差处理
+<strong>解决</strong>：</p>
+<ul>
+<li>使用死区修正</li>
+<li>低通滤波测量信号</li>
+<li>鲁棒自适应算法（如σ-修正）</li>
+</ul>
+<h3 id="_7">调试技巧</h3>
+<ol>
+<li><strong>参数监控</strong>：实时显示参数估计值和变化率</li>
+<li><strong>PE检验</strong>：在线计算并显示PE条件指标</li>
+<li><strong>分阶段调试</strong>：先固定参数验证控制器，再启动自适应</li>
+<li><strong>仿真验证</strong>：在仿真中测试极端条件</li>
+<li><strong>安全边界</strong>：始终实施参数和控制信号限制</li>
+</ol>
+<h2 id="_8">最佳实践检查清单</h2>
+<h3 id="_9">设计阶段</h3>
+<ul>
+<li>[ ] 明确不确定性来源（参数/结构/外扰）</li>
+<li>[ ] 评估参数变化范围和速率</li>
+<li>[ ] 选择合适的自适应方案（直接/间接）</li>
+<li>[ ] 确定性能指标和约束条件</li>
+<li>[ ] 设计PE条件满足策略</li>
+</ul>
+<h3 id="_10">实现阶段</h3>
+<ul>
+<li>[ ] 参数初始化基于物理知识</li>
+<li>[ ] 实施参数投影到合理范围</li>
+<li>[ ] 添加抗积分饱和机制</li>
+<li>[ ] 设计自适应增益调度策略</li>
+<li>[ ] 实现异常检测和恢复逻辑</li>
+</ul>
+<h3 id="_11">鲁棒性增强</h3>
+<ul>
+<li>[ ] 添加σ-修正或ε-修正</li>
+<li>[ ] 设计合适的死区</li>
+<li>[ ] 限制自适应速率</li>
+<li>[ ] 滤波高频信号</li>
+<li>[ ] 实施L1架构（如需要）</li>
+</ul>
+<h3 id="_12">验证测试</h3>
+<ul>
+<li>[ ] 测试标称条件性能</li>
+<li>[ ] 验证参数突变响应</li>
+<li>[ ] 检查噪声条件下的行为</li>
+<li>[ ] 测试饱和和约束处理</li>
+<li>[ ] 长时间运行稳定性测试</li>
+</ul>
+<h3 id="_13">性能优化</h3>
+<ul>
+<li>[ ] 调整自适应增益获得最佳收敛速度</li>
+<li>[ ] 优化遗忘因子平衡跟踪性和噪声抑制</li>
+<li>[ ] 设计探测信号改善PE</li>
+<li>[ ] 实施并发学习利用历史数据</li>
+<li>[ ] 考虑多模型方案处理大范围变化</li>
+</ul>
+<h3 id="_14">安全与监控</h3>
+<ul>
+<li>[ ] 实时监控参数估计值</li>
+<li>[ ] 检测和报警异常行为</li>
+<li>[ ] 实施故障检测和隔离</li>
+<li>[ ] 设计平滑切换到备份控制器</li>
+<li>[ ] 记录数据用于离线分析</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter10.html" class="nav-link prev">← 第10章：模型预测控制（MPC）</a><a href="chapter12.html" class="nav-link next">第12章：系统辨识 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

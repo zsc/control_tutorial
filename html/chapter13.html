@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第13章：航空航天控制系统</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">现代控制理论与应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：控制系统概述与数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：系统分析基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：经典控制器设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：状态空间方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：最优控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：卡尔曼滤波与随机控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：鲁棒控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：非线性控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：滑模控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：模型预测控制（MPC）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章：自适应控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：系统辨识</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章：航空航天控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章：工业自动化与过程控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章：自动驾驶控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章：机械臂与操作控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章：移动机器人与足式机器人控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter18.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第18章：学习与控制的结合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter19.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第19章：分布式与网络化控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter20.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第20章：量子控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter21.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第21章：工程实践与系统集成</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter22.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第22章：控制理论与强化学习的对比与融合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="13">第13章：航空航天控制系统</h1>
+<p>航空航天控制是控制理论最具挑战性和创新性的应用领域之一。从早期的飞行器稳定控制到现代的火箭回收、卫星编队飞行，航空航天控制不断推动着控制理论的发展边界。本章将系统介绍飞行器动力学建模、制导律设计、姿态控制等核心技术，并通过SpaceX火箭着陆、国际空间站机械臂等前沿案例，展示现代航空航天控制的最新成就。</p>
+<h2 id="131">13.1 飞行器动力学与控制</h2>
+<h3 id="1311">13.1.1 六自由度运动方程</h3>
+<p>飞行器在三维空间中具有六个自由度：三个平动（x, y, z）和三个转动（俯仰pitch、偏航yaw、滚转roll）。完整的动力学方程包括：</p>
+<p><strong>平动方程（体坐标系）：</strong>
+$$
+\begin{aligned}
+m\dot{u} &amp;= X - mg\sin\theta + m(rv - qw) \\
+m\dot{v} &amp;= Y + mg\cos\theta\sin\phi + m(pw - ru) \\
+m\dot{w} &amp;= Z + mg\cos\theta\cos\phi + m(qu - pv)
+\end{aligned}
+$$</p>
+<p>其中 $(u, v, w)$ 是体坐标系下的速度分量，$(p, q, r)$ 是角速度分量，$(X, Y, Z)$ 是气动力。</p>
+<p><strong>转动方程（欧拉方程）：</strong>
+$$
+\begin{aligned}
+I_x\dot{p} + (I_z - I_y)qr &amp;= L \\
+I_y\dot{q} + (I_x - I_z)pr &amp;= M \\
+I_z\dot{r} + (I_y - I_x)pq &amp;= N
+\end{aligned}
+$$</p>
+<p>其中 $(I_x, I_y, I_z)$ 是惯性矩，$(L, M, N)$ 是力矩。</p>
+<h3 id="1312">13.1.2 线性化与解耦</h3>
+<p>对于小扰动飞行，可以在平衡点附近线性化：</p>
+<p><strong>纵向运动（Longitudinal）：</strong>
+状态变量：$x_{lon} = [u, w, q, \theta]^T$
+控制输入：升降舵偏角 $\delta_e$，油门 $\delta_t$</p>
+<p>$$
+\dot{x}_{lon} = A_{lon}x_{lon} + B_{lon}u_{lon}
+$$</p>
+<p><strong>横侧向运动（Lateral-Directional）：</strong>
+状态变量：$x_{lat} = [v, p, r, \phi, \psi]^T$
+控制输入：副翼偏角 $\delta_a$，方向舵偏角 $\delta_r$</p>
+<p>$$
+\dot{x}_{lat} = A_{lat}x_{lat} + B_{lat}u_{lat}
+$$</p>
+<h3 id="1313">13.1.3 飞行模态分析</h3>
+<p>典型的飞行模态包括：</p>
+<ol>
+<li><strong>短周期模态（Short Period）</strong>：高频俯仰振荡，阻尼比 $\zeta_{sp} \approx 0.3-0.8$</li>
+<li><strong>长周期模态（Phugoid）</strong>：低频高度-速度耦合振荡，$\zeta_{ph} \approx 0.04-0.15$</li>
+<li><strong>荷兰滚模态（Dutch Roll）</strong>：偏航-滚转耦合振荡，$\zeta_{dr} \approx 0.08-0.25$</li>
+<li><strong>滚转模态（Roll Subsidence）</strong>：快速滚转收敛</li>
+<li><strong>螺旋模态（Spiral）</strong>：缓慢发散或收敛</li>
+</ol>
+<h3 id="1314">13.1.4 飞行控制律设计</h3>
+<p><strong>增稳系统（SAS - Stability Augmentation System）：</strong></p>
+<div class="codehilite"><pre><span></span><code>基本思路：增加阻尼，改善飞行品质
+俯仰增稳：δe = -Kq·q - Kα·α
+偏航增稳：δr = -Kr·r
+</code></pre></div>
+
+<p><strong>控制增强系统（CAS - Control Augmentation System）：</strong></p>
+<div class="codehilite"><pre><span></span><code>功能：改善操纵响应特性
+俯仰速率命令：q_cmd → PI控制器 → δe
+滚转速率命令：p_cmd → P控制器 → δa
+</code></pre></div>
+
+<p><strong>自动驾驶仪设计：</strong>
+高度保持控制器（双环结构）：</p>
+<div class="codehilite"><pre><span></span><code>外环：h_error → PI → θ_cmd
+内环：θ_cmd → 俯仰姿态控制 → δe
+</code></pre></div>
+
+<h3 id="1315">13.1.5 现代飞控架构</h3>
+<div class="codehilite"><pre><span></span><code>     飞行管理系统（FMS）
+           ↓
+     自动驾驶（Autopilot）
+           ↓
+     飞行控制律（Control Laws）
+           ↓
+     控制分配（Control Allocation）
+           ↓
+     作动器（Actuators）
+</code></pre></div>
+
+<p><strong>电传飞控（Fly-by-Wire）特点：</strong></p>
+<ul>
+<li>飞行包线保护</li>
+<li>载荷减缓控制</li>
+<li>重构控制能力</li>
+<li>主动颤振抑制</li>
+</ul>
+<h2 id="132">13.2 导弹制导律设计</h2>
+<h3 id="1321">13.2.1 制导问题描述</h3>
+<p>制导的目标是生成加速度指令，使导弹击中目标。基本几何关系：</p>
+<div class="codehilite"><pre><span></span><code>     目标T
+      ↗ R (相对距离)
+     ╱
+    ╱ λ (视线角)
+   ╱
+  ╱
+ 导弹M
+</code></pre></div>
+
+<p>相对运动方程：
+$$
+\begin{aligned}
+\dot{R} &amp;= V_T\cos(\gamma_T - \lambda) - V_M\cos(\gamma_M - \lambda) \\
+R\dot{\lambda} &amp;= V_T\sin(\gamma_T - \lambda) - V_M\sin(\gamma_M - \lambda)
+\end{aligned}
+$$</p>
+<h3 id="1322-png">13.2.2 比例导引律（PNG）</h3>
+<p>最经典的制导律，加速度指令正比于视线角速率：</p>
+<p>$$
+a_c = N'V_c\dot{\lambda}
+$$</p>
+<p>其中 $N'$ 是有效导航比（通常3-5），$V_c$ 是接近速度。</p>
+<p><strong>优点：</strong></p>
+<ul>
+<li>实现简单，计算量小</li>
+<li>对常值机动目标最优</li>
+<li>工程应用广泛</li>
+</ul>
+<p><strong>扩展形式：</strong></p>
+<ul>
+<li>真比例导引（TPN）：$a_c \perp \vec{V}_M$</li>
+<li>纯比例导引（PPN）：$a_c \perp \vec{R}$</li>
+</ul>
+<h3 id="1323">13.2.3 最优制导律</h3>
+<p>基于最优控制理论，最小化脱靶量和控制能量：</p>
+<p>$$
+J = \frac{1}{2}y^2(t_f) + \frac{1}{2}\int_0^{t_f} u^2(t)dt
+$$</p>
+<p>对于非机动目标，最优解为：
+$$
+u(t) = \frac{N(t)V_c}{t_{go}^2}Z
+$$</p>
+<p>其中 $t_{go}$ 是剩余飞行时间，$N(t) = 3 + \frac{t_{go}^2}{\tau^2}$</p>
+<h3 id="1324">13.2.4 滑模制导律</h3>
+<p>设计滑模面：
+$$
+s = \dot{\lambda} + k\lambda
+$$</p>
+<p>制导律：
+$$
+a_c = V_c\dot{\lambda} + k_1|s|^{1/2}\text{sign}(s) + k_2\int\text{sign}(s)dt
+$$</p>
+<p><strong>优势：</strong></p>
+<ul>
+<li>对目标机动鲁棒</li>
+<li>有限时间收敛</li>
+<li>适合拦截高机动目标</li>
+</ul>
+<h3 id="1325">13.2.5 现代制导技术</h3>
+<p><strong>预测制导：</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="mf">1.</span><span class="w"> </span><span class="n">预测目标轨迹</span>
+<span class="mf">2.</span><span class="w"> </span><span class="n">计算预测拦截点</span>
+<span class="mf">3.</span><span class="w"> </span><span class="n">生成最优轨迹</span>
+<span class="mf">4.</span><span class="w"> </span><span class="n">跟踪参考轨迹</span>
+</code></pre></div>
+
+<p><strong>协同制导（多弹协同）：</strong></p>
+<ul>
+<li>时间协同：同时到达</li>
+<li>角度协同：多方向攻击</li>
+<li>信息共享：目标状态估计</li>
+</ul>
+<h2 id="133">13.3 卫星姿态控制</h2>
+<h3 id="1331">13.3.1 姿态表示方法</h3>
+<p><strong>欧拉角：</strong>
+简单直观但存在奇异性（万向节锁）</p>
+<p><strong>四元数：</strong>
+$$
+q = q_0 + q_1i + q_2j + q_3k, \quad ||q|| = 1
+$$</p>
+<p>姿态运动学：
+$$
+\dot{q} = \frac{1}{2}\Omega(w)q
+$$</p>
+<p>其中：
+$$
+\Omega(w) = \begin{bmatrix}
+0 &amp; -w_x &amp; -w_y &amp; -w_z \\
+w_x &amp; 0 &amp; w_z &amp; -w_y \\
+w_y &amp; -w_z &amp; 0 &amp; w_x \\
+w_z &amp; w_y &amp; -w_x &amp; 0
+\end{bmatrix}
+$$</p>
+<h3 id="1332">13.3.2 执行机构</h3>
+<p><strong>反作用轮（Reaction Wheels）：</strong></p>
+<div class="codehilite"><pre><span></span><code>原理：角动量交换
+优点：精度高、连续控制
+缺点：饱和问题、需要卸载
+应用：高精度指向任务
+</code></pre></div>
+
+<p><strong>磁力矩器（Magnetorquers）：</strong></p>
+<div class="codehilite"><pre><span></span><code>原理：与地磁场相互作用
+优点：无消耗、可卸载动量
+缺点：控制受限、依赖磁场
+应用：低轨卫星、动量卸载
+</code></pre></div>
+
+<p><strong>推力器（Thrusters）：</strong></p>
+<div class="codehilite"><pre><span></span><code>原理：喷气反作用
+优点：力矩大、不饱和
+缺点：燃料限制、离散控制
+应用：大角度机动、轨道保持
+</code></pre></div>
+
+<h3 id="1333">13.3.3 控制律设计</h3>
+<p><strong>PD控制器（小角度）：</strong>
+$$
+\tau = -K_p\theta_e - K_d\omega
+$$</p>
+<p><strong>四元数反馈控制：</strong>
+$$
+\tau = -K_p\text{sgn}(q_{e0})q_{ev} - K_d\omega_e
+$$</p>
+<p>其中 $q_e$ 是误差四元数。</p>
+<p><strong>滑模控制（大角度机动）：</strong>
+滑模面：
+$$
+s = \omega + K q_{ev}
+$$</p>
+<p>控制律：
+$$
+\tau = -\omega \times J\omega - K_1s - K_2\text{sat}(s/\Phi)
+$$</p>
+<h3 id="1334">13.3.4 动量管理</h3>
+<p><strong>零动量系统：</strong></p>
+<ul>
+<li>总角动量接近零</li>
+<li>三轴稳定</li>
+<li>适合对地观测卫星</li>
+</ul>
+<p><strong>偏置动量系统：</strong></p>
+<ul>
+<li>一个轴有大角动量</li>
+<li>陀螺稳定效应</li>
+<li>适合自旋稳定卫星</li>
+</ul>
+<p><strong>动量卸载策略：</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="k">if</span> <span class="o">||</span><span class="n">h_wheels</span><span class="o">||</span> <span class="o">&gt;</span> <span class="n">h_threshold</span><span class="p">:</span>
+    <span class="n">τ_magnetic</span> <span class="o">=</span> <span class="n">compute_detumbling_torque</span><span class="p">()</span>
+    <span class="n">apply_magnetic_torque</span><span class="p">(</span><span class="n">τ_magnetic</span><span class="p">)</span>
+    <span class="n">compensate_with_wheels</span><span class="p">(</span><span class="o">-</span><span class="n">τ_magnetic</span><span class="p">)</span>
+</code></pre></div>
+
+<h2 id="134">13.4 编队飞行控制</h2>
+<h3 id="1341">13.4.1 相对运动动力学</h3>
+<p><strong>Hill-Clohessy-Wiltshire (HCW) 方程：</strong></p>
+<p>对于近圆轨道，从轨道坐标系看相对运动：
+$$
+\begin{aligned}
+\ddot{x} - 2n\dot{y} - 3n^2x &amp;= f_x/m \\
+\ddot{y} + 2n\dot{x} &amp;= f_y/m \\
+\ddot{z} + n^2z &amp;= f_z/m
+\end{aligned}
+$$</p>
+<p>其中 $n = \sqrt{\mu/a^3}$ 是轨道角速度。</p>
+<p><strong>自然编队构型：</strong></p>
+<p>无控制力时的周期解：
+$$
+\begin{aligned}
+x(t) &amp;= A\sin(nt + \phi) \\
+y(t) &amp;= -2A\cos(nt + \phi) + y_0 \\
+z(t) &amp;= B\sin(nt + \psi)
+\end{aligned}
+$$</p>
+<p>形成2:1的椭圆相对轨道。</p>
+<h3 id="1342">13.4.2 编队保持控制</h3>
+<p><strong>脉冲控制策略：</strong></p>
+<div class="codehilite"><pre><span></span><code>每个轨道周期执行一次机动
+目标：消除相对轨道漂移
+方法：基于状态转移矩阵
+
+Δv = Φ^(-1)(T)[x_des(T) - Φ(T)x_0]
+</code></pre></div>
+
+<p><strong>连续控制（LQR）：</strong></p>
+<p>性能指标：
+$$
+J = \int_0^{\infty} (x^TQx + u^TRu)dt
+$$</p>
+<p>反馈控制律：
+$$
+u = -Kx = -R^{-1}B^TPx
+$$</p>
+<p>其中P满足代数Riccati方程。</p>
+<h3 id="1343">13.4.3 编队重构</h3>
+<p><strong>最优燃料轨迹规划：</strong></p>
+<p>最小化总速度增量：
+$$
+\min \sum_{i=1}^{N} ||\Delta v_i||_1
+$$</p>
+<p>约束条件：</p>
+<ul>
+<li>避免碰撞：$||r_i - r_j|| \geq d_{min}$</li>
+<li>推力限制：$||u|| \leq u_{max}$</li>
+<li>终端约束：$x(t_f) = x_{target}$</li>
+</ul>
+<p><strong>基于凸优化的求解：</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 凸化后的问题</span>
+<span class="n">minimize</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="o">||</span><span class="n">Δv_i</span><span class="o">||</span><span class="n">_1</span><span class="p">)</span>
+<span class="n">subject</span> <span class="n">to</span><span class="p">:</span>
+    <span class="n">x</span><span class="p">(</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="o">=</span> <span class="n">A</span><span class="o">*</span><span class="n">x</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">+</span> <span class="n">B</span><span class="o">*</span><span class="n">u</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>  <span class="c1"># 动力学</span>
+    <span class="o">||</span><span class="n">x_i</span> <span class="o">-</span> <span class="n">x_j</span><span class="o">||</span> <span class="o">&gt;=</span> <span class="n">d_safe</span>    <span class="c1"># 防撞</span>
+    <span class="o">||</span><span class="n">u</span><span class="o">||</span> <span class="o">&lt;=</span> <span class="n">u_max</span>             <span class="c1"># 推力约束</span>
+    <span class="n">x</span><span class="p">(</span><span class="n">N</span><span class="p">)</span> <span class="o">=</span> <span class="n">x_target</span>           <span class="c1"># 终端约束</span>
+</code></pre></div>
+
+<h3 id="1344">13.4.4 分布式编队控制</h3>
+<p><strong>一致性协议：</strong>
+$$
+u_i = -\sum_{j \in \mathcal{N}_i} (x_i - x_j - \delta_{ij})
+$$</p>
+<p>其中 $\delta_{ij}$ 是期望相对位置。</p>
+<p><strong>虚拟结构法：</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="mf">1.</span><span class="w"> </span><span class="n">定义虚拟刚体参考框架</span>
+<span class="mf">2.</span><span class="w"> </span><span class="n">各卫星跟踪框架内的指定位置</span>
+<span class="mf">3.</span><span class="w"> </span><span class="n">虚拟框架根据任务需求运动</span>
+</code></pre></div>
+
+<p><strong>Leader-Follower架构：</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="n">Leader</span><span class="o">:</span><span class="w"> </span><span class="err">跟踪参考轨迹</span>
+<span class="n">Follower_i</span><span class="o">:</span><span class="w"> </span><span class="err">保持相对</span><span class="n">Leader的位置</span>
+<span class="w">    </span><span class="n">u_i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">K_p</span><span class="o">(</span><span class="n">r_i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">r_L</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="err">δ</span><span class="n">_i</span><span class="o">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">K_d</span><span class="o">(</span><span class="n">v_i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">v_L</span><span class="o">)</span>
+</code></pre></div>
+
+<h3 id="1345">13.4.5 应用案例</h3>
+<p><strong>地球观测（如A-Train）：</strong></p>
+<ul>
+<li>多卫星协同观测</li>
+<li>保持固定时间间隔</li>
+<li>轨道维持精度：±30秒</li>
+</ul>
+<p><strong>空间干涉测量（如LISA）：</strong></p>
+<ul>
+<li>超高精度编队（厘米级）</li>
+<li>激光测距反馈</li>
+<li>无拖曳控制技术</li>
+</ul>
+<p><strong>在轨服务：</strong></p>
+<ul>
+<li>接近与对接</li>
+<li>安全走廊设计</li>
+<li>六自由度相对控制</li>
+</ul>
+<h2 id="135-1spacex">13.5 深度案例1：SpaceX猎鹰火箭垂直着陆控制</h2>
+<h3 id="1351">13.5.1 任务概述与挑战</h3>
+<p>SpaceX的猎鹰9号一级火箭回收是航天史上的革命性成就。主要技术挑战：</p>
+<p><strong>动力学特性：</strong></p>
+<ul>
+<li>质量变化巨大（燃料消耗）</li>
+<li>气动特性复杂（超音速到亚音速）</li>
+<li>推力矢量控制延迟</li>
+<li>着陆精度要求：&lt; 10米</li>
+</ul>
+<p><strong>约束条件：</strong></p>
+<ul>
+<li>燃料极其有限（仅够一次着陆烧）</li>
+<li>推力不可调节（只能开关）</li>
+<li>最大攻角限制（防止失稳）</li>
+<li>着陆平台运动（海上回收）</li>
+</ul>
+<h3 id="1352">13.5.2 制导策略：凸优化方法</h3>
+<p><strong>轨迹优化问题：</strong></p>
+<p>最小化燃料消耗：
+$$
+\min \int_0^{t_f} ||T(t)||_2 dt
+$$</p>
+<p>动力学约束：
+$$
+\begin{aligned}
+\dot{r} &amp;= v \\
+\dot{v} &amp;= \frac{T}{m} + g + \frac{D}{m} \\
+\dot{m} &amp;= -\frac{||T||}{I_{sp}g_0}
+\end{aligned}
+$$</p>
+<p><strong>无损凸化（Lossless Convexification）：</strong></p>
+<p>原始非凸约束：
+$$
+T_{min} \leq ||T|| \leq T_{max}
+$$</p>
+<p>引入松弛变量 $\Gamma$：
+$$
+||T|| \leq \Gamma \leq T_{max}
+$$</p>
+<p>关键定理：最优解处 $||T^*|| = \Gamma^*$（无损）</p>
+<p><strong>二阶锥规划（SOCP）形式：</strong></p>
+<div class="codehilite"><pre><span></span><code>minimize: ∫Γ dt
+subject to:
+    动力学方程（线性）
+    ||T|| ≤ Γ（二阶锥约束）
+    姿态约束：||T_lateral|| ≤ tan(α_max)||T_axial||
+    滑翔锥约束：确保可达
+</code></pre></div>
+
+<h3 id="1353">13.5.3 实时轨迹生成</h3>
+<p><strong>连续凸化算法：</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">successive_convexification</span><span class="p">():</span>
+    <span class="n">x_ref</span> <span class="o">=</span> <span class="n">initial_guess</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">iteration</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_iter</span><span class="p">):</span>
+        <span class="c1"># 在参考轨迹处线性化</span>
+        <span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="n">linearize_dynamics</span><span class="p">(</span><span class="n">x_ref</span><span class="p">)</span>
+
+        <span class="c1"># 求解凸化子问题</span>
+        <span class="n">x_new</span> <span class="o">=</span> <span class="n">solve_socp</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">constraints</span><span class="p">)</span>
+
+        <span class="c1"># 信赖域更新</span>
+        <span class="k">if</span> <span class="n">cost</span><span class="p">(</span><span class="n">x_new</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">cost</span><span class="p">(</span><span class="n">x_ref</span><span class="p">):</span>
+            <span class="n">x_ref</span> <span class="o">=</span> <span class="n">x_new</span>
+            <span class="n">expand_trust_region</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">shrink_trust_region</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">converged</span><span class="p">():</span>
+            <span class="k">break</span>
+    <span class="k">return</span> <span class="n">x_ref</span>
+</code></pre></div>
+
+<p><strong>计算性能：</strong></p>
+<ul>
+<li>求解时间：&lt; 50ms</li>
+<li>更新频率：10-20 Hz</li>
+<li>鲁棒性：对初始猜测不敏感</li>
+</ul>
+<h3 id="1354">13.5.4 姿态控制系统</h3>
+<p><strong>格栅舵控制（大气层内）：</strong></p>
+<div class="codehilite"><pre><span></span><code>功能：提供气动控制力矩
+特点：可展开、耐高温
+控制律：PID + 前馈补偿
+挑战：非线性气动特性
+</code></pre></div>
+
+<p><strong>冷气推进器（大气层外）：</strong></p>
+<div class="codehilite"><pre><span></span><code>功能：姿态调整、翻转机动
+配置：多个推进器冗余设计
+控制分配：基于伪逆的最优分配
+</code></pre></div>
+
+<p><strong>推力矢量控制（TVC）：</strong></p>
+<div class="codehilite"><pre><span></span><code>执行机构：液压作动器
+响应时间：&lt; 100ms
+最大偏转角：±5度
+控制策略：跟踪制导指令 + 姿态稳定
+</code></pre></div>
+
+<h3 id="1355">13.5.5 终端着陆段控制</h3>
+<p><strong>"自杀式燃烧"（Suicide Burn）：</strong></p>
+<p>最优着陆策略：尽可能晚地点火，一次燃烧到速度为零。</p>
+<p>点火时机计算：
+$$
+h_{ignition} = \frac{v^2}{2a_{net}} + h_{margin}
+$$</p>
+<p>其中 $a_{net} = \frac{T}{m} - g$</p>
+<p><strong>着陆腿展开逻辑：</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="k">if</span> <span class="n">altitude</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="n">m</span> <span class="ow">and</span> <span class="n">velocity</span> <span class="o">&lt;</span> <span class="mi">50</span><span class="n">m</span><span class="o">/</span><span class="n">s</span><span class="p">:</span>
+    <span class="n">deploy_landing_legs</span><span class="p">()</span>
+    <span class="n">update_aerodynamic_model</span><span class="p">()</span>
+    <span class="n">reconfigure_controller_gains</span><span class="p">()</span>
+</code></pre></div>
+
+<h3 id="1356">13.5.6 创新点与启示</h3>
+<p><strong>技术创新：</strong></p>
+<ol>
+<li>凸优化实时求解（计算效率革命）</li>
+<li>推进剂最优利用（燃料极限挑战）</li>
+<li>多模态控制切换（全程自主）</li>
+<li>高精度状态估计（GPS + 雷达 + 视觉）</li>
+</ol>
+<p><strong>工程启示：</strong></p>
+<ul>
+<li>理论与工程深度结合</li>
+<li>快速迭代与飞行验证</li>
+<li>冗余设计与故障容错</li>
+<li>数据驱动的持续改进</li>
+</ul>
+<p><strong>成功率演进：</strong></p>
+<ul>
+<li>2015年：首次成功着陆</li>
+<li>2017年：成功率 &gt; 50%</li>
+<li>2020年：成功率 &gt; 95%</li>
+<li>2023年：连续100+次成功</li>
+</ul>
+<h2 id="136-2canadarm2">13.6 深度案例2：Canadarm2空间站机械臂遥操作控制</h2>
+<h3 id="1361">13.6.1 系统概述</h3>
+<p>Canadarm2是国际空间站的关键组件，负责站外货物搬运、航天员辅助、站体维护等任务。</p>
+<p><strong>物理参数：</strong></p>
+<ul>
+<li>长度：17.6米</li>
+<li>质量：1,800公斤</li>
+<li>自由度：7个旋转关节</li>
+<li>负载能力：116,000公斤（在微重力下）</li>
+<li>定位精度：±6厘米</li>
+</ul>
+<p><strong>特殊设计：</strong></p>
+<ul>
+<li>双端效应器（可"爬行"）</li>
+<li>力矩传感器（每个关节）</li>
+<li>视觉系统（多摄像头）</li>
+<li>完全冗余的控制系统</li>
+</ul>
+<h3 id="1362">13.6.2 运动学与动力学建模</h3>
+<p><strong>7自由度运动学：</strong></p>
+<p>冗余度解析：
+$$
+\dot{q} = J^{#}\dot{x} + (I - J^{#}J)\dot{q}_0
+$$</p>
+<p>其中 $J^{#}$ 是伪逆，$(I - J^{#}J)\dot{q}_0$ 是零空间运动。</p>
+<p><strong>微重力动力学：</strong></p>
+<p>考虑柔性和耦合效应：
+$$
+M(q)\ddot{q} + C(q,\dot{q})\dot{q} + K_e\Delta q + D_e\Delta\dot{q} = \tau + J^T F_{ext}
+$$</p>
+<p>其中 $K_e, D_e$ 表示结构柔性。</p>
+<h3 id="1363">13.6.3 控制模式</h3>
+<ol>
+<li><strong>位置控制模式：</strong></li>
+</ol>
+<div class="codehilite"><pre><span></span><code>用途：精确定位任务
+方法：关节空间PID控制
+特点：高精度、慢速度
+</code></pre></div>
+
+<ol start="2">
+<li><strong>速率控制模式：</strong></li>
+</ol>
+<div class="codehilite"><pre><span></span><code>用途：快速机动
+方法：笛卡尔空间速度控制
+输入：操纵杆速度指令
+映射：v_cmd → J^# → q_dot
+</code></pre></div>
+
+<ol start="3">
+<li><strong>力控制模式：</strong></li>
+</ol>
+<div class="codehilite"><pre><span></span><code>用途：装配、对接任务
+方法：阻抗控制
+力/位混合控制框架：
+τ = J^T[S_f F_d + S_p K_p(x_d - x)]
+</code></pre></div>
+
+<h3 id="1364">13.6.4 遥操作与时延补偿</h3>
+<p><strong>通信时延问题：</strong></p>
+<ul>
+<li>地面到ISS：~0.5-1秒往返</li>
+<li>操作员反馈延迟</li>
+<li>稳定性挑战</li>
+</ul>
+<p><strong>预测显示技术：</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">predictive_display</span><span class="p">():</span>
+    <span class="c1"># 基于当前状态预测未来位置</span>
+    <span class="n">x_predicted</span> <span class="o">=</span> <span class="n">simulate_forward</span><span class="p">(</span><span class="n">x_current</span><span class="p">,</span> <span class="n">v_cmd</span><span class="p">,</span> <span class="n">delay_time</span><span class="p">)</span>
+
+    <span class="c1"># 虚拟现实显示</span>
+    <span class="n">render_ghost_arm</span><span class="p">(</span><span class="n">x_predicted</span><span class="p">)</span>
+    <span class="n">render_actual_arm</span><span class="p">(</span><span class="n">x_current</span><span class="p">)</span>
+
+    <span class="c1"># 碰撞预警</span>
+    <span class="k">if</span> <span class="n">check_collision</span><span class="p">(</span><span class="n">x_predicted</span><span class="p">):</span>
+        <span class="n">alert_operator</span><span class="p">()</span>
+        <span class="n">suggest_alternative_path</span><span class="p">()</span>
+</code></pre></div>
+
+<p><strong>波变量方法：</strong></p>
+<p>保证时延系统无源性：
+$$
+\begin{aligned}
+u_m &amp;= \frac{1}{\sqrt{2b}}(F_m + bv_m) \\
+v_s &amp;= \frac{1}{b}(u_m(t-T) - \sqrt{\frac{b}{2}}F_s)
+\end{aligned}
+$$</p>
+<h3 id="1365">13.6.5 安全机制</h3>
+<p><strong>碰撞避免：</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="mf">1.</span><span class="w"> </span><span class="n">虚拟墙</span><span class="err">（</span><span class="n">软件限位</span><span class="err">）</span>
+<span class="mf">2.</span><span class="w"> </span><span class="n">关节限位保护</span>
+<span class="mf">3.</span><span class="w"> </span><span class="n">奇异点避免</span>
+<span class="mf">4.</span><span class="w"> </span><span class="n">动态安全包络</span>
+</code></pre></div>
+
+<p><strong>故障处理：</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">fault_detection_and_recovery</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">joint_torque</span> <span class="o">&gt;</span> <span class="n">threshold</span><span class="p">:</span>
+        <span class="c1"># 立即停止</span>
+        <span class="n">emergency_stop</span><span class="p">()</span>
+
+        <span class="c1"># 诊断故障</span>
+        <span class="n">fault_type</span> <span class="o">=</span> <span class="n">diagnose_fault</span><span class="p">()</span>
+
+        <span class="c1"># 重构控制</span>
+        <span class="k">if</span> <span class="n">fault_type</span> <span class="o">==</span> <span class="s2">&quot;joint_failure&quot;</span><span class="p">:</span>
+            <span class="n">reconfigure_to_reduced_dof</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="n">fault_type</span> <span class="o">==</span> <span class="s2">&quot;sensor_failure&quot;</span><span class="p">:</span>
+            <span class="n">switch_to_backup_sensor</span><span class="p">()</span>
+</code></pre></div>
+
+<h3 id="1366">13.6.6 典型任务执行</h3>
+<p><strong>货运飞船捕获：</strong></p>
+<div class="codehilite"><pre><span></span><code>阶段1：跟踪接近（视觉伺服）
+
+    - 目标识别与跟踪
+    - 相对速度匹配
+
+阶段2：捕获准备
+
+    - 末端执行器对准
+    - 安全检查
+
+阶段3：捕获执行
+
+    - 软接触
+    - 抓取确认
+    - 刚性连接
+
+阶段4：泊位操作
+
+    - 路径规划
+    - 协调运动控制
+    - 对接完成
+</code></pre></div>
+
+<h3 id="1367">13.6.7 技术创新与未来发展</h3>
+<p><strong>关键技术突破：</strong></p>
+<ol>
+<li>空间冗余度机械臂控制</li>
+<li>力/位混合控制实现</li>
+<li>高可靠性故障容错设计</li>
+<li>人机协作接口优化</li>
+</ol>
+<p><strong>未来发展方向：</strong></p>
+<ul>
+<li>AI辅助自主操作</li>
+<li>触觉反馈增强</li>
+<li>多臂协同控制</li>
+<li>在轨组装自动化</li>
+</ul>
+<h2 id="137-sergei-korolev-1907-1966">13.7 历史人物：Sergei Korolev (1907-1966)</h2>
+<p>谢尔盖·科罗廖夫是苏联航天计划的总设计师，被誉为"苏联航天之父"。他领导设计了世界第一颗人造卫星Sputnik、第一艘载人飞船东方号，开创了人类航天时代。</p>
+<p><strong>主要贡献：</strong></p>
+<ol>
+<li><strong>R-7洲际弹道导弹</strong>（1957）：成为所有苏联航天发射的基础</li>
+<li><strong>Sputnik卫星</strong>（1957）：首次实现轨道控制</li>
+<li><strong>东方号飞船</strong>（1961）：加加林首次载人航天</li>
+<li><strong>联盟号飞船设计</strong>：至今仍在使用</li>
+</ol>
+<p><strong>控制理论贡献：</strong></p>
+<ul>
+<li>开创了航天器姿态控制系统设计</li>
+<li>发展了多级火箭分离控制技术</li>
+<li>建立了载人航天生命保障控制系统</li>
+</ul>
+<p><strong>技术理念：</strong>
+"简单可靠优于复杂精巧" - 这一理念深刻影响了苏联/俄罗斯航天控制系统设计，强调鲁棒性和冗余性。</p>
+<h2 id="138">13.8 前沿专题：太空碎片清理与在轨服务控制</h2>
+<h3 id="1381">13.8.1 技术挑战</h3>
+<p><strong>目标特性：</strong></p>
+<ul>
+<li>非合作目标（无通信、无标记）</li>
+<li>复杂运动（翻滚、进动）</li>
+<li>未知惯性参数</li>
+<li>潜在碎片产生风险</li>
+</ul>
+<h3 id="1382">13.8.2 接近与捕获策略</h3>
+<p><strong>安全接近轨迹设计：</strong>
+$$
+\min J = \int_0^{t_f} (||u||^2 + \rho \cdot risk(x))dt
+$$</p>
+<p>风险函数考虑：</p>
+<ul>
+<li>碰撞概率</li>
+<li>逃逸路径可用性</li>
+<li>传感器可观性</li>
+</ul>
+<p><strong>自适应翻滚目标同步：</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">tumbling_synchronization</span><span class="p">():</span>
+    <span class="c1"># 估计目标运动</span>
+    <span class="n">ω_target</span> <span class="o">=</span> <span class="n">estimate_angular_velocity</span><span class="p">()</span>
+    <span class="n">I_target</span> <span class="o">=</span> <span class="n">estimate_inertia_tensor</span><span class="p">()</span>
+
+    <span class="c1"># 生成同步轨迹</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">time_horizon</span><span class="p">:</span>
+        <span class="c1"># 预测目标姿态</span>
+        <span class="n">q_target</span> <span class="o">=</span> <span class="n">propagate_attitude</span><span class="p">(</span><span class="n">ω_target</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+
+        <span class="c1"># 计算追踪器姿态指令</span>
+        <span class="n">q_cmd</span> <span class="o">=</span> <span class="n">compute_approach_attitude</span><span class="p">(</span><span class="n">q_target</span><span class="p">)</span>
+
+        <span class="c1"># 自适应控制补偿</span>
+        <span class="n">τ</span> <span class="o">=</span> <span class="n">adaptive_controller</span><span class="p">(</span><span class="n">q_cmd</span><span class="p">,</span> <span class="n">q_actual</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="1383">13.8.3 捕获机构与控制</h3>
+<p><strong>柔性捕获技术：</strong></p>
+<ul>
+<li>飞网捕获：动量吸收控制</li>
+<li>鱼叉系统：冲击缓冲控制</li>
+<li>机械臂抓取：柔顺控制</li>
+<li>离子束牵引：非接触式控制</li>
+</ul>
+<p><strong>捕获后稳定控制：</strong>
+组合体动力学：
+$$
+\begin{bmatrix}
+M_s &amp; 0 \\
+0 &amp; M_t
+\end{bmatrix}
+\begin{bmatrix}
+\ddot{x}_s \\
+\ddot{x}_t
+\end{bmatrix}
++
+\begin{bmatrix}
+K &amp; -K \\
+-K &amp; K
+\end{bmatrix}
+\begin{bmatrix}
+x_s \\
+x_t
+\end{bmatrix}
+= 
+\begin{bmatrix}
+F_s \\
+0
+\end{bmatrix}
+$$</p>
+<h3 id="1384">13.8.4 未来发展方向</h3>
+<ol>
+<li><strong>AI驱动的自主决策</strong></li>
+<li><strong>群体机器人协同清理</strong></li>
+<li><strong>激光烧蚀推进技术</strong></li>
+<li><strong>在轨制造与回收利用</strong></li>
+</ol>
+<h2 id="139">13.9 本章小结</h2>
+<p>本章系统介绍了航空航天控制的核心理论和前沿应用：</p>
+<p><strong>核心概念：</strong></p>
+<ol>
+<li><strong>飞行器动力学</strong>：六自由度建模、线性化、模态分析</li>
+<li><strong>制导律设计</strong>：比例导引、最优制导、滑模制导</li>
+<li><strong>姿态控制</strong>：四元数表示、执行机构选择、动量管理</li>
+<li><strong>编队飞行</strong>：HCW方程、编队保持、分布式控制</li>
+</ol>
+<p><strong>关键技术：</strong></p>
+<ul>
+<li>凸优化实时轨迹生成</li>
+<li>冗余度机械臂控制</li>
+<li>时延系统稳定性保证</li>
+<li>非合作目标捕获</li>
+</ul>
+<p><strong>工程实践：</strong></p>
+<ul>
+<li>多模态控制切换</li>
+<li>故障检测与重构</li>
+<li>安全约束处理</li>
+<li>人机协作界面</li>
+</ul>
+<p><strong>案例启示：</strong></p>
+<ul>
+<li>SpaceX：理论创新驱动工程突破</li>
+<li>Canadarm2：复杂系统的可靠性设计</li>
+<li>在轨服务：未来航天的新挑战</li>
+</ul>
+<p>航空航天控制将继续推动控制理论发展，特别是在自主性、鲁棒性和最优性的统一方面。</p>
+<h2 id="1310">13.10 练习题</h2>
+<h3 id="_1">基础题</h3>
+<p><strong>习题13.1</strong> 推导飞行器短周期模态的特征方程，并分析俯仰阻尼比对飞行品质的影响。</p>
+<details>
+<summary>提示</summary>
+<p>从纵向运动方程出发，保留俯仰角速度q和攻角α，忽略速度和高度变化。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>短周期特征方程：
+$$s^2 - (M_q + Z_\alpha)s + (M_qZ_\alpha - M_\alpha) = 0$$
+阻尼比：$\zeta = \frac{-(M_q + Z_\alpha)}{2\omega_n}$
+当$0.3 &lt; \zeta &lt; 0.8$时，飞机具有良好的操纵品质。</p>
+</details>
+<p><strong>习题13.2</strong> 设计一个卫星三轴稳定PD控制器，给定惯性矩阵$I = \text{diag}(100, 150, 120)$ kg⋅m²。</p>
+<details>
+<summary>提示</summary>
+<p>选择期望闭环极点，根据极点配置确定增益矩阵。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>控制律：$\tau = -K_p\theta - K_d\omega$
+建议增益：$K_p = \text{diag}(10, 15, 12)$，$K_d = \text{diag}(20, 30, 24)$
+闭环带宽约0.3 rad/s，阻尼比约0.7。</p>
+</details>
+<p><strong>习题13.3</strong> 推导比例导引律的脱靶量公式，假设目标做常值机动。</p>
+<details>
+<summary>提示</summary>
+<p>使用线性化模型，将问题转化为终端状态求解。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>脱靶量：
+$$y_{miss} = \frac{a_T t_{go}^2}{2(N-1)(N-2)}$$
+当$N &gt; 2$时，脱靶量有限；$N = 3$时对常值机动最优。</p>
+</details>
+<p><strong>习题13.4</strong> 计算两颗卫星在圆轨道上相位调整所需的速度增量，要求30分钟后相位差改变90度。</p>
+<details>
+<summary>提示</summary>
+<p>利用轨道周期与半长轴的关系，通过改变轨道高度实现相位调整。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>采用双脉冲Hohmann转移：
+第一次脉冲：$\Delta v_1 = 12.5$ m/s（升轨）
+第二次脉冲：$\Delta v_2 = -12.5$ m/s（降轨）
+总速度增量：25 m/s</p>
+</details>
+<h3 id="_2">挑战题</h3>
+<p><strong>习题13.5</strong> 设计一个火箭垂直着陆的滑模控制器，考虑质量时变和推力约束。</p>
+<details>
+<summary>提示</summary>
+<p>定义包含位置和速度误差的滑模面，使用超螺旋算法减少抖振。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>滑模面：$s = \dot{e} + \lambda_1 e + \lambda_2 \int e dt$
+控制律：
+$$T = m(g - \ddot{r}_d + \lambda_1\dot{e} + \lambda_2 e + k_1|s|^{1/2}\text{sign}(s) + k_2\int\text{sign}(s)dt)$$
+需要自适应质量估计：$\hat{m} = \hat{m}_0 - \alpha\int ||T||dt$</p>
+</details>
+<p><strong>习题13.6</strong> 分析空间机械臂抓取翻滚目标时的角动量转移问题，提出最优抓取策略。</p>
+<details>
+<summary>提示</summary>
+<p>考虑组合体质心位置变化和角动量守恒。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>最优抓取点：目标质心附近，最小化角动量转移
+抓取时机：当相对角速度最小时
+预补偿策略：</p>
+<ol>
+<li>预先调整基座姿态储备角动量容量</li>
+<li>利用反作用轮预加载反向角动量</li>
+<li>抓取后立即启动消旋控制
+最优准则：$\min(||H_{combined}||_2 + \gamma||u||_2)$</li>
+</ol>
+</details>
+<p><strong>习题13.7</strong> 推导考虑J2摄动的编队飞行相对运动方程，设计长期稳定的编队构型。</p>
+<details>
+<summary>提示</summary>
+<p>J2项导致轨道面进动，需要匹配各卫星的进动率。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>J2摄动下的相对运动：
+$$\ddot{\vec{r}} = -\frac{\mu}{r^3}\vec{r} + \vec{a}_{J2}$$
+稳定条件：</p>
+<ol>
+<li>匹配半长轴（消除相对漂移）</li>
+<li>匹配偏心率矢量（消除相对振荡）</li>
+<li>匹配倾角或补偿进动率差异
+稳定构型：e-i矢量分离法，保持$\Delta\vec{e} \perp \Delta\vec{i}$</li>
+</ol>
+</details>
+<p><strong>习题13.8</strong> 设计一个应对通信时延的遥操作控制系统，保证1秒往返时延下的稳定性。</p>
+<details>
+<summary>提示</summary>
+<p>使用波变量或预测控制方法。</p>
+</details>
+<details>
+<summary>答案</summary>
+<p>波变量设计：
+主端：$u_m = \sqrt{b/2}(v_m + F_m/b)$
+从端：$F_s = \sqrt{2b}u_m(t-T) - bv_s$
+稳定性条件：保证无源性，$\int F_m^Tv_m dt + \int F_s^Tv_s dt \geq 0$
+增强措施：</p>
+<ol>
+<li>Smith预测器补偿已知时延</li>
+<li>自适应阻尼调节</li>
+<li>虚拟夹具限制危险动作</li>
+</ol>
+</details>
+<h2 id="1311_1">13.11 常见陷阱与错误</h2>
+<h3 id="_3">建模陷阱</h3>
+<ol>
+<li>
+<p><strong>忽略陀螺效应</strong>
+   - 错误：高速旋转部件的陀螺力矩被忽略
+   - 后果：姿态控制出现耦合振荡
+   - 正确：包含$\omega \times H$项</p>
+</li>
+<li>
+<p><strong>线性化范围过度扩展</strong>
+   - 错误：大角度机动仍使用小角度近似
+   - 后果：控制性能严重退化
+   - 正确：分段线性化或使用非线性控制</p>
+</li>
+<li>
+<p><strong>刚体假设不当</strong>
+   - 错误：大型结构忽略柔性
+   - 后果：激发结构振动
+   - 正确：包含柔性模态，设计陷波滤波器</p>
+</li>
+</ol>
+<h3 id="_4">控制设计陷阱</h3>
+<ol start="4">
+<li>
+<p><strong>执行器饱和处理不当</strong>
+   - 错误：未考虑控制力矩限制
+   - 后果：积分饱和，系统失稳
+   - 正确：抗饱和设计，控制分配优化</p>
+</li>
+<li>
+<p><strong>传感器噪声低估</strong>
+   - 错误：过高的微分增益
+   - 后果：控制信号高频振荡
+   - 正确：适当滤波，鲁棒性设计</p>
+</li>
+<li>
+<p><strong>模态耦合忽视</strong>
+   - 错误：独立设计各通道控制器
+   - 后果：出现意外的交叉耦合
+   - 正确：多变量控制设计</p>
+</li>
+</ol>
+<h3 id="_5">实施陷阱</h3>
+<ol start="7">
+<li>
+<p><strong>采样频率选择不当</strong>
+   - 错误：控制频率接近结构频率
+   - 后果：激发共振
+   - 正确：控制带宽&lt; 1/10采样频率</p>
+</li>
+<li>
+<p><strong>坐标系混淆</strong>
+   - 错误：体坐标系与惯性坐标系混用
+   - 后果：控制方向错误
+   - 正确：明确定义，仔细转换</p>
+</li>
+<li>
+<p><strong>单位不一致</strong>
+   - 错误：角度/弧度混用
+   - 后果：增益错误数量级
+   - 正确：统一单位系统</p>
+</li>
+<li>
+<p><strong>忽略计算延迟</strong></p>
+<ul>
+<li>错误：假设控制即时执行</li>
+<li>后果：相位滞后导致不稳定</li>
+<li>正确：补偿已知延迟</li>
+</ul>
+</li>
+</ol>
+<h2 id="1312_1">13.12 最佳实践检查清单</h2>
+<h3 id="_6">系统设计审查</h3>
+<ul>
+<li>[ ] <strong>需求明确</strong></li>
+<li>性能指标量化（精度、速度、稳定时间）</li>
+<li>约束条件完整（功率、质量、体积）</li>
+<li>
+<p>环境条件定义（温度、辐射、振动）</p>
+</li>
+<li>
+<p>[ ] <strong>建模完整性</strong></p>
+</li>
+<li>包含所有主要动力学效应</li>
+<li>不确定性范围量化</li>
+<li>
+<p>模型验证计划</p>
+</li>
+<li>
+<p>[ ] <strong>冗余设计</strong></p>
+</li>
+<li>关键传感器冗余</li>
+<li>执行机构冗余</li>
+<li>控制模式备份</li>
+</ul>
+<h3 id="_7">控制器设计审查</h3>
+<ul>
+<li>[ ] <strong>稳定性保证</strong></li>
+<li>全包线稳定性分析</li>
+<li>增益裕度 &gt; 6dB</li>
+<li>
+<p>相位裕度 &gt; 45°</p>
+</li>
+<li>
+<p>[ ] <strong>性能验证</strong></p>
+</li>
+<li>标称性能满足要求</li>
+<li>最坏情况分析</li>
+<li>
+<p>蒙特卡洛仿真</p>
+</li>
+<li>
+<p>[ ] <strong>鲁棒性检查</strong></p>
+</li>
+<li>参数摄动分析</li>
+<li>未建模动态影响</li>
+<li>外部干扰抑制</li>
+</ul>
+<h3 id="_8">实施验证</h3>
+<ul>
+<li>[ ] <strong>软件实现</strong></li>
+<li>数值稳定性验证</li>
+<li>溢出保护</li>
+<li>
+<p>异常处理完备</p>
+</li>
+<li>
+<p>[ ] <strong>硬件在环测试</strong></p>
+</li>
+<li>时序满足要求</li>
+<li>接口正确性</li>
+<li>
+<p>故障注入测试</p>
+</li>
+<li>
+<p>[ ] <strong>集成测试</strong></p>
+</li>
+<li>模态切换逻辑</li>
+<li>紧急情况处理</li>
+<li>长时间运行稳定性</li>
+</ul>
+<h3 id="_9">运行维护</h3>
+<ul>
+<li>[ ] <strong>监控诊断</strong></li>
+<li>关键参数遥测</li>
+<li>异常检测算法</li>
+<li>
+<p>性能退化跟踪</p>
+</li>
+<li>
+<p>[ ] <strong>在轨标定</strong></p>
+</li>
+<li>传感器零偏校正</li>
+<li>控制参数优化</li>
+<li>
+<p>模型更新机制</p>
+</li>
+<li>
+<p>[ ] <strong>应急预案</strong></p>
+</li>
+<li>故障模式分析</li>
+<li>降级运行方案</li>
+<li>恢复程序定义</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter12.html" class="nav-link prev">← 第12章：系统辨识</a><a href="chapter14.html" class="nav-link next">第14章：工业自动化与过程控制 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
