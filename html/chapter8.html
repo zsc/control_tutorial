@@ -121,6 +121,90 @@
                     </div>
                 
                     <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章：自适应控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：系统辨识</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章：航空航天控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章：工业自动化与过程控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章：自动驾驶控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章：机械臂与操作控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章：移动机器人与足式机器人控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter18.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第18章：学习与控制的结合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter19.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第19章：分布式与网络化控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter20.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第20章：量子控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter21.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第21章：工程实践与系统集成</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter22.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第22章：控制理论与强化学习的对比与融合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
                         <a href="CLAUDE.html" class="tree-link">
                             <span class="tree-icon">📄</span>
                             <span class="tree-title">Untitled</span>
@@ -135,27 +219,74 @@
                 <h1 id="8">第8章：非线性控制系统</h1>
 <p>非线性控制是现代控制理论的核心分支，处理实际系统中普遍存在的非线性特性。与线性系统不同，非线性系统展现出丰富而复杂的动态行为，包括极限环、分岔、混沌等现象。本章将系统介绍非线性控制的基本理论和设计方法，从相平面分析到Lyapunov稳定性理论，再到现代的反步法设计，为理解和设计复杂控制系统奠定基础。</p>
 <h2 id="81">8.1 相平面分析</h2>
-<p>相平面分析是研究二阶非线性系统的直观工具，通过在状态空间中绘制系统轨迹来理解系统的全局行为。</p>
+<p>相平面分析是研究二阶非线性系统的直观工具，通过在状态空间中绘制系统轨迹来理解系统的全局行为。这种方法虽然仅适用于二维系统，但提供的几何直觉对理解高维系统同样有价值。相平面分析在工程实践中广泛应用于继电器控制系统、振荡器设计、以及飞行器姿态动力学分析。</p>
 <h3 id="811">8.1.1 基本概念</h3>
 <p>考虑二阶自治系统：
 $$\begin{aligned}
 \dot{x}_1 &amp;= f_1(x_1, x_2) \\
 \dot{x}_2 &amp;= f_2(x_1, x_2)
 \end{aligned}$$
-相平面是以 $x_1$ 和 $x_2$ 为坐标轴的平面，系统的每个状态对应平面上的一点，系统演化形成相轨迹。</p>
+相平面是以 $x_1$ 和 $x_2$ 为坐标轴的平面，系统的每个状态对应平面上的一点，系统演化形成相轨迹。相轨迹具有以下基本性质：</p>
+<p><strong>唯一性定理</strong>：如果 $f_1$ 和 $f_2$ 满足Lipschitz条件，则通过相平面上任一点（除奇点外）有且仅有一条相轨迹。这意味着相轨迹不会相交（除了在奇点处）。</p>
+<p><strong>方向场</strong>：在相平面的每一点 $(x_1, x_2)$，系统状态的变化方向由向量场 $[f_1(x_1, x_2), f_2(x_1, x_2)]^T$ 决定。相轨迹总是沿着向量场的方向演化。</p>
 <p><strong>奇点分类</strong>：系统的平衡点（奇点）满足 $f_1(x_1^*, x_2^*) = 0, f_2(x_1^*, x_2^*) = 0$。在平衡点附近线性化：
 $$\Delta \dot{x} = A \Delta x, \quad A = \begin{bmatrix} \frac{\partial f_1}{\partial x_1} &amp; \frac{\partial f_1}{\partial x_2} \\ \frac{\partial f_2}{\partial x_1} &amp; \frac{\partial f_2}{\partial x_2} \end{bmatrix}_{(x_1^*, x_2^*)}$$
 根据雅可比矩阵 $A$ 的特征值 $\lambda_1, \lambda_2$，奇点可分为：</p>
 <ul>
 <li><strong>节点（Node）</strong>：$\lambda_1, \lambda_2$ 实数且同号</li>
-<li><strong>鞍点（Saddle）</strong>：$\lambda_1, \lambda_2$ 实数且异号</li>
-<li><strong>焦点（Focus）</strong>：$\lambda_1, \lambda_2$ 为共轭复数，实部非零</li>
-<li><strong>中心（Center）</strong>：$\lambda_1, \lambda_2$ 为纯虚数</li>
+<li>稳定节点：$\lambda_1, \lambda_2 &lt; 0$，轨迹单调收敛到平衡点</li>
+<li>不稳定节点：$\lambda_1, \lambda_2 &gt; 0$，轨迹单调发散</li>
+<li>
+<p>退化节点：$\lambda_1 = \lambda_2$，具有星形轨迹模式</p>
+</li>
+<li>
+<p><strong>鞍点（Saddle）</strong>：$\lambda_1, \lambda_2$ 实数且异号</p>
+</li>
+<li>存在稳定流形和不稳定流形</li>
+<li>仅有四条特殊轨迹收敛或发散于鞍点</li>
+<li>
+<p>其他轨迹呈双曲线形状绕过鞍点</p>
+</li>
+<li>
+<p><strong>焦点（Focus）</strong>：$\lambda_1, \lambda_2 = \sigma \pm j\omega$ 为共轭复数</p>
+</li>
+<li>稳定焦点：$\sigma &lt; 0$，轨迹螺旋收敛</li>
+<li>不稳定焦点：$\sigma &gt; 0$，轨迹螺旋发散</li>
+<li>
+<p>螺旋的频率由 $\omega$ 决定</p>
+</li>
+<li>
+<p><strong>中心（Center）</strong>：$\lambda_1, \lambda_2 = \pm j\omega$ 为纯虚数</p>
+</li>
+<li>轨迹形成闭合椭圆</li>
+<li>系统保守，无能量耗散</li>
+<li>结构不稳定：微小扰动可能变为焦点</li>
+</ul>
+<p><strong>非线性效应的影响</strong>：线性化分析仅在平衡点附近有效。远离平衡点时，非线性项可能导致：</p>
+<ul>
+<li>多个平衡点的存在</li>
+<li>极限环的产生</li>
+<li>同宿轨道和异宿轨道</li>
+<li>混沌行为（三维及以上系统）</li>
 </ul>
 <h3 id="812">8.1.2 绘制相轨迹的方法</h3>
+<p>相轨迹的绘制是理解非线性系统行为的关键技术。除了数值仿真外，还有几种解析和半解析方法可以帮助我们构建相平面图。</p>
 <p><strong>等倾线法</strong>：相轨迹的斜率为：
 $$\frac{dx_2}{dx_1} = \frac{f_2(x_1, x_2)}{f_1(x_1, x_2)}$$
-等倾线是斜率相同的点的集合，通过绘制不同斜率的等倾线可以构建相平面图。</p>
+等倾线是斜率相同的点的集合。对于给定斜率 $m$，等倾线满足：
+$$\frac{f_2(x_1, x_2)}{f_1(x_1, x_2)} = m$$
+通过绘制不同斜率的等倾线（如 $m = -2, -1, 0, 1, 2, \infty$），可以确定相轨迹在各点的切线方向，进而手工绘制相轨迹。</p>
+<p><strong>Liénard平面法</strong>：对于形如 $\ddot{x} + f(x)\dot{x} + g(x) = 0$ 的系统，引入Liénard变换：
+$$y = \dot{x} + F(x), \quad F(x) = \int_0^x f(s)ds$$
+系统变为：
+$$\begin{aligned}
+\dot{x} &amp;= y - F(x) \\
+\dot{y} &amp;= -g(x)
+\end{aligned}$$
+这种变换常能简化相轨迹的分析，特别是对于Van der Pol类振荡器。</p>
+<p><strong>能量法</strong>：对于保守系统，总能量 $E = T + V$ 是常数，相轨迹沿等能量曲线运动。例如，无阻尼摆的相轨迹满足：
+$$\frac{1}{2}\dot{\theta}^2 - \cos\theta = E$$
+不同能量水平对应不同类型的运动：振荡、旋转或分界轨道。</p>
 <p><strong>例子：Van der Pol振荡器</strong>
 $$\ddot{x} + \mu(x^2 - 1)\dot{x} + x = 0$$
 转换为状态方程：
@@ -163,59 +294,240 @@ $$\begin{aligned}
 \dot{x}_1 &amp;= x_2 \\
 \dot{x}_2 &amp;= -x_1 - \mu(x_1^2 - 1)x_2
 \end{aligned}$$
-当 $\mu &gt; 0$ 时，系统存在稳定的极限环：</p>
+Van der Pol振荡器展现了自激振荡现象，其行为随参数 $\mu$ 变化：</p>
+<ul>
+<li>当 $\mu = 0$：系统退化为谐振子，原点是中心</li>
+<li>当 $0 &lt; \mu &lt; 2$：原点变为不稳定焦点，存在稳定极限环</li>
+<li>当 $\mu &gt; 2$：原点变为不稳定节点，极限环幅度增大</li>
+<li>当 $\mu \gg 1$：出现松弛振荡，交替快慢动态</li>
+</ul>
+<p>当 $\mu &gt; 0$ 时，系统存在唯一稳定的极限环：</p>
 <div class="codehilite"><pre><span></span><code><span class="w">     </span><span class="n">x2</span>
 <span class="w">      </span>↑
-<span class="w">      </span>│<span class="w">     </span>╭─────╮
+<span class="w">   </span><span class="m">3</span><span class="w">  </span>│<span class="w">     </span>╭─────╮
 <span class="w">      </span>│<span class="w">   </span>╱<span class="w">       </span>╲
-<span class="w">      </span>│<span class="w">  </span>│<span class="w">         </span>│<span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span>极限环
+<span class="w">   </span><span class="m">0</span><span class="w">  </span>│<span class="w">  </span>│<span class="w">    </span>•<span class="w">    </span>│<span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span>极限环（不稳定平衡点在中心）
 <span class="w">  </span>────┼──┼─────────┼──→<span class="w"> </span><span class="n">x1</span>
 <span class="w">      </span>│<span class="w">  </span>│<span class="w">         </span>│
-<span class="w">      </span>│<span class="w">   </span>╲<span class="w">       </span>╱
+<span class="w">  </span><span class="m">-3</span><span class="w">  </span>│<span class="w">   </span>╲<span class="w">       </span>╱
 <span class="w">      </span>│<span class="w">     </span>╰─────╯
-<span class="w">      </span>│
+<span class="w">      </span>│<span class="w">    </span><span class="m">-2</span><span class="w">  </span><span class="m">0</span><span class="w">  </span><span class="m">2</span>
 </code></pre></div>
 
-<h3 id="813">8.1.3 极限环与分岔</h3>
-<p><strong>极限环</strong>是相平面中的孤立闭轨迹，表示系统的周期解。极限环可以是：</p>
+<p><strong>数值方法注意事项</strong>：</p>
 <ul>
-<li>稳定的：邻近轨迹螺旋收敛</li>
-<li>不稳定的：邻近轨迹螺旋发散</li>
-<li>半稳定的：一侧收敛，一侧发散</li>
+<li>选择合适的积分步长，避免数值发散</li>
+<li>使用辛积分器保持相空间体积（对哈密顿系统）</li>
+<li>长时间仿真需要考虑数值误差累积</li>
 </ul>
-<p><strong>Poincaré-Bendixson定理</strong>：在平面上，如果一个有界区域内不包含平衡点，且轨迹不能离开该区域，则必存在极限环。</p>
+<h3 id="813">8.1.3 极限环与分岔</h3>
+<p>极限环是非线性系统特有的现象，在振荡器设计、生物节律、化学反应等领域有重要应用。</p>
+<p><strong>极限环的定义与性质</strong></p>
+<p>极限环是相平面中的孤立闭轨迹，表示系统的周期解。与线性系统的中心不同，极限环具有结构稳定性：</p>
+<ul>
+<li><strong>稳定极限环</strong>：邻近轨迹从内外两侧螺旋收敛，对应自持振荡</li>
+<li><strong>不稳定极限环</strong>：邻近轨迹螺旋发散，形成吸引域边界</li>
+<li><strong>半稳定极限环</strong>：一侧收敛一侧发散，常出现在分岔点</li>
+</ul>
+<p><strong>极限环的存在性判据</strong></p>
+<p><strong>Poincaré-Bendixson定理</strong>：设 $R$ 是平面上的有界闭区域，如果：</p>
+<ol>
+<li>向量场在 $R$ 上连续可微</li>
+<li>$R$ 内不包含平衡点</li>
+<li>存在正向轨迹完全包含在 $R$ 内</li>
+</ol>
+<p>则 $R$ 内必存在极限环。</p>
+<p><strong>Bendixson判据</strong>（负判据）：如果散度 $\nabla \cdot f = \frac{\partial f_1}{\partial x_1} + \frac{\partial f_2}{\partial x_2}$ 在单连通区域内不变号且不恒为零，则该区域内不存在极限环。</p>
+<p><strong>Dulac判据</strong>：如果存在函数 $B(x_1, x_2)$ 使得 $\nabla \cdot (Bf)$ 在区域内不变号，则无极限环。</p>
+<p><strong>分岔现象</strong></p>
+<p>分岔是系统定性行为随参数变化发生突变的现象。主要类型包括：</p>
+<ol>
+<li>
+<p><strong>Hopf分岔</strong>：平衡点稳定性改变，产生或消失极限环
+   - 超临界Hopf分岔：稳定平衡点变为不稳定，产生小幅稳定极限环
+   - 亚临界Hopf分岔：不稳定极限环收缩到平衡点，可能导致跳跃现象</p>
+</li>
+<li>
+<p><strong>鞍结分岔</strong>：两个平衡点碰撞消失
+   - 出现在 $\dot{x} = r - x^2$ 类系统
+   - 临界慢化现象：接近分岔点时响应变慢</p>
+</li>
+<li>
+<p><strong>叉形分岔</strong>：一个平衡点分裂为三个
+   - 超临界：$\dot{x} = rx - x^3$，平滑过渡
+   - 亚临界：$\dot{x} = rx + x^3$，突变和滞后</p>
+</li>
+</ol>
+<p><strong>工程应用实例</strong></p>
+<p><strong>继电器反馈系统</strong>：考虑带继电器的伺服系统：
+$$\ddot{x} + 2\zeta\omega_n\dot{x} + \omega_n^2 x = \omega_n^2 \cdot \text{sgn}(-x)$$
+系统产生稳定的方波极限环，频率和幅度可通过描述函数法分析。这种自振荡用于：</p>
+<ul>
+<li>继电器自整定PID控制器</li>
+<li>振动试验台</li>
+<li>PWM功率变换器</li>
+</ul>
 <h2 id="82-lyapunov">8.2 Lyapunov稳定性理论</h2>
-<p>Lyapunov方法是分析非线性系统稳定性的最重要工具，无需求解微分方程即可判断稳定性。</p>
+<p>Lyapunov方法是分析非线性系统稳定性的最重要工具，无需求解微分方程即可判断稳定性。这种方法的威力在于其普适性：从机械系统到生物系统，从电路到经济模型，Lyapunov理论提供了统一的稳定性分析框架。</p>
 <h3 id="821">8.2.1 稳定性定义</h3>
-<p>考虑系统 $\dot{x} = f(x)$，其中 $f(0) = 0$（原点为平衡点）。</p>
-<p><strong>Lyapunov稳定</strong>：对任意 $\epsilon &gt; 0$，存在 $\delta &gt; 0$，使得当 $|x(0)| &lt; \delta$ 时，对所有 $t \geq 0$ 有 $|x(t)| &lt; \epsilon$。</p>
-<p><strong>渐近稳定</strong>：Lyapunov稳定且 $\lim_{t \to \infty} x(t) = 0$。</p>
-<p><strong>指数稳定</strong>：存在常数 $c &gt; 0, \alpha &gt; 0$，使得 $|x(t)| \leq c|x(0)|e^{-\alpha t}$。</p>
+<p>稳定性是控制系统最基本的要求。不同的稳定性概念对应不同的性能要求和应用场景。</p>
+<p>考虑自治系统 $\dot{x} = f(x)$，其中 $f: \mathbb{R}^n \to \mathbb{R}^n$ 局部Lipschitz连续，$f(0) = 0$（原点为平衡点）。</p>
+<p><strong>Lyapunov稳定（稳定性）</strong>：平衡点 $x = 0$ 是Lyapunov稳定的，如果对任意 $\epsilon &gt; 0$，存在 $\delta(\epsilon) &gt; 0$，使得：
+$$|x(0)| &lt; \delta \Rightarrow |x(t)| &lt; \epsilon, \quad \forall t \geq 0$$
+直观理解：初始状态足够接近平衡点时，轨迹永远不会远离。这是最弱的稳定性要求。</p>
+<p><strong>渐近稳定</strong>：平衡点既是Lyapunov稳定的，又满足：
+$$|x(0)| &lt; \delta \Rightarrow \lim_{t \to \infty} x(t) = 0$$
+这保证了系统最终收敛到平衡点，是实际控制系统的基本要求。</p>
+<p><strong>指数稳定</strong>：存在常数 $c \geq 1, \alpha &gt; 0, \delta &gt; 0$，使得：
+$$|x(0)| &lt; \delta \Rightarrow |x(t)| \leq c|x(0)|e^{-\alpha t}, \quad \forall t \geq 0$$
+指数稳定保证了收敛速率，$\alpha$ 称为收敛率。这在需要快速响应的系统中至关重要。</p>
+<p><strong>全局稳定性</strong>：上述定义中如果 $\delta$ 可以任意大（对渐近稳定）或对所有初始条件成立（对指数稳定），则称为全局稳定。</p>
+<p><strong>有限时间稳定</strong>：存在函数 $T(x_0) &lt; \infty$，使得：
+$$x(t) = 0, \quad \forall t \geq T(x_0)$$
+这在需要快速精确到达目标的应用中很重要，如导弹制导。</p>
+<p><strong>输入-状态稳定（ISS）</strong>：对带输入的系统 $\dot{x} = f(x,u)$，如果存在函数 $\beta \in \mathcal{KL}$ 和 $\gamma \in \mathcal{K}$，使得：
+$$|x(t)| \leq \beta(|x_0|, t) + \gamma(\sup_{0 \leq \tau \leq t}|u(\tau)|)$$
+ISS概念统一处理了稳定性和输入输出增益。</p>
 <h3 id="822-lyapunov">8.2.2 Lyapunov直接法</h3>
-<p><strong>定理（Lyapunov稳定性定理）</strong>：若存在连续可微函数 $V(x)$ 满足：</p>
+<p>Lyapunov直接法（第二方法）通过构造能量类函数来判断稳定性，避免了求解微分方程的困难。</p>
+<p><strong>正定函数与类$\mathcal{K}$函数</strong></p>
+<p>定义：$V: \mathbb{R}^n \to \mathbb{R}$ 是正定的，如果：</p>
+<ul>
+<li>$V(0) = 0$</li>
+<li>$V(x) &gt; 0$ 对所有 $x \neq 0$</li>
+</ul>
+<p>函数 $\alpha: [0,a) \to [0,\infty)$ 属于类$\mathcal{K}$，如果它连续、严格递增且 $\alpha(0) = 0$。</p>
+<p><strong>Lyapunov稳定性定理</strong></p>
+<p><strong>定理（基本Lyapunov定理）</strong>：设 $V: D \to \mathbb{R}$ 是连续可微的，其中 $D \subset \mathbb{R}^n$ 是包含原点的开集。</p>
 <ol>
-<li>$V(0) = 0$ 且 $V(x) &gt; 0$ 对所有 $x \neq 0$（正定）</li>
-<li>$\dot{V}(x) = \nabla V \cdot f(x) \leq 0$（负半定）</li>
+<li>
+<p>如果 $V$ 正定且 $\dot{V}(x) = \frac{\partial V}{\partial x} f(x) \leq 0$，则原点Lyapunov稳定。</p>
+</li>
+<li>
+<p>如果 $V$ 正定且 $\dot{V}(x) &lt; 0$ 对所有 $x \neq 0$，则原点渐近稳定。</p>
+</li>
+<li>
+<p>如果存在 $\alpha_1, \alpha_2, \alpha_3 \in \mathcal{K}$ 使得：
+$$\alpha_1(|x|) \leq V(x) \leq \alpha_2(|x|)$$
+   $$\dot{V}(x) \leq -\alpha_3(|x|)$$
+则原点全局渐近稳定。</p>
+</li>
+<li>
+<p>如果存在常数 $c_1, c_2, c_3, p &gt; 0$ 使得：
+$$c_1|x|^p \leq V(x) \leq c_2|x|^p$$
+   $$\dot{V}(x) \leq -c_3|x|^p$$
+则原点指数稳定。</p>
+</li>
 </ol>
-<p>则原点是Lyapunov稳定的。若 $\dot{V}(x) &lt; 0$ 对所有 $x \neq 0$（负定），则原点是渐近稳定的。</p>
-<p><strong>La Salle不变性原理</strong>：即使 $\dot{V}$ 只是负半定，如果系统不能停留在 $\dot{V} = 0$ 的非平凡集合上，仍可得到渐近稳定性。</p>
+<p><strong>La Salle不变性原理</strong></p>
+<p>La Salle原理扩展了基本定理，允许 $\dot{V}$ 只是负半定。</p>
+<p><strong>定理（La Salle）</strong>：设 $V: D \to \mathbb{R}$ 正定，$\dot{V} \leq 0$。定义：
+$$E = \{x \in D : \dot{V}(x) = 0\}$$
+$$M = \text{最大不变集} \subset E$$
+则从 $D$ 内出发的所有轨迹收敛到 $M$。特别地，如果 $M = \{0\}$，则原点渐近稳定。</p>
+<p><strong>应用示例：摆的能量耗散</strong></p>
+<p>考虑阻尼摆：
+$$\ddot{\theta} + b\dot{\theta} + \sin\theta = 0$$
+选择能量函数：
+$$V = \frac{1}{2}\dot{\theta}^2 + (1 - \cos\theta)$$
+计算：
+$$\dot{V} = \dot{\theta}\ddot{\theta} + \dot{\theta}\sin\theta = -b\dot{\theta}^2 \leq 0$$
+$\dot{V} = 0$ 当且仅当 $\dot{\theta} = 0$。在集合 $E = \{(\theta, 0)\}$ 上，系统动态为 $\ddot{\theta} = -\sin\theta$，只有 $\theta = k\pi$ 是不变的。因此系统收敛到平衡点集合。</p>
+<p><strong>Krasovskii方法</strong></p>
+<p>对于难以找到Lyapunov函数的系统，Krasovskii提供了一个系统化方法。</p>
+<p><strong>定理（Krasovskii）</strong>：如果雅可比矩阵 $J(x) = \frac{\partial f}{\partial x}$ 满足：
+$$J(x) + J^T(x) &lt; 0$$
+对所有 $x$ 在原点某邻域内，则 $V(x) = f^T(x)f(x)$ 是Lyapunov函数，原点渐近稳定。</p>
 <h3 id="823-lyapunov">8.2.3 Lyapunov函数的构造</h3>
-<p>构造Lyapunov函数是艺术性与技术性的结合。常用方法包括：</p>
-<p><strong>能量函数法</strong>：对机械系统，总能量常作为Lyapunov函数：
-$$V = \frac{1}{2}m\dot{x}^2 + U(x)$$
-<strong>二次型函数</strong>：对形如 $\dot{x} = Ax + g(x)$ 的系统，其中 $g(x)$ 是高阶项，可尝试：
-$$V(x) = x^T P x$$
-其中 $P$ 满足Lyapunov方程 $A^T P + PA = -Q$，$Q &gt; 0$。</p>
-<p><strong>变量梯度法</strong>：假设 $\nabla V = [g_1(x), g_2(x), \ldots]^T$，通过可积性条件 $\frac{\partial g_i}{\partial x_j} = \frac{\partial g_j}{\partial x_i}$ 确定 $g_i$。</p>
-<h3 id="824">8.2.4 全局稳定性与吸引域</h3>
-<p><strong>全局渐近稳定</strong>：从任意初始条件出发，系统都收敛到原点。要求：</p>
+<p>构造Lyapunov函数是艺术性与技术性的结合，需要深入理解系统的物理本质和数学结构。以下介绍主要的构造方法和技巧。</p>
+<p><strong>能量函数法</strong></p>
+<p>对物理系统，能量是自然的Lyapunov函数候选。关键是识别合适的能量形式。</p>
+<p>机械系统的总能量：
+$$V = T + U = \frac{1}{2}m\dot{x}^2 + U(x)$$
+对于更复杂的系统，考虑广义能量：
+$$V = \frac{1}{2}\dot{q}^T M(q)\dot{q} + U(q) + \frac{1}{2}(q - q_d)^T K(q - q_d)$$
+其中最后一项表示位置误差的"弹性势能"。</p>
+<p>电路系统的能量：
+$$V = \frac{1}{2}Li^2 + \frac{1}{2C}q^2$$
+<strong>二次型函数法</strong></p>
+<p>对形如 $\dot{x} = Ax + g(x)$ 的系统，其中 $g(x) = O(|x|^2)$ 是高阶项。</p>
+<p>步骤：</p>
 <ol>
-<li>$V(x) \to \infty$ 当 $|x| \to \infty$（径向无界）</li>
-<li>$\dot{V}(x) &lt; 0$ 对所有 $x \neq 0$</li>
+<li>选择 $Q &gt; 0$（通常取 $Q = I$）</li>
+<li>求解Lyapunov方程：$A^T P + PA = -Q$</li>
+<li>验证 $V(x) = x^T P x$ 对完整非线性系统的有效性</li>
 </ol>
-<p><strong>吸引域估计</strong>：对局部稳定系统，吸引域可通过Lyapunov函数的水平集估计：
-$$\Omega_c = \{x : V(x) \leq c\}$$
-若 $\dot{V} &lt; 0$ 在 $\Omega_c$ 内（除原点外），则 $\Omega_c$ 是吸引域的内近似。</p>
+<p>Lyapunov方程的解存在且唯一当且仅当 $A$ 的所有特征值实部为负。</p>
+<p><strong>扩展示例</strong>：考虑系统
+$$\dot{x}_1 = -x_1 + x_2^2, \quad \dot{x}_2 = -x_2 - x_1 x_2$$
+线性部分 $A = \text{diag}(-1, -1)$，选择 $Q = I$，得 $P = \frac{1}{2}I$。
+验证：$\dot{V} = -x_1^2 - x_2^2 + x_1 x_2^2 - \frac{1}{2}x_1^2 x_2 = -x_1^2 - x_2^2(1 - x_1 + \frac{x_1^2}{2})$</p>
+<p>当 $|x_1| &lt; 2$ 时，$\dot{V} &lt; 0$，局部渐近稳定。</p>
+<p><strong>变量梯度法</strong></p>
+<p>假设Lyapunov函数的梯度形式，利用可积性条件构造。</p>
+<p>设 $\nabla V = g(x) = [g_1(x), g_2(x), \ldots, g_n(x)]^T$</p>
+<p>可积性条件（Schwarz定理）：
+$$\frac{\partial g_i}{\partial x_j} = \frac{\partial g_j}{\partial x_i}, \quad \forall i,j$$
+步骤：</p>
+<ol>
+<li>假设 $g(x)$ 的参数化形式</li>
+<li>应用可积性条件确定参数</li>
+<li>积分得到 $V(x)$</li>
+<li>验证 $\dot{V} &lt; 0$</li>
+</ol>
+<p><strong>示例</strong>：对系统 $\dot{x}_1 = -x_1 + x_1 x_2, \dot{x}_2 = -x_2$</p>
+<p>假设 $g_1 = a_{11}x_1 + a_{12}x_2, g_2 = a_{21}x_1 + a_{22}x_2$</p>
+<p>可积性要求 $a_{12} = a_{21}$，选择 $a_{11} = a_{22} = 2, a_{12} = a_{21} = 0$</p>
+<p>得 $V = x_1^2 + x_2^2$，验证 $\dot{V} = -2x_1^2(1 - x_2) - 2x_2^2$</p>
+<p><strong>组合函数法</strong></p>
+<p>结合多个Lyapunov函数处理复杂系统：
+$$V = \sum_{i=1}^m c_i V_i(x)$$
+其中 $c_i &gt; 0$ 是权重，$V_i$ 对应不同子系统或性能指标。</p>
+<p><strong>平方和（SOS）方法</strong></p>
+<p>利用多项式优化技术系统化地搜索Lyapunov函数。</p>
+<p>对多项式系统，寻找多项式 $V(x)$ 使得：</p>
+<ul>
+<li>$V(x) - \epsilon(x^T x)$ 是SOS</li>
+<li>$-\dot{V}(x) - \epsilon(x^T x)$ 是SOS</li>
+</ul>
+<p>这可转化为半定规划（SDP）问题，用数值方法求解。</p>
+<h3 id="824">8.2.4 全局稳定性与吸引域</h3>
+<p>实际系统常只在有限区域内稳定，准确估计吸引域对安全运行至关重要。</p>
+<p><strong>全局渐近稳定的条件</strong></p>
+<p><strong>定理</strong>：系统 $\dot{x} = f(x)$ 全局渐近稳定，如果存在径向无界的Lyapunov函数 $V$：</p>
+<ol>
+<li>$\alpha_1(|x|) \leq V(x) \leq \alpha_2(|x|)$，其中 $\alpha_1, \alpha_2 \in \mathcal{K}_\infty$</li>
+<li>$\dot{V}(x) \leq -\alpha_3(|x|)$，其中 $\alpha_3 \in \mathcal{K}$</li>
+</ol>
+<p>径向无界意味着 $V(x) \to \infty$ 当 $|x| \to \infty$。</p>
+<p><strong>Barbashin-Krasovskii定理</strong>：结合La Salle原理的全局版本，即使 $\dot{V}$ 只是负半定，如果：</p>
+<ul>
+<li>$V$ 径向无界</li>
+<li>$\dot{V} \leq 0$</li>
+<li>集合 $\{x : \dot{V}(x) = 0\}$ 不包含除原点外的完整轨迹</li>
+</ul>
+<p>则系统全局渐近稳定。</p>
+<p><strong>吸引域估计方法</strong></p>
+<p><strong>Lyapunov水平集法</strong>：最大的不变水平集
+$$\Omega_{c^*} = \{x : V(x) \leq c^*\}$$
+其中 $c^* = \min_{x \in \partial D} V(x)$，$D$ 是 $\dot{V} &lt; 0$ 的区域。</p>
+<p><strong>Zubov方法</strong>：求解偏微分方程
+$$\nabla W \cdot f(x) = -h(x)(1 - W(x))$$
+其中 $h(x) &gt; 0$。解 $W$ 满足：吸引域 = $\{x : W(x) &lt; 1\}$。</p>
+<p><strong>轨迹反向法</strong>：从边界向内反向积分，确定吸引域边界。</p>
+<p><strong>多Lyapunov函数法</strong>：使用多个函数的并集
+$$\mathcal{R} = \bigcup_{i=1}^N \Omega_{c_i}^{(i)}$$
+其中 $\Omega_{c_i}^{(i)} = \{x : V_i(x) \leq c_i\}$。</p>
+<p><strong>实际应用示例：飞行器失速恢复</strong></p>
+<p>考虑简化的飞机纵向动力学：
+$$\begin{aligned}
+\dot{\alpha} &amp;= q - \frac{1}{V}(L(\alpha)/m - g\cos\gamma) \\
+\dot{q} &amp;= \frac{M(\alpha, q, \delta_e)}{I_y}
+\end{aligned}$$
+其中 $\alpha$ 是迎角，$q$ 是俯仰角速率。</p>
+<p>失速区域对应大迎角，升力系数 $C_L(\alpha)$ 下降。通过构造Lyapunov函数：
+$$V = \frac{1}{2}(\alpha - \alpha_{trim})^2 + \frac{1}{2}q^2$$
+可以估计安全飞行包线，即保证能恢复到平飞的初始条件集合。</p>
 <h2 id="83-lyapunov">8.3 Lyapunov再设计方法</h2>
 <p>Lyapunov再设计是一种系统化的控制器设计方法，通过修改已知的Lyapunov函数来处理不确定性和扰动。</p>
 <h3 id="831">8.3.1 基本思想</h3>

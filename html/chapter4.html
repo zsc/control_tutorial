@@ -121,6 +121,90 @@
                     </div>
                 
                     <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章：自适应控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：系统辨识</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章：航空航天控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章：工业自动化与过程控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章：自动驾驶控制系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章：机械臂与操作控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章：移动机器人与足式机器人控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter18.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第18章：学习与控制的结合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter19.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第19章：分布式与网络化控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter20.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第20章：量子控制理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter21.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第21章：工程实践与系统集成</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter22.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第22章：控制理论与强化学习的对比与融合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
                         <a href="CLAUDE.html" class="tree-link">
                             <span class="tree-icon">📄</span>
                             <span class="tree-title">Untitled</span>
@@ -145,18 +229,83 @@ y(t) &amp;= Cx(t) + Du(t)
 其中 $x \in \mathbb{R}^n$ 是状态向量，$u \in \mathbb{R}^m$ 是输入向量，$y \in \mathbb{R}^p$ 是输出向量。</p>
 <h3 id="412">4.1.2 可控性概念</h3>
 <p><strong>定义</strong>：如果存在有限时间 $T &gt; 0$ 和输入 $u(t)$，能够将系统从任意初始状态 $x_0$ 转移到任意目标状态 $x_f$，则系统是完全可控的。</p>
-<p><strong>可控性矩阵</strong>：
-$$\mathcal{C} = [B \quad AB \quad A^2B \quad \cdots \quad A^{n-1}B]$$
-<strong>可控性判据</strong>：系统完全可控当且仅当 $\text{rank}(\mathcal{C}) = n$。</p>
-<p><strong>物理意义</strong>：可控性反映了输入对系统状态的影响能力。如果某些状态模态不可控，意味着无论如何设计输入，都无法影响这些模态。</p>
+<p><strong>数学表述</strong>：系统完全可控的充要条件是，对任意 $x_0, x_f \in \mathbb{R}^n$ 和某个 $T &gt; 0$，存在分段连续的输入 $u:[0,T] \rightarrow \mathbb{R}^m$，使得：
+$$x_f = e^{AT}x_0 + \int_0^T e^{A(T-\tau)}Bu(\tau)d\tau$$
+<strong>可控性矩阵</strong>：
+$$\mathcal{C} = [B \quad AB \quad A^2B \quad \cdots \quad A^{n-1}B] \in \mathbb{R}^{n \times nm}$$
+这个矩阵的列向量张成了可控子空间。根据Cayley-Hamilton定理，$A^n$ 可以表示为 $A^0, A^1, \ldots, A^{n-1}$ 的线性组合，因此只需要考虑前 $n$ 项。</p>
+<p><strong>可控性判据</strong>：系统完全可控当且仅当 $\text{rank}(\mathcal{C}) = n$。</p>
+<p><strong>等价条件</strong>：</p>
+<ol>
+<li><strong>秩条件</strong>：$\text{rank}[sI - A \quad B] = n$，对所有 $s \in \mathbb{C}$</li>
+<li><strong>PBH判据</strong>：不存在左特征向量 $v^T$ 使得 $v^TA = \lambda v^T$ 且 $v^TB = 0$</li>
+<li><strong>Gram矩阵</strong>：可控性Gram矩阵 $W_c(T) = \int_0^T e^{At}BB^Te^{A^Tt}dt$ 对某个 $T &gt; 0$ 是正定的</li>
+</ol>
+<p><strong>物理意义</strong>：</p>
+<ul>
+<li>可控性反映了输入对系统状态的影响能力</li>
+<li>如果某些状态模态不可控，意味着无论如何设计输入，都无法影响这些模态</li>
+<li>在实际系统中，不可控模态可能源于：</li>
+<li>执行器配置不当（如对称结构中的反对称模态）</li>
+<li>系统内部解耦（如多个独立子系统）</li>
+<li>物理约束（如刚体系统的动量守恒）</li>
+</ul>
+<p><strong>几何解释</strong>：
+可控子空间 $\mathcal{R}(\mathcal{C})$ 是所有可以从原点到达的状态集合。如果系统不完全可控，状态空间可以分解为：
+$$\mathbb{R}^n = \mathcal{R}(\mathcal{C}) \oplus \mathcal{R}(\mathcal{C})^\perp$$
+其中 $\mathcal{R}(\mathcal{C})^\perp$ 是不可控子空间。</p>
 <h3 id="413">4.1.3 可观性概念</h3>
 <p><strong>定义</strong>：如果能够通过有限时间内的输出测量 $y(t)$ 唯一确定初始状态 $x_0$，则系统是完全可观的。</p>
+<p><strong>数学表述</strong>：系统完全可观的充要条件是，对于 $u(t) \equiv 0$，如果 $y(t) \equiv 0$ 对所有 $t \in [0, T]$，则必有 $x_0 = 0$。换言之，零输入响应唯一确定初始状态。</p>
 <p><strong>可观性矩阵</strong>：
-$$\mathcal{O} = \begin{bmatrix} C \\ CA \\ CA^2 \\ \vdots \\ CA^{n-1} \end{bmatrix}$$
+$$\mathcal{O} = \begin{bmatrix} C \\ CA \\ CA^2 \\ \vdots \\ CA^{n-1} \end{bmatrix} \in \mathbb{R}^{np \times n}$$
 <strong>可观性判据</strong>：系统完全可观当且仅当 $\text{rank}(\mathcal{O}) = n$。</p>
-<p><strong>物理意义</strong>：可观性反映了从输出推断系统内部状态的能力。不可观的状态模态无法通过输出测量获得信息。</p>
+<p><strong>等价条件</strong>：</p>
+<ol>
+<li><strong>秩条件</strong>：$\text{rank}\begin{bmatrix} sI - A \\ C \end{bmatrix} = n$，对所有 $s \in \mathbb{C}$</li>
+<li><strong>PBH判据</strong>：不存在右特征向量 $v$ 使得 $Av = \lambda v$ 且 $Cv = 0$</li>
+<li><strong>Gram矩阵</strong>：可观性Gram矩阵 $W_o(T) = \int_0^T e^{A^Tt}C^TCe^{At}dt$ 对某个 $T &gt; 0$ 是正定的</li>
+</ol>
+<p><strong>物理意义</strong>：</p>
+<ul>
+<li>可观性反映了从输出推断系统内部状态的能力</li>
+<li>不可观的状态模态无法通过输出测量获得信息</li>
+<li>在实际系统中，不可观模态可能源于：</li>
+<li>传感器位置选择不当（如在振动节点处）</li>
+<li>测量变量选择不足（如只测量位置而非速度）</li>
+<li>系统对称性（如镜像对称的模态）</li>
+</ul>
+<p><strong>不可观子空间</strong>：
+不可观子空间是所有不能从输出区分的初始状态集合。它是矩阵 $\mathcal{O}$ 的零空间：
+$$\mathcal{N}(\mathcal{O}) = \{x_0 : Ce^{At}x_0 = 0, \forall t \geq 0\}$$
+<strong>可检测性</strong>：
+即使系统不完全可观，如果所有不可观模态都是稳定的，则系统是可检测的。这在实际应用中往往足够，因为稳定的不可观模态会自然衰减。</p>
 <h3 id="414">4.1.4 对偶性</h3>
 <p>可控性和可观性存在对偶关系：系统 $(A, B, C)$ 可控等价于系统 $(A^T, C^T, B^T)$ 可观。</p>
+<p><strong>对偶原理的数学表述</strong>：</p>
+<ul>
+<li>原系统：$\dot{x} = Ax + Bu$，$y = Cx$</li>
+<li>对偶系统：$\dot{z} = A^Tz + C^Tv$，$w = B^Tz$</li>
+</ul>
+<p><strong>对偶性质</strong>：</p>
+<ol>
+<li>$(A, B)$ 可控 $\Leftrightarrow$ $(A^T, B^T)$ 可观</li>
+<li>$(A, C)$ 可观 $\Leftrightarrow$ $(A^T, C^T)$ 可控</li>
+<li>可控性矩阵 $\mathcal{C}$ 的秩等于对偶系统可观性矩阵的秩</li>
+<li>不可控模态对应对偶系统的不可观模态</li>
+</ol>
+<p><strong>实际意义</strong>：</p>
+<ul>
+<li>可以将可观性问题转化为可控性问题求解</li>
+<li>观测器设计可以通过对偶系统的控制器设计得到</li>
+<li>为控制器和观测器设计提供了统一的理论框架</li>
+</ul>
+<p><strong>应用示例</strong>：
+如果已知如何设计状态反馈控制器，通过对偶原理可以直接设计观测器：</p>
+<ol>
+<li>对偶系统的状态反馈：$v = -K^Tz$</li>
+<li>对应原系统的观测器增益：$L = K$</li>
+</ol>
 <h3 id="415">4.1.5 可控标准型与可观标准型</h3>
 <p><strong>可控标准型</strong>：对于单输入系统，如果完全可控，可通过相似变换转化为：
 $$A_c = \begin{bmatrix}
@@ -168,7 +317,33 @@ $$A_c = \begin{bmatrix}
 \end{bmatrix}, \quad B_c = \begin{bmatrix}
 0 \\ 0 \\ \vdots \\ 0 \\ 1
 \end{bmatrix}$$
-这种形式直接反映了系统的特征多项式系数。</p>
+这种形式直接反映了系统的特征多项式：$\det(sI - A_c) = s^n + a_{n-1}s^{n-1} + \cdots + a_1s + a_0$</p>
+<p><strong>变换矩阵</strong>：设 $T$ 是将 $(A, B)$ 变换到可控标准型的矩阵，则：
+$$T = \mathcal{C}_c \mathcal{C}^{-1}$$
+其中 $\mathcal{C}$ 是原系统的可控性矩阵，$\mathcal{C}_c$ 是标准型的可控性矩阵。</p>
+<p><strong>可观标准型</strong>：对于单输出系统，如果完全可观，可通过相似变换转化为：
+$$A_o = \begin{bmatrix}
+0 &amp; 0 &amp; \cdots &amp; 0 &amp; -a_0 \\
+1 &amp; 0 &amp; \cdots &amp; 0 &amp; -a_1 \\
+0 &amp; 1 &amp; \cdots &amp; 0 &amp; -a_2 \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots &amp; \vdots \\
+0 &amp; 0 &amp; \cdots &amp; 1 &amp; -a_{n-1}
+\end{bmatrix}, \quad C_o = \begin{bmatrix}
+0 &amp; 0 &amp; \cdots &amp; 0 &amp; 1
+\end{bmatrix}$$
+<strong>标准型的应用</strong>：</p>
+<ol>
+<li><strong>控制器设计</strong>：在可控标准型下，状态反馈增益直接改变特征多项式系数</li>
+<li><strong>系统辨识</strong>：从输入输出数据直接识别传递函数参数</li>
+<li><strong>最小实现</strong>：去除不可控或不可观部分，得到最小阶系统</li>
+<li><strong>数值计算</strong>：某些算法在标准型下更稳定高效</li>
+</ol>
+<p><strong>注意事项</strong>：</p>
+<ul>
+<li>标准型变换可能引入数值问题，特别是对于高阶系统</li>
+<li>实际计算中常使用数值更稳定的形式（如Hessenberg形式）</li>
+<li>多输入多输出系统的标准型更复杂，需要使用Brunovsky标准型</li>
+</ul>
 <h2 id="42">4.2 状态反馈与极点配置</h2>
 <h3 id="421">4.2.1 状态反馈控制律</h3>
 <p>状态反馈控制律形式为：
@@ -178,30 +353,152 @@ $$u(t) = -Kx(t) + r(t)$$
 $$\dot{x}(t) = (A - BK)x(t) + Br(t)$$</p>
 <h3 id="422">4.2.2 极点配置定理</h3>
 <p><strong>定理</strong>：对于完全可控的单输入系统 $(A, b)$，存在状态反馈增益 $k$，使得闭环系统 $A - bk^T$ 的特征值可以任意配置。</p>
+<p><strong>证明思路</strong>：</p>
+<ol>
+<li>将系统变换到可控标准型</li>
+<li>在标准型下，反馈增益直接改变特征多项式系数</li>
+<li>通过逆变换得到原系统的反馈增益</li>
+</ol>
 <p><strong>Ackermann公式</strong>：
 $$k^T = [0 \quad 0 \quad \cdots \quad 1] \mathcal{C}^{-1} p(A)$$
-其中 $p(s) = (s - \lambda_1)(s - \lambda_2)\cdots(s - \lambda_n)$ 是期望的特征多项式。</p>
+其中 $p(s) = (s - \lambda_1)(s - \lambda_2)\cdots(s - \lambda_n)$ 是期望的特征多项式，$p(A)$ 是矩阵多项式：
+$$p(A) = A^n + a_{n-1}A^{n-1} + \cdots + a_1A + a_0I$$
+<strong>Bass-Gura公式</strong>（另一种计算方法）：
+$$k^T = (a - \alpha)T^{-1}$$
+其中 $a = [a_0, a_1, \ldots, a_{n-1}]$ 是期望特征多项式系数，$\alpha = [\alpha_0, \alpha_1, \ldots, \alpha_{n-1}]$ 是开环特征多项式系数，$T$ 是可控性变换矩阵。</p>
+<p><strong>计算步骤</strong>：</p>
+<ol>
+<li>验证系统可控性：计算 $\text{rank}(\mathcal{C})$</li>
+<li>选择期望极点：基于性能要求</li>
+<li>构造期望特征多项式：$p(s) = \prod_{i=1}^n (s - \lambda_i)$</li>
+<li>应用Ackermann公式或Bass-Gura公式</li>
+<li>验证闭环特征值：$\text{eig}(A - bk^T)$</li>
+</ol>
 <h3 id="423">4.2.3 多输入系统的极点配置</h3>
-<p>对于多输入系统，反馈增益矩阵不唯一。常用方法包括：</p>
+<p>对于多输入系统，反馈增益矩阵不唯一。这提供了额外的设计自由度，但也增加了设计复杂性。</p>
+<p><strong>主要方法</strong>：</p>
+<ol>
+<li>
+<p><strong>模态控制</strong>：
+   - 将系统解耦为独立模态
+   - 每个模态独立控制
+   - 适用于模态可分离的系统</p>
+</li>
+<li>
+<p><strong>特征结构配置</strong>：
+   - 同时配置特征值和特征向量
+   - 可以实现解耦或部分解耦
+   - 改善系统的模态特性</p>
+</li>
+<li>
+<p><strong>Wonham方法</strong>：
+   - 将多输入系统转化为等价的单输入系统
+   - 使用循环设计逐步配置极点
+   - 保证数值稳定性</p>
+</li>
+<li>
+<p><strong>鲁棒极点配置</strong>：
+   - 考虑参数不确定性
+   - 最小化反馈增益范数
+   - 使用LMI（线性矩阵不等式）优化</p>
+</li>
+</ol>
+<p><strong>设计自由度的利用</strong>：</p>
 <ul>
-<li>模态控制：将系统解耦为独立模态</li>
-<li>特征结构配置：同时配置特征值和特征向量</li>
-<li>鲁棒极点配置：考虑参数不确定性</li>
+<li><strong>最小化控制能量</strong>：$\min ||K||_F$ 满足极点配置约束</li>
+<li><strong>改善条件数</strong>：选择使闭环系统良态的 $K$</li>
+<li><strong>结构约束</strong>：实现分散控制或稀疏反馈</li>
+<li><strong>鲁棒性优化</strong>：最大化稳定裕度</li>
 </ul>
+<p><strong>实用算法</strong>：</p>
+<div class="codehilite"><pre><span></span><code>输入：(A, B), 期望极点 {λ₁, ..., λₙ}
+输出：反馈增益 K
+
+1. 检查可控性
+2. 对于每个期望极点 λᵢ：
+   a. 求解 (λᵢI - A)vᵢ = Bwᵢ
+   b. 选择 wᵢ 使 vᵢ 线性独立
+
+3. 构造 V = [v₁ ... vₙ], W = [w₁ ... wₙ]
+4. 计算 K = WV⁻¹
+</code></pre></div>
+
 <h3 id="424">4.2.4 极点选择准则</h3>
-<p>极点位置直接影响系统性能：</p>
-<ul>
-<li><strong>稳定性</strong>：所有极点必须在左半平面</li>
-<li><strong>响应速度</strong>：极点距虚轴越远，响应越快</li>
-<li><strong>阻尼比</strong>：复极点的角度决定振荡特性</li>
-<li><strong>主导极点</strong>：最接近虚轴的极点主导系统响应</li>
-</ul>
-<p>工程经验法则：</p>
-<ul>
-<li>闭环极点实部应比开环极点实部小2-5倍</li>
-<li>避免极点过于接近，防止数值敏感性</li>
-<li>考虑执行器饱和限制</li>
-</ul>
+<p>极点位置直接影响系统性能，合理的极点选择是成功控制设计的关键。</p>
+<p><strong>性能指标与极点关系</strong>：</p>
+<ol>
+<li>
+<p><strong>稳定性</strong>：
+   - 所有极点必须在左半平面（连续系统）
+   - 离散系统：极点在单位圆内
+   - 稳定裕度：极点距虚轴/单位圆的最小距离</p>
+</li>
+<li>
+<p><strong>响应速度</strong>：
+   - 时间常数：$\tau = 1/|\text{Re}(\lambda)|$
+   - 调节时间（2%准则）：$t_s \approx 4/|\text{Re}(\lambda_{\text{dom}})|$
+   - 极点距虚轴越远，响应越快，但需要更大控制能量</p>
+</li>
+<li>
+<p><strong>阻尼特性</strong>：
+   - 阻尼比：$\zeta = \cos(\theta)$，其中 $\theta$ 是极点与负实轴的夹角
+   - 超调量：$M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$
+   - $\zeta &gt; 0.7$ 通常认为是良好阻尼</p>
+</li>
+<li>
+<p><strong>主导极点</strong>：
+   - 最接近虚轴的极点主导系统响应
+   - 非主导极点应比主导极点快5-10倍
+   - 可用主导极点对近似分析系统性能</p>
+</li>
+</ol>
+<p><strong>工程经验法则</strong>：</p>
+<ol>
+<li>
+<p><strong>Bessel极点</strong>（最平坦群延迟）：
+   - 二阶：$s = -1.5 \pm 0.866j$
+   - 三阶：$s = -1.839, -1.754 \pm 1.22j$
+   - 提供最小超调的阶跃响应</p>
+</li>
+<li>
+<p><strong>Butterworth极点</strong>（最平坦幅频响应）：
+   - 均匀分布在左半平面的圆上
+   - n阶系统：$s_k = \omega_n e^{j(2k+n-1)\pi/(2n)}$，$k = 1, ..., n$</p>
+</li>
+<li>
+<p><strong>ITAE最优</strong>（最小时间乘绝对误差积分）：
+   - 提供良好的时域响应折中
+   - 标准化极点表可查</p>
+</li>
+</ol>
+<p><strong>实际限制考虑</strong>：</p>
+<ol>
+<li>
+<p><strong>执行器约束</strong>：
+   - 带宽限制：闭环带宽 &lt; 执行器带宽/3
+   - 饱和限制：过快的极点导致控制量饱和
+   - 速率限制：考虑执行器转换速率</p>
+</li>
+<li>
+<p><strong>采样频率</strong>（数字控制）：
+   - 采样频率 &gt; 10倍闭环带宽
+   - 避免极点过于接近z平面的(0,0)点</p>
+</li>
+<li>
+<p><strong>鲁棒性</strong>：
+   - 避免极点过于接近
+   - 极点分离度 &gt; 10%（防止数值敏感性）
+   - 考虑参数变化的影响</p>
+</li>
+</ol>
+<p><strong>极点配置策略</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="mf">1.</span><span class="w"> </span><span class="n">根据性能指标确定主导极点位置</span>
+<span class="mf">2.</span><span class="w"> </span><span class="n">非主导极点放置在主导极点左侧5</span><span class="o">-</span><span class="mf">10</span><span class="n">倍处</span>
+<span class="mf">3.</span><span class="w"> </span><span class="n">复极点成对配置</span><span class="err">（</span><span class="n">共轭对</span><span class="err">）</span>
+<span class="mf">4.</span><span class="w"> </span><span class="n">验证控制量是否在约束范围内</span>
+<span class="mf">5.</span><span class="w"> </span><span class="n">进行灵敏度分析</span>
+</code></pre></div>
+
 <h2 id="43">4.3 全维与降维观测器设计</h2>
 <h3 id="431">4.3.1 全维状态观测器</h3>
 <p>当状态不能直接测量时，需要构造观测器估计状态。全维观测器（Luenberger观测器）结构：
