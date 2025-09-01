@@ -223,12 +223,38 @@
 <h3 id="1111">11.1.1 为什么需要自适应控制</h3>
 <p>传统的固定增益控制器在面对以下情况时性能会显著下降：</p>
 <ol>
-<li><strong>参数不确定性</strong>：系统的物理参数（如质量、惯量、气动系数）存在较大的不确定性</li>
-<li><strong>时变特性</strong>：系统参数随时间缓慢变化（如飞机燃料消耗导致质量变化）</li>
-<li><strong>工作点变化</strong>：系统在大范围工作条件下运行（如高超音速飞行器的不同马赫数）</li>
-<li><strong>负载变化</strong>：外部负载的大幅变化（如机械臂抓取不同重量的物体）</li>
+<li>
+<p><strong>参数不确定性</strong>：系统的物理参数（如质量、惯量、气动系数）存在较大的不确定性
+   - 制造公差导致的参数分散
+   - 环境条件（温度、湿度）影响材料特性
+   - 老化和磨损引起的性能退化</p>
+</li>
+<li>
+<p><strong>时变特性</strong>：系统参数随时间缓慢变化（如飞机燃料消耗导致质量变化）
+   - 燃料消耗：大型运输机起飞重量的30-40%可能是燃料
+   - 结构疲劳：材料刚度随循环载荷次数下降
+   - 热效应：高速飞行产生的气动加热改变结构特性</p>
+</li>
+<li>
+<p><strong>工作点变化</strong>：系统在大范围工作条件下运行（如高超音速飞行器的不同马赫数）
+   - 非线性系统的线性化模型随工作点显著变化
+   - 不同工作模式需要不同的控制策略
+   - 环境扰动特性随工作条件变化</p>
+</li>
+<li>
+<p><strong>负载变化</strong>：外部负载的大幅变化（如机械臂抓取不同重量的物体）
+   - 工业机器人处理产品重量范围可达10:1
+   - 物流机器人需适应不同包裹尺寸和重量
+   - 协作机器人与人类交互时的动态负载</p>
+</li>
 </ol>
-<p>自适应控制通过实时调整控制器参数来维持期望的闭环性能。</p>
+<p>自适应控制通过实时调整控制器参数来维持期望的闭环性能。与增益调度等传统方法相比，自适应控制的优势在于：</p>
+<ul>
+<li><strong>无需精确先验知识</strong>：不需要事先知道参数的准确值或变化规律</li>
+<li><strong>自动优化</strong>：根据实际性能自动调整，无需人工调参</li>
+<li><strong>处理未预期变化</strong>：能够应对设计阶段未考虑到的参数变化</li>
+<li><strong>性能一致性</strong>：在整个工作范围内维持相似的闭环性能</li>
+</ul>
 <h3 id="1112">11.1.2 自适应控制的分类</h3>
 <div class="codehilite"><pre><span></span><code>                自适应控制
                     |
@@ -242,15 +268,114 @@
    +----+----+             +----+----+
    |         |             |         |
   MRAC    L1-AC         STR      MIAC
+
+  模型参考   L1架构      自校正    多模型
+  自适应    自适应      调节器    间接自适应
 </code></pre></div>
 
+<p><strong>直接自适应控制</strong>的特点：</p>
+<ul>
+<li>控制器参数直接根据跟踪误差调整</li>
+<li>不显式估计对象参数</li>
+<li>计算量相对较小</li>
+<li>典型代表：MRAC（模型参考自适应控制）</li>
+</ul>
+<p><strong>间接自适应控制</strong>的特点：</p>
+<ul>
+<li>首先在线辨识系统参数</li>
+<li>基于估计参数计算控制器</li>
+<li>可以获得系统参数信息用于监控和诊断</li>
+<li>典型代表：STR（自校正调节器）</li>
+</ul>
+<p><strong>混合方法</strong>：</p>
+<ul>
+<li><strong>复合自适应</strong>：同时使用跟踪误差和预测误差</li>
+<li><strong>多模型自适应</strong>：多个模型并行运行，选择最佳匹配</li>
+<li><strong>切换自适应</strong>：根据性能指标在多个控制器间切换</li>
+</ul>
 <h3 id="1113">11.1.3 自适应控制的关键挑战</h3>
 <ol>
-<li><strong>稳定性保证</strong>：参数自适应可能导致闭环系统不稳定</li>
-<li><strong>瞬态性能</strong>：初始自适应阶段可能出现大的瞬态响应</li>
-<li><strong>鲁棒性问题</strong>：对未建模动态和扰动敏感</li>
-<li><strong>持续激励</strong>：需要足够的激励信号才能准确估计参数</li>
+<li>
+<p><strong>稳定性保证</strong>：参数自适应可能导致闭环系统不稳定
+   - 快速自适应可能激发未建模动态
+   - 参数估计误差可能导致不稳定的控制器
+   - 时变系统的稳定性分析更加复杂
+   - 需要仔细设计自适应律保证Lyapunov稳定性</p>
+</li>
+<li>
+<p><strong>瞬态性能</strong>：初始自适应阶段可能出现大的瞬态响应
+   - 参数初值误差大时的过渡过程
+   - 自适应速度与瞬态性能的权衡
+   - 突然的参数变化引起的瞬态
+   - 需要瞬态性能约束和改进技术</p>
+</li>
+<li>
+<p><strong>鲁棒性问题</strong>：对未建模动态和扰动敏感
+   - 高频未建模动态可能被错误补偿
+   - 测量噪声影响参数估计精度
+   - 外部扰动与参数变化难以区分
+   - 需要鲁棒化修正（σ-修正、死区等）</p>
+</li>
+<li>
+<p><strong>持续激励</strong>：需要足够的激励信号才能准确估计参数
+   - 稳态运行时缺乏激励导致参数漂移
+   - 激励信号与控制性能的矛盾
+   - 多参数系统需要更丰富的激励
+   - 并发学习等技术缓解PE要求</p>
+</li>
+<li>
+<p><strong>计算复杂度</strong>：实时实现的挑战
+   - 高维系统的在线参数估计
+   - 复杂自适应律的实时计算
+   - 嵌入式系统的资源限制
+   - 需要高效的数值算法</p>
+</li>
+<li>
+<p><strong>多目标权衡</strong>：
+   - 跟踪性能 vs. 控制能量
+   - 自适应速度 vs. 噪声敏感性
+   - 探索（参数估计）vs. 利用（控制性能）
+   - 需要合理的性能指标和优化策略</p>
+</li>
 </ol>
+<h3 id="1114">11.1.4 自适应控制的历史发展</h3>
+<p>自适应控制的发展历程反映了控制理论与工程需求的相互推动：</p>
+<p><strong>1950s - 萌芽期</strong>：</p>
+<ul>
+<li>1958年：Whitaker等人为X-15飞机设计自适应飞行控制系统</li>
+<li>MIT规则的提出，基于灵敏度方法的参数调整</li>
+</ul>
+<p><strong>1960s - 理论奠基</strong>：</p>
+<ul>
+<li>1966年：Parks证明了Lyapunov方法在MRAC设计中的应用</li>
+<li>稳定性理论的建立为自适应控制提供了坚实基础</li>
+</ul>
+<p><strong>1970s - 工业应用</strong>：</p>
+<ul>
+<li>1973年：Åström和Wittenmark提出自校正调节器</li>
+<li>自适应控制在过程工业中的成功应用</li>
+</ul>
+<p><strong>1980s - 鲁棒性研究</strong>：</p>
+<ul>
+<li>Rohrs反例揭示了自适应控制的鲁棒性问题</li>
+<li>σ-修正、死区等鲁棒化技术的发展</li>
+</ul>
+<p><strong>1990s - 非线性扩展</strong>：</p>
+<ul>
+<li>反步法（Backstepping）等非线性自适应技术</li>
+<li>神经网络和模糊系统在自适应控制中的应用</li>
+</ul>
+<p><strong>2000s - 新架构</strong>：</p>
+<ul>
+<li>L1自适应控制架构，分离自适应和控制带宽</li>
+<li>复合自适应和并发学习方法</li>
+</ul>
+<p><strong>2010s至今 - 智能化融合</strong>：</p>
+<ul>
+<li>深度学习与自适应控制的结合</li>
+<li>元学习加速自适应过程</li>
+<li>安全关键系统的认证自适应控制</li>
+</ul>
 <h2 id="112-mrac">11.2 模型参考自适应控制（MRAC）</h2>
 <h3 id="1121-mrac">11.2.1 MRAC基本结构</h3>
 <p>MRAC的核心思想是使被控对象的输出跟踪一个理想参考模型的输出：</p>
@@ -265,57 +390,343 @@
 </code></pre></div>
 
 <h3 id="1122-mit">11.2.2 MIT规则</h3>
-<p>最早的自适应律之一，基于梯度下降最小化误差：</p>
+<p>最早的自适应律之一，基于梯度下降最小化误差，由MIT仪器实验室在1950年代末为X-15项目开发：</p>
+<h4 id="_2">基本推导</h4>
 <p>考虑简单的一阶系统：
 $$\dot{y} = -ay + bu$$
-参考模型：
+其中 $a &gt; 0$ 未知，$b &gt; 0$ 已知。</p>
+<p>参考模型（描述期望的闭环响应）：
 $$\dot{y}_m = -a_m y_m + b_m r$$
-控制律：
+通常选择 $a_m$ 和 $b_m$ 使得参考模型具有期望的时间常数和稳态增益。</p>
+<p>控制律：
 $$u = \theta_1 r - \theta_2 y$$
-目标是调整 $\theta_1$ 和 $\theta_2$ 使得 $e = y - y_m → 0$。</p>
-<p>MIT规则（基于灵敏度方法）：
+目标是调整 $\theta_1$ 和 $\theta_2$ 使得输出跟踪误差 $e = y - y_m → 0$。</p>
+<h4 id="mit">MIT规则推导</h4>
+<p>定义代价函数：
+$$J(\theta) = \frac{1}{2}e^2(t)$$
+MIT规则使用梯度下降法：
 $$\dot{\theta} = -\gamma \nabla_\theta J = -\gamma e \frac{\partial e}{\partial \theta}$$
-其中 $J = \frac{1}{2}e^2$ 是代价函数。</p>
-<h3 id="1123-lyapunovmrac">11.2.3 Lyapunov方法设计MRAC</h3>
-<p>为保证稳定性，使用Lyapunov方法设计自适应律：</p>
-<p><strong>步骤1</strong>：定义误差动态
-$$\dot{e} = A_m e + b_m \tilde{\theta}^T \omega$$
-其中 $\tilde{\theta} = \theta - \theta^*$ 是参数误差。</p>
-<p><strong>步骤2</strong>：构造Lyapunov函数
-$$V = e^T P e + \tilde{\theta}^T \Gamma^{-1} \tilde{\theta}$$
-其中 $P &gt; 0$ 满足 $A_m^T P + P A_m = -Q$，$Q &gt; 0$。</p>
-<p><strong>步骤3</strong>：设计自适应律使 $\dot{V} \leq 0$
-$$\dot{\theta} = -\Gamma \omega e^T P b_m$$
-这保证了误差渐近收敛到零。</p>
-<h3 id="1124">11.2.4 归一化和投影修正</h3>
-<p><strong>归一化修正</strong>：防止高频噪声放大
-$$\dot{\theta} = -\frac{\Gamma \omega e^T P b_m}{1 + \omega^T \omega}$$
-<strong>投影算子</strong>：保证参数在已知范围内
-$$\dot{\theta} = \text{Proj}_\Theta(\dot{\theta}_{nominal})$$</p>
-<h2 id="113-str">11.3 自校正调节器（STR）</h2>
-<h3 id="1131">11.3.1 间接自适应控制原理</h3>
-<p>自校正调节器采用分离原理：</p>
+其中 $\gamma &gt; 0$ 是自适应增益。</p>
+<p>计算灵敏度导数需要假设参数变化缓慢（准静态假设）：
+$$\frac{\partial e}{\partial \theta_1} \approx \frac{b_m}{s + a_m} r$$
+$$\frac{\partial e}{\partial \theta_2} \approx -\frac{b_m}{s + a_m} y$$
+因此自适应律为：
+$$\dot{\theta}_1 = -\gamma e \frac{b_m}{s + a_m} r$$
+$$\dot{\theta}_2 = \gamma e \frac{b_m}{s + a_m} y$$</p>
+<h4 id="mit_1">MIT规则的局限性</h4>
 <ol>
-<li><strong>参数估计</strong>：在线辨识系统参数</li>
-<li><strong>控制器计算</strong>：基于估计参数计算最优控制器</li>
-<li><strong>确定性等价原理</strong>：将估计值当作真实值使用</li>
+<li><strong>局部稳定性</strong>：只能保证小扰动下的稳定性</li>
+<li><strong>增益选择困难</strong>：$\gamma$ 过大导致不稳定，过小收敛慢</li>
+<li><strong>无鲁棒性保证</strong>：对噪声和未建模动态敏感</li>
+<li><strong>需要系统知识</strong>：需要知道 $b$ 的符号和参考模型</li>
 </ol>
-<h3 id="1132-rls">11.3.2 递推最小二乘（RLS）参数估计</h3>
-<p>考虑ARMAX模型：
-$$A(q^{-1})y(t) = B(q^{-1})u(t-d) + C(q^{-1})e(t)$$
-参数向量：
-$$\theta = [a_1, ..., a_n, b_0, ..., b_m]^T$$
-RLS算法：</p>
-<div class="codehilite"><pre><span></span><code><span class="err">初始化</span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">(</span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">α</span><span class="n">I</span><span class="o">,</span><span class="w"> </span><span class="err">θ̂</span><span class="o">(</span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">θ₀</span>
-<span class="err">循环</span><span class="o">:</span>
-
-<span class="w">    </span><span class="mi">1</span><span class="o">.</span><span class="w"> </span><span class="err">计算预测误差</span><span class="o">:</span><span class="w"> </span><span class="err">ε</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="err">φ</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="err">ᵀθ̂</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)</span>
-<span class="w">    </span><span class="mi">2</span><span class="o">.</span><span class="w"> </span><span class="err">更新增益</span><span class="o">:</span><span class="w"> </span><span class="n">K</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">P</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)</span><span class="err">φ</span><span class="o">(</span><span class="n">t</span><span class="o">)/(</span><span class="err">λ</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="err">φ</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="err">ᵀ</span><span class="n">P</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)</span><span class="err">φ</span><span class="o">(</span><span class="n">t</span><span class="o">))</span>
-<span class="w">    </span><span class="mi">3</span><span class="o">.</span><span class="w"> </span><span class="err">更新参数</span><span class="o">:</span><span class="w"> </span><span class="err">θ̂</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">θ̂</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">K</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="err">ε</span><span class="o">(</span><span class="n">t</span><span class="o">)</span>
-<span class="w">    </span><span class="mi">4</span><span class="o">.</span><span class="w"> </span><span class="err">更新协方差</span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">(</span><span class="n">I</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">K</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="err">φ</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="err">ᵀ</span><span class="o">)</span><span class="n">P</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)/</span><span class="err">λ</span>
+<h3 id="1123-lyapunovmrac">11.2.3 Lyapunov方法设计MRAC</h3>
+<p>为保证全局稳定性，Parks（1966）提出使用Lyapunov方法设计自适应律，这成为现代自适应控制的基础：</p>
+<h4 id="_3">问题设定</h4>
+<p>考虑n阶SISO系统：
+$$\dot{x} = Ax + bu$$
+$$y = c^T x$$
+其中 $A$, $b$ 包含未知参数。</p>
+<p>参考模型：
+$$\dot{x}_m = A_m x_m + b_m r$$
+$$y_m = c^T x_m$$
+控制律采用状态反馈形式：
+$$u = \theta^T \omega$$
+其中 $\omega = [x^T, r]^T$ 是回归向量。</p>
+<h4 id="lyapunov">Lyapunov设计步骤</h4>
+<p><strong>步骤1</strong>：定义误差动态</p>
+<p>跟踪误差：$e = x - x_m$</p>
+<p>理想参数 $\theta^*$ 使得闭环系统匹配参考模型：
+$$A + b\theta^{*T}[I, 0] = A_m$$
+$$b\theta^{*T}[0, 1] = b_m$$
+误差动态：
+$$\dot{e} = A_m e + b\tilde{\theta}^T \omega$$
+其中 $\tilde{\theta} = \theta - \theta^*$ 是参数误差。</p>
+<p><strong>步骤2</strong>：构造Lyapunov函数</p>
+<p>选择Lyapunov函数包含两部分：
+$$V(e, \tilde{\theta}) = e^T P e + \tilde{\theta}^T \Gamma^{-1} \tilde{\theta}$$
+其中：</p>
+<ul>
+<li>$P &gt; 0$ 是Lyapunov方程的解：$A_m^T P + P A_m = -Q$，$Q &gt; 0$</li>
+<li>$\Gamma &gt; 0$ 是自适应增益矩阵</li>
+</ul>
+<p><strong>步骤3</strong>：计算Lyapunov函数导数
+$$\dot{V} = \dot{e}^T P e + e^T P \dot{e} + 2\tilde{\theta}^T \Gamma^{-1} \dot{\tilde{\theta}}$$
+代入误差动态：
+$$\dot{V} = e^T(A_m^T P + P A_m)e + 2e^T P b\tilde{\theta}^T \omega + 2\tilde{\theta}^T \Gamma^{-1} \dot{\theta}$$</p>
+<p>$$= -e^T Q e + 2\tilde{\theta}^T(\omega e^T P b + \Gamma^{-1} \dot{\theta})$$
+<strong>步骤4</strong>：设计自适应律</p>
+<p>选择自适应律使括号项为零：
+$$\dot{\theta} = -\Gamma \omega e^T P b$$
+这样保证：
+$$\dot{V} = -e^T Q e \leq 0$$</p>
+<h4 id="_4">稳定性分析</h4>
+<p>根据LaSalle不变性原理：</p>
+<ul>
+<li>$V \geq 0$，$\dot{V} \leq 0$ → $e$, $\tilde{\theta}$ 有界</li>
+<li>$\dot{V} = 0$ 当且仅当 $e = 0$</li>
+<li>如果 $\omega$ 满足持续激励条件，则 $\tilde{\theta} → 0$</li>
+</ul>
+<h4 id="_5">实用考虑</h4>
+<ol>
+<li>
+<p><strong>P矩阵的选择</strong>：
+   - 通常选择 $Q = I$ 求解Lyapunov方程
+   - P的条件数影响自适应速度</p>
+</li>
+<li>
+<p><strong>增益矩阵Γ的调整</strong>：
+   - 大的Γ加快收敛但可能引起振荡
+   - 可以使用时变增益：$\Gamma(t) = \Gamma_0 e^{-\alpha t} + \Gamma_{\infty}$</p>
+</li>
+<li>
+<p><strong>实现形式</strong>：</p>
+</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="k">function</span><span class="w"> </span><span class="nf">[u, theta_dot] = mrac_control</span><span class="p">(</span>x, r, theta, Am, bm, P, Gamma<span class="p">)</span>
+<span class="w">    </span><span class="n">omega</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="n">x</span><span class="p">;</span><span class="w"> </span><span class="n">r</span><span class="p">];</span>
+<span class="w">    </span><span class="n">e</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">xm</span><span class="p">;</span><span class="w">  </span><span class="c">% xm from reference model</span>
+<span class="w">    </span><span class="n">theta_dot</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="o">-</span><span class="n">Gamma</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">omega</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="o">&#39;</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">bm</span><span class="p">);</span>
+<span class="w">    </span><span class="n">u</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">theta</span><span class="o">&#39;</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">omega</span><span class="p">;</span>
+<span class="k">end</span>
 </code></pre></div>
 
-<p>其中 $\lambda \in (0.95, 1]$ 是遗忘因子。</p>
+<h3 id="1124">11.2.4 归一化和投影修正</h3>
+<h4 id="_6">归一化修正</h4>
+<p>当回归向量 $\omega$ 幅值很大时，自适应律可能放大噪声。归一化修正通过动态调整增益解决这个问题：</p>
+<p><strong>标准归一化</strong>：
+$$\dot{\theta} = -\frac{\Gamma \omega e^T P b_m}{1 + \omega^T \omega}$$
+<strong>动态归一化</strong>（更平滑）：
+$$\dot{\theta} = -\frac{\Gamma \omega e^T P b_m}{m^2}$$
+$$\dot{m}^2 = -\beta m^2 + \omega^T \omega, \quad m^2(0) = 1$$
+其中 $\beta &gt; 0$ 是遗忘因子。</p>
+<p><strong>归一化的优点</strong>：</p>
+<ul>
+<li>防止大信号时的过度自适应</li>
+<li>改善噪声环境下的性能</li>
+<li>保证参数变化率有界</li>
+</ul>
+<h4 id="_7">投影算子</h4>
+<p>当参数的物理范围已知时，投影算子确保参数估计始终在合理范围内：</p>
+<p><strong>凸集投影</strong>：
+设参数约束集合 $\Theta = \{\theta : f(\theta) \leq 0\}$ 是凸集。</p>
+<p>投影算子定义：
+$$\text{Proj}_\Theta(\tau) = \begin{cases}
+\tau &amp; \text{if } \theta \in \text{int}(\Theta) \\
+\tau &amp; \text{if } f(\theta) = 0 \text{ and } \nabla f^T \tau \leq 0 \\
+\tau - \frac{\nabla f^T \tau}{||\nabla f||^2} \nabla f &amp; \text{otherwise}
+\end{cases}$$
+<strong>矩形约束</strong>（最常用）：
+对于 $\theta_i \in [\theta_{i,min}, \theta_{i,max}]$：
+$$[\text{Proj}_\Theta(\tau)]_i = \begin{cases}
+0 &amp; \text{if } \theta_i = \theta_{i,min} \text{ and } \tau_i &lt; 0 \\
+0 &amp; \text{if } \theta_i = \theta_{i,max} \text{ and } \tau_i &gt; 0 \\
+\tau_i &amp; \text{otherwise}
+\end{cases}$$
+<strong>投影的性质</strong>：</p>
+<ol>
+<li>保持Lyapunov稳定性：$(\theta - \theta^*)^T(\text{Proj}_\Theta(\tau) - \tau) \leq 0$</li>
+<li>参数始终在约束集内</li>
+<li>不影响收敛性证明</li>
+</ol>
+<h4 id="_8">组合使用示例</h4>
+<p>实际系统中常组合使用归一化和投影：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">function</span><span class="w"> </span>theta_dot<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">adaptive_law_robust</span><span class="p">(</span>e, omega, theta, params<span class="p">)</span>
+<span class="w">    </span><span class="c">% 基本自适应律</span>
+<span class="w">    </span><span class="n">tau</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="o">-</span><span class="n">params</span><span class="p">.</span><span class="n">Gamma</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">omega</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="o">&#39;</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">params</span><span class="p">.</span><span class="n">P</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">params</span><span class="p">.</span><span class="n">b</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c">% 归一化</span>
+<span class="w">    </span><span class="n">m2</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">omega</span><span class="o">&#39;</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">omega</span><span class="p">;</span>
+<span class="w">    </span><span class="n">tau_norm</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">tau</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">m2</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c">% 投影到约束集</span>
+<span class="w">    </span><span class="n">theta_dot</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">projection</span><span class="p">(</span><span class="n">theta</span><span class="p">,</span><span class="w"> </span><span class="n">tau_norm</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">.</span><span class="n">theta_min</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">.</span><span class="n">theta_max</span><span class="p">);</span>
+<span class="k">end</span>
+</code></pre></div>
+
+<p>这种组合提供了：</p>
+<ul>
+<li>噪声鲁棒性（归一化）</li>
+<li>参数合理性（投影）</li>
+<li>稳定性保证（两者都保持）</li>
+</ul>
+<h2 id="113-str">11.3 自校正调节器（STR）</h2>
+<h3 id="1131">11.3.1 间接自适应控制原理</h3>
+<p>自校正调节器（Self-Tuning Regulator）是Åström和Wittenmark在1973年提出的间接自适应控制方法，在过程控制中获得广泛应用。</p>
+<h4 id="_9">基本原理</h4>
+<p>STR采用分离原理（Separation Principle）：</p>
+<ol>
+<li>
+<p><strong>参数估计</strong>：在线辨识系统参数
+   - 使用输入输出数据估计模型参数
+   - 典型方法：递推最小二乘（RLS）
+   - 可以获得参数不确定性信息</p>
+</li>
+<li>
+<p><strong>控制器计算</strong>：基于估计参数计算最优控制器
+   - 求解控制设计方程（如Diophantine方程）
+   - 可以使用各种控制设计方法
+   - 控制器参数随模型参数更新</p>
+</li>
+<li>
+<p><strong>确定性等价原理</strong>：将估计值当作真实值使用
+   - 忽略参数不确定性的影响
+   - 简化控制器设计
+   - 在某些条件下是最优的</p>
+</li>
+</ol>
+<h4 id="str">STR的结构</h4>
+<div class="codehilite"><pre><span></span><code>         ┌─────────────────────────────────┐
+         │        参数估计器              │
+         │   θ̂(t) = f(y(t), u(t), θ̂(t-1))  │
+         └────────────┬──────────────────┘
+                      │ θ̂(t)
+         ┌────────────v──────────────────┐
+         │      控制器设计               │
+         │   K(t) = g(θ̂(t), specs)      │
+         └────────────┬──────────────────┘
+                      │ K(t)
+    r(t) ──→(+)──→[控制器]──→ u(t) ──→[对象]──→ y(t)
+           -↑                               │
+            └───────────────────────────────┘
+</code></pre></div>
+
+<h4 id="mrac">与MRAC的比较</h4>
+<p>| 特性 | STR（间接） | MRAC（直接） |</p>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>STR（间接）</th>
+<th>MRAC（直接）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参数估计</td>
+<td>显式估计系统参数</td>
+<td>直接调整控制器参数</td>
+</tr>
+<tr>
+<td>计算复杂度</td>
+<td>较高（需要求解设计方程）</td>
+<td>较低</td>
+</tr>
+<tr>
+<td>灵活性</td>
+<td>高（可改变控制目标）</td>
+<td>低（固定参考模型）</td>
+</tr>
+<tr>
+<td>参数信息</td>
+<td>可用于监控诊断</td>
+<td>无物理意义</td>
+</tr>
+<tr>
+<td>稳定性分析</td>
+<td>较复杂</td>
+<td>相对简单</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1132-rls">11.3.2 递推最小二乘（RLS）参数估计</h3>
+<p>递推最小二乘是STR中最常用的参数估计方法，具有良好的收敛性和计算效率。</p>
+<h4 id="_10">模型参数化</h4>
+<p>考虑ARMAX模型：
+$$A(q^{-1})y(t) = B(q^{-1})u(t-d) + C(q^{-1})e(t)$$
+展开为：
+$$y(t) + a_1y(t-1) + ... + a_ny(t-n) = b_0u(t-d) + ... + b_mu(t-d-m) + e(t) + c_1e(t-1) + ... + c_pe(t-p)$$
+线性参数化形式：
+$$y(t) = \phi^T(t)\theta + e(t)$$
+其中：</p>
+<ul>
+<li>参数向量：$\theta = [a_1, ..., a_n, b_0, ..., b_m, c_1, ..., c_p]^T$</li>
+<li>回归向量：$\phi(t) = [-y(t-1), ..., -y(t-n), u(t-d), ..., u(t-d-m), e(t-1), ..., e(t-p)]^T$</li>
+</ul>
+<h4 id="rls">RLS算法详解</h4>
+<p><strong>目标函数</strong>（加权最小二乘）：
+$$J(\theta) = \sum_{i=1}^{t} \lambda^{t-i}[y(i) - \phi^T(i)\theta]^2$$
+其中 $\lambda \in (0, 1]$ 是遗忘因子，给近期数据更大权重。</p>
+<p><strong>RLS递推公式</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="err">初始化</span><span class="o">:</span>
+<span class="w">    </span><span class="n">P</span><span class="o">(</span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">α</span><span class="n">I</span><span class="o">,</span><span class="w">  </span><span class="err">α</span><span class="w"> </span><span class="err">∈</span><span class="w"> </span><span class="o">[</span><span class="mi">100</span><span class="o">,</span><span class="w"> </span><span class="mi">10000</span><span class="o">]</span><span class="w">  </span><span class="c1">// 大的α表示参数不确定性大</span>
+<span class="w">    </span><span class="err">θ̂</span><span class="o">(</span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">θ₀</span><span class="w">  </span><span class="c1">// 初始猜测，可以是零或基于先验知识</span>
+
+<span class="err">每个采样时刻</span><span class="w"> </span><span class="n">t</span><span class="o">:</span>
+
+<span class="w">    </span><span class="mi">1</span><span class="o">.</span><span class="w"> </span><span class="err">构造回归向量</span><span class="o">:</span><span class="w"> </span><span class="err">φ</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[-</span><span class="n">y</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">),</span><span class="w"> </span><span class="o">...,</span><span class="w"> </span><span class="n">u</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="n">d</span><span class="o">),</span><span class="w"> </span><span class="o">...]</span>
+
+<span class="w">    </span><span class="mi">2</span><span class="o">.</span><span class="w"> </span><span class="err">计算预测误差</span><span class="o">:</span><span class="w"> </span>
+<span class="w">       </span><span class="err">ŷ</span><span class="o">(</span><span class="n">t</span><span class="o">|</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">φ</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="err">ᵀθ̂</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)</span>
+<span class="w">       </span><span class="err">ε</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="err">ŷ</span><span class="o">(</span><span class="n">t</span><span class="o">|</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)</span>
+
+<span class="w">    </span><span class="mi">3</span><span class="o">.</span><span class="w"> </span><span class="err">计算卡尔曼增益</span><span class="o">:</span>
+<span class="w">       </span><span class="n">K</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">P</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)</span><span class="err">φ</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="o">[</span><span class="err">λ</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="err">φ</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="err">ᵀ</span><span class="n">P</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)</span><span class="err">φ</span><span class="o">(</span><span class="n">t</span><span class="o">)]</span>
+
+<span class="w">    </span><span class="mi">4</span><span class="o">.</span><span class="w"> </span><span class="err">更新参数估计</span><span class="o">:</span>
+<span class="w">       </span><span class="err">θ̂</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">θ̂</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">K</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="err">ε</span><span class="o">(</span><span class="n">t</span><span class="o">)</span>
+
+<span class="w">    </span><span class="mi">5</span><span class="o">.</span><span class="w"> </span><span class="err">更新协方差矩阵</span><span class="o">:</span>
+<span class="w">       </span><span class="n">P</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="n">I</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">K</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="err">φ</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="err">ᵀ</span><span class="o">]</span><span class="n">P</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)/</span><span class="err">λ</span>
+<span class="w">       </span><span class="c1">// 或数值更稳定的形式：</span>
+<span class="w">       </span><span class="n">P</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="n">P</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">K</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="err">φ</span><span class="o">(</span><span class="n">t</span><span class="o">)</span><span class="err">ᵀ</span><span class="n">P</span><span class="o">(</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="o">)]/</span><span class="err">λ</span>
+</code></pre></div>
+
+<h4 id="_11">遗忘因子的选择</h4>
+<p>遗忘因子 $\lambda$ 控制历史数据的权重衰减：</p>
+<ul>
+<li><strong>$\lambda = 1$</strong>：标准最小二乘，所有数据同等权重</li>
+<li>适用于时不变系统</li>
+<li>
+<p>参数估计方差持续减小</p>
+</li>
+<li>
+<p><strong>$\lambda \in [0.95, 0.99]$</strong>：指数遗忘</p>
+</li>
+<li>适用于慢时变系统</li>
+<li>有效数据窗口长度约为 $1/(1-\lambda)$</li>
+<li>
+<p>$\lambda = 0.98$ → 有效窗口约50个样本</p>
+</li>
+<li>
+<p><strong>$\lambda \in [0.9, 0.95]$</strong>：快速遗忘</p>
+</li>
+<li>适用于快时变系统或突变</li>
+<li>跟踪能力强但估计方差大</li>
+</ul>
+<h4 id="_12">数值稳定性改进</h4>
+<ol>
+<li><strong>协方差矩阵复位</strong>：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="nb">trace</span><span class="p">(</span><span class="n">P</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">threshold_min</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">trace</span><span class="p">(</span><span class="n">P</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">threshold_max</span>
+<span class="w">    </span><span class="n">P</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">alpha</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">eye</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+<span class="k">end</span>
+</code></pre></div>
+
+<ol start="2">
+<li>
+<p><strong>UD分解</strong>：
+   将 $P = UDU^T$ 分解，分别更新U和D，避免数值误差累积</p>
+</li>
+<li>
+<p><strong>平方根滤波</strong>：
+   更新 $P^{1/2}$ 而不是 $P$，保证正定性</p>
+</li>
+</ol>
+<h4 id="_13">修正和扩展</h4>
+<p><strong>1. 带死区的RLS</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">epsilon</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">delta</span>
+<span class="w">    </span><span class="n">theta</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">theta</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">epsilon</span><span class="p">;</span>
+<span class="w">    </span><span class="n">P</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">(</span><span class="n">P</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">phi</span><span class="o">&#39;</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">P</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">lambda</span><span class="p">;</span>
+<span class="k">end</span>
+</code></pre></div>
+
+<p><strong>2. 变遗忘因子</strong>：
+$$\lambda(t) = \lambda_0 \lambda(t-1) + (1 - \lambda_0)$$
+自动调整遗忘因子以平衡跟踪和估计精度</p>
+<p><strong>3. 方向遗忘</strong>：
+只在激励方向上遗忘，保持其他方向的信息：
+$$P(t) = \frac{1}{\lambda_1}P(t-1) + \left(\frac{1}{\lambda_2} - \frac{1}{\lambda_1}\right)\frac{P(t-1)\phi(t)\phi^T(t)P(t-1)}{\phi^T(t)P(t-1)\phi(t)}$$</p>
 <h3 id="1133">11.3.3 最小方差控制器设计</h3>
 <p>基于估计的参数，设计使输出方差最小的控制器：</p>
 <p><strong>Diophantine方程</strong>：
@@ -525,7 +936,7 @@ $$\dot{V} = -\Gamma_V x (\sigma'(V^T x) \odot W) e^T P b$$</p>
 $$\dot{\hat{\theta}} = \text{Proj}_{safe}(-\Gamma \omega e)$$
 其中投影确保安全约束：
 $$h(x) + \alpha \dot{h}(x,u) \geq 0$$</p>
-<h2 id="_2">本章小结</h2>
+<h2 id="_14">本章小结</h2>
 <p>自适应控制提供了处理参数不确定性和时变系统的系统化方法。关键要点：</p>
 <ol>
 <li><strong>MRAC vs STR</strong>：直接调整控制器 vs 先辨识后控制</li>
@@ -542,8 +953,8 @@ $$h(x) + \alpha \dot{h}(x,u) \geq 0$$</p>
 <li>添加鲁棒性机制</li>
 <li>验证PE条件和收敛性</li>
 </ol>
-<h2 id="_3">练习题</h2>
-<h3 id="_4">基础题</h3>
+<h2 id="_15">练习题</h2>
+<h3 id="_16">基础题</h3>
 <p><strong>11.1</strong> 考虑一阶系统 $\dot{y} = -ay + bu$，其中 $a$ 未知但 $b=1$ 已知。设计MRAC使输出跟踪参考模型 $\dot{y}_m = -2y_m + 2r$。</p>
 <p><em>提示</em>：使用控制律 $u = \theta_1 r + \theta_2 y$，设计 $\theta_1$ 和 $\theta_2$ 的自适应律。</p>
 <details>
@@ -597,7 +1008,7 @@ $$P(t) = \frac{1}{\lambda}[P(t-1) - \frac{P(t-1)\phi(t)\phi^T(t)P(t-1)}{\lambda 
 <p>$$= \frac{1}{\lambda}P(t-1)[I - \frac{\phi(t)\phi^T(t)P(t-1)}{\lambda + \phi^T(t)P(t-1)\phi(t)}]$$</p>
 <p>$$= \frac{1}{\lambda}(I - K(t)\phi^T(t))P(t-1)$$</p>
 </details>
-<h3 id="_5">挑战题</h3>
+<h3 id="_17">挑战题</h3>
 <p><strong>11.5</strong> 设计一个自适应控制器处理执行器饱和：$u = \text{sat}(v)$，其中 $v$ 是控制器输出。如何修改自适应律以处理饱和？</p>
 <p><em>提示</em>：考虑反计算（anti-windup）技术。</p>
 <details>
@@ -751,7 +1162,7 @@ $$||G(s)(1 - C(s))||_{\mathcal{L}_1} &lt; 1$$</p>
 </li>
 </ol>
 </details>
-<h2 id="_6">常见陷阱与错误</h2>
+<h2 id="_18">常见陷阱与错误</h2>
 <h3 id="1">1. 参数漂移问题</h3>
 <p><strong>错误</strong>：长时间运行后参数值变得不合理
 <strong>原因</strong>：缺乏持续激励，扰动被误认为参数变化
@@ -797,7 +1208,7 @@ $$||G(s)(1 - C(s))||_{\mathcal{L}_1} &lt; 1$$</p>
 <li>低通滤波测量信号</li>
 <li>鲁棒自适应算法（如σ-修正）</li>
 </ul>
-<h3 id="_7">调试技巧</h3>
+<h3 id="_19">调试技巧</h3>
 <ol>
 <li><strong>参数监控</strong>：实时显示参数估计值和变化率</li>
 <li><strong>PE检验</strong>：在线计算并显示PE条件指标</li>
@@ -805,8 +1216,8 @@ $$||G(s)(1 - C(s))||_{\mathcal{L}_1} &lt; 1$$</p>
 <li><strong>仿真验证</strong>：在仿真中测试极端条件</li>
 <li><strong>安全边界</strong>：始终实施参数和控制信号限制</li>
 </ol>
-<h2 id="_8">最佳实践检查清单</h2>
-<h3 id="_9">设计阶段</h3>
+<h2 id="_20">最佳实践检查清单</h2>
+<h3 id="_21">设计阶段</h3>
 <ul>
 <li>[ ] 明确不确定性来源（参数/结构/外扰）</li>
 <li>[ ] 评估参数变化范围和速率</li>
@@ -814,7 +1225,7 @@ $$||G(s)(1 - C(s))||_{\mathcal{L}_1} &lt; 1$$</p>
 <li>[ ] 确定性能指标和约束条件</li>
 <li>[ ] 设计PE条件满足策略</li>
 </ul>
-<h3 id="_10">实现阶段</h3>
+<h3 id="_22">实现阶段</h3>
 <ul>
 <li>[ ] 参数初始化基于物理知识</li>
 <li>[ ] 实施参数投影到合理范围</li>
@@ -822,7 +1233,7 @@ $$||G(s)(1 - C(s))||_{\mathcal{L}_1} &lt; 1$$</p>
 <li>[ ] 设计自适应增益调度策略</li>
 <li>[ ] 实现异常检测和恢复逻辑</li>
 </ul>
-<h3 id="_11">鲁棒性增强</h3>
+<h3 id="_23">鲁棒性增强</h3>
 <ul>
 <li>[ ] 添加σ-修正或ε-修正</li>
 <li>[ ] 设计合适的死区</li>
@@ -830,7 +1241,7 @@ $$||G(s)(1 - C(s))||_{\mathcal{L}_1} &lt; 1$$</p>
 <li>[ ] 滤波高频信号</li>
 <li>[ ] 实施L1架构（如需要）</li>
 </ul>
-<h3 id="_12">验证测试</h3>
+<h3 id="_24">验证测试</h3>
 <ul>
 <li>[ ] 测试标称条件性能</li>
 <li>[ ] 验证参数突变响应</li>
@@ -838,7 +1249,7 @@ $$||G(s)(1 - C(s))||_{\mathcal{L}_1} &lt; 1$$</p>
 <li>[ ] 测试饱和和约束处理</li>
 <li>[ ] 长时间运行稳定性测试</li>
 </ul>
-<h3 id="_13">性能优化</h3>
+<h3 id="_25">性能优化</h3>
 <ul>
 <li>[ ] 调整自适应增益获得最佳收敛速度</li>
 <li>[ ] 优化遗忘因子平衡跟踪性和噪声抑制</li>
@@ -846,7 +1257,7 @@ $$||G(s)(1 - C(s))||_{\mathcal{L}_1} &lt; 1$$</p>
 <li>[ ] 实施并发学习利用历史数据</li>
 <li>[ ] 考虑多模型方案处理大范围变化</li>
 </ul>
-<h3 id="_14">安全与监控</h3>
+<h3 id="_26">安全与监控</h3>
 <ul>
 <li>[ ] 实时监控参数估计值</li>
 <li>[ ] 检测和报警异常行为</li>
